@@ -107,7 +107,7 @@ a:focus-visible,button:focus-visible{ outline:2px solid #C24E1F; outline-offset:
 @media (max-width:640px){
   [data-hz-footernav]{ display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr));
                         gap:0 18px !important; margin-left:0 !important }
-  /* The legal pair is wrapped so it can sit right on desktop; the wrapper
+  /* The legal row (Terms, Privacy, Press) is wrapped so it can sit right on desktop; the wrapper
      carries an inline display:flex, which only !important can unseat. */
   [data-hz-footernav] > span{ display:contents !important }
   [data-hz-footernav] a{ display:flex; align-items:center; min-height:44px; margin-left:0 !important }
@@ -163,9 +163,9 @@ html[data-auth="recovery"] [data-when="recovery"]{ display:block }
       <a href="/blog" data-hz-drawerlink style="display:flex;align-items:center;min-height:52px;font:600 12.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;text-decoration:none;border-bottom:1px solid rgba(22,19,14,.10);padding-left:0;color:#16130E">BLOG</a>
       <a href="/about" data-hz-drawerlink style="display:flex;align-items:center;min-height:52px;font:600 12.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;text-decoration:none;border-bottom:1px solid rgba(22,19,14,.10);padding-left:0;color:#16130E">ABOUT</a>
       <a href="/contact" data-hz-drawerlink style="display:flex;align-items:center;min-height:52px;font:600 12.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;text-decoration:none;border-bottom:1px solid rgba(22,19,14,.10);padding-left:0;color:#16130E">CONTACT</a>
-      <a href="/press" data-hz-drawerlink style="display:flex;align-items:center;min-height:52px;font:600 12.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;text-decoration:none;border-bottom:1px solid rgba(22,19,14,.10);padding-left:0;color:#16130E">PRESS</a>
       <a href="/terms" data-hz-drawerlink style="display:flex;align-items:center;min-height:52px;font:600 12.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;text-decoration:none;border-bottom:1px solid rgba(22,19,14,.10);padding-left:0;color:#16130E">TERMS</a>
       <a href="/privacy" data-hz-drawerlink style="display:flex;align-items:center;min-height:52px;font:600 12.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;text-decoration:none;border-bottom:1px solid rgba(22,19,14,.10);padding-left:0;color:#16130E">PRIVACY</a>
+      <a href="/press" data-hz-drawerlink style="display:flex;align-items:center;min-height:52px;font:600 12.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;text-decoration:none;border-bottom:1px solid rgba(22,19,14,.10);padding-left:0;color:#16130E">PRESS</a>
     </div>
     <a href="/#waitlist" style="display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;background:#C24E1F;color:#F3EFE7;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none">JOIN THE WAITLIST</a>
   </nav>
@@ -238,8 +238,7 @@ html[data-auth="recovery"] [data-when="recovery"]{ display:block }
     <a href="/blog" style="font:600 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none;color:#6E6759">BLOG</a>
     <a href="/about" style="font:600 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none;color:#6E6759">ABOUT</a>
     <a href="/contact" style="font:600 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none;color:#6E6759">CONTACT</a>
-    <a href="/press" style="font:600 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none;color:#6E6759">PRESS</a>
-    <span style="margin-left:auto;display:flex;gap:22px"><a href="/terms" style="font:600 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none;color:#6E6759">TERMS</a><a href="/privacy" style="font:600 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none;color:#6E6759">PRIVACY</a></span>
+    <span style="margin-left:auto;display:flex;gap:22px"><a href="/terms" style="font:600 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none;color:#6E6759">TERMS</a><a href="/privacy" style="font:600 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none;color:#6E6759">PRIVACY</a><a href="/press" style="font:600 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none;color:#6E6759">PRESS</a></span>
   </nav>
 </aside>
 

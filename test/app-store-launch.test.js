@@ -683,11 +683,11 @@ test('live: accountability-challenges.html\'s meta description says the app is a
 // build/in-app-notice.js, was added to every page with an App Store button;
 // test/in-app-notice.test.js covers it. 2026-11-01: re-pinned when the PostHog
 // analytics script, build/analytics.js, was added to every public page;
-// test/analytics.test.js covers it. 2026-11-15: re-pinned for the company address change to San Francisco. 2026-11-28: re-pinned for the Press footer link.)
+// test/analytics.test.js covers it. 2026-11-15: re-pinned for the company address change to San Francisco. 2026-11-28: re-pinned for the Press footer link, then again for Press moving into the legal row.)
 test('live: about.html is byte-for-byte the committed launched page (sha256 pin)', () => {
   const bytes = fs.readFileSync(path.join(ROOT, 'about.html'));
   const hash = crypto.createHash('sha256').update(bytes).digest('hex');
-  assert.equal(hash, '33ed804d63f9aa37dbb93d5d6cdf9ed9a55bb0b8e07d4ffe886ec925010ae0ef',
+  assert.equal(hash, '409324cd58c85c2ea1712129304c288e22f9c4b5f23146e80b3472ead3383dea',
     'about.html changed: the launched (APP_STORE_URL set) state must stay byte-for-byte identical to the committed page');
 });
 
