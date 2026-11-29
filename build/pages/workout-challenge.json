@@ -1,0 +1,111 @@
+{
+ "blocks": [
+  {
+   "text": "A workout Hunt on Huntz asks you to prove one workout a day for the length of the Hunt, and quitting costs you your stake. You put between $25 and $500 on the line. Proof is a photo, a video or an Apple Health exercise confirmation, and the money forfeited by people who quit goes to the people who finish.",
+   "type": "p"
+  },
+  {
+   "text": "How does proof work for a workout Hunt?",
+   "type": "h2"
+  },
+  {
+   "text": "Each day you confirm a workout with Apple Health, which reads a real exercise session, or you capture it with the in-app camera as a photo or a short video. Camera-roll uploads and screenshots are not accepted.",
+   "type": "p"
+  },
+  {
+   "text": "An automated first pass checks each submission against the Hunt's published rules, and a person reviews anything the system cannot clear. If your health data cannot be read, the day goes to review instead of counting against you.",
+   "type": "p"
+  },
+  {
+   "caption": "What a workout Hunt asks of you.",
+   "head": [
+    "Topic",
+    "What to know"
+   ],
+   "rows": [
+    [
+     "Stake",
+     "$25 to $500, each Hunt sets its range"
+    ],
+    [
+     "Length",
+     "Set by the host; workout Hunts run from 7 to 30 days"
+    ],
+    [
+     "Daily proof",
+     "Apple Health exercise confirmation, or an in-app photo or video"
+    ],
+    [
+     "Grace",
+     "Grace days are built in; the Hunt's rules show how many"
+    ],
+    [
+     "Finishers get",
+     "Their whole stake back plus a share of forfeited stakes"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "text": "What happens if I skip a workout?",
+   "type": "h2"
+  },
+  {
+   "text": "A skipped day is covered by a grace day if the Hunt has one left, and the rules show how many. After that, each missed day counts against you, and missing more than the Hunt allows means you do not finish and your stake is forfeited.",
+   "type": "p"
+  },
+  {
+   "text": "Who gets the money when someone quits?",
+   "type": "h2"
+  },
+  {
+   "text": "The people who finish. Every stake forfeited by a Hunter who quits or misses too many days goes into the pool for finishers, and nothing goes to Huntz or to the host. Hosts run Hunts and take no cut. Finish every day the Hunt asks for and you get your whole stake back plus a share of that pool.",
+   "type": "p"
+  },
+  {
+   "text": "How much do I put on the line?",
+   "type": "h2"
+  },
+  {
+   "text": "You stake between $25 and $500, and each Hunt sets its own range. You also pay a service fee when you join, shown before you commit. The fee is never a percentage of the pool and never comes out of forfeited stakes. Set it high enough that skipping the gym feels expensive.",
+   "type": "p"
+  },
+  {
+   "text": "Can I do it with friends?",
+   "type": "h2"
+  },
+  {
+   "text": "Yes. You can run a private Hunt with friends that only people with the Hunt code can join. A group of friends can hold each other to the same daily workout. Each Hunt also has a group chat with check-in cards, so you can see who has shown up today.",
+   "type": "p"
+  },
+  {
+   "text": "How it compares",
+   "type": "h2"
+  },
+  {
+   "text": "Forfeit is a personal contract: you set a habit and a penalty. A Huntz workout Hunt is a group challenge, forfeits go to the people who finished, and the host never takes a cut. {a:/blog/huntz-vs-forfeit|Huntz vs Forfeit} breaks down the differences.",
+   "type": "p"
+  },
+  {
+   "text": "How do I join?",
+   "type": "h2"
+  },
+  {
+   "text": "Download Huntz from the {a:https://apps.apple.com/app/id6802558635|App Store}, open a workout Hunt in Discover or Happening now, and read its rules. You must be 18 or older. Hunts run as weekly editions, so a new one starts regularly. Android is coming; the notify form on the {a:/|home page} will email you when it launches.",
+   "type": "p"
+  },
+  {
+   "text": "Not sure what a Hunt is yet? {a:/how-it-works|How Huntz works} walks through one from stake to payout, and the {a:/faq|FAQ} covers the rest.",
+   "type": "p"
+  },
+  {
+   "text": "Ready to try one? {a:https://apps.apple.com/app/id6802558635|Download Huntz on the App Store}.",
+   "type": "p"
+  }
+ ],
+ "eyebrow": "WORKOUT HUNTS",
+ "h1": "A daily workout challenge where quitting costs you money.",
+ "meta_description": "A daily workout challenge on Huntz: stake $25 to $500, prove each workout with a photo, a video or Apple Health, and finishers split the forfeits.",
+ "title_tag": "Workout Challenge Where Quitting Costs You | Huntz",
+ "updated": "2026-11-28"
+}

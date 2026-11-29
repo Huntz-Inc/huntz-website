@@ -1,0 +1,111 @@
+{
+ "blocks": [
+  {
+   "text": "A Hunt is group accountability with a money pot. Everyone joins the same Hunt, stakes between $25 and $500, and posts the same daily proof. The stakes of people who quit go into the pot, and the people who finish split it on top of getting their own stake back.",
+   "type": "p"
+  },
+  {
+   "text": "How does a group Hunt work?",
+   "type": "h2"
+  },
+  {
+   "text": "A host runs a Hunt with published rules: the daily proof, the length, the grace days and the stake range. Each Hunter stakes and posts proof inside the proof window every day. An automated first pass and human review check each submission against the same rules for everyone.",
+   "type": "p"
+  },
+  {
+   "text": "Every Hunt has a group chat with check-in cards, so you can see who has shown up today and who has gone quiet. Hunts run as weekly editions and show in the app's Happening now and Discover tabs.",
+   "type": "p"
+  },
+  {
+   "caption": "How a group Hunt works.",
+   "head": [
+    "Topic",
+    "What to know"
+   ],
+   "rows": [
+    [
+     "Stake",
+     "$25 to $500, each Hunt sets its range"
+    ],
+    [
+     "Proof",
+     "Daily, inside the proof window, set by the Hunt"
+    ],
+    [
+     "Grace",
+     "Grace days are built in; the Hunt's rules show how many"
+    ],
+    [
+     "The pot",
+     "Stakes forfeited by Hunters who quit"
+    ],
+    [
+     "Finishers get",
+     "Their whole stake back plus a share of the pot"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "text": "Who gets the money when someone quits?",
+   "type": "h2"
+  },
+  {
+   "text": "The people who finish. Every stake forfeited by a Hunter who quits or misses too many days goes into the pool for finishers, and nothing goes to Huntz or to the host. Hosts run Hunts and take no cut. Finish the Hunt and you get your whole stake back plus a share of that pool.",
+   "type": "p"
+  },
+  {
+   "text": "Can I do it with friends?",
+   "type": "h2"
+  },
+  {
+   "text": "Yes. A private Hunt is live for friends: it is code-only, so only people you give the Hunt code to can join, and the same pot and rules apply. Self-service hosting is coming, so soon anyone will be able to run their own.",
+   "type": "p"
+  },
+  {
+   "text": "How much do I put on the line?",
+   "type": "h2"
+  },
+  {
+   "text": "You stake between $25 and $500, and each Hunt sets its own range. You also pay a service fee when you join, shown before you commit. The fee is never a percentage of the pool and never comes out of forfeited stakes. Friends can each choose their own stake within the Hunt's range.",
+   "type": "p"
+  },
+  {
+   "text": "What kinds of group Hunts are there?",
+   "type": "h2"
+  },
+  {
+   "text": "Hunts today cover wake-up check-ins, daily steps, workouts and reading, among others. Start with the page for the one you want: the {a:/wake-up-challenge|wake-up challenge}, the {a:/step-challenge|step challenge}, the {a:/workout-challenge|workout challenge} or the {a:/reading-challenge|reading challenge}.",
+   "type": "p"
+  },
+  {
+   "text": "How it compares",
+   "type": "h2"
+  },
+  {
+   "text": "Several apps pool money for groups, including StepBet and HealthyWage. Huntz Hunts cover more than steps and weight, and the service fee is never a percentage of the pool. The hub post {a:/blog/apps-that-make-you-pay-when-you-skip-a-habit|apps that make you pay when you skip a habit} compares them.",
+   "type": "p"
+  },
+  {
+   "text": "How do I join?",
+   "type": "h2"
+  },
+  {
+   "text": "Download Huntz from the {a:https://apps.apple.com/app/id6802558635|App Store}, open a group Hunt in Discover or Happening now, and read its rules. You must be 18 or older. Hunts run as weekly editions, so a new one starts regularly. Android is coming; the notify form on the {a:/|home page} will email you when it launches.",
+   "type": "p"
+  },
+  {
+   "text": "Not sure what a Hunt is yet? {a:/how-it-works|How Huntz works} walks through one from stake to payout, and the {a:/faq|FAQ} covers the rest.",
+   "type": "p"
+  },
+  {
+   "text": "Ready to try one? {a:https://apps.apple.com/app/id6802558635|Download Huntz on the App Store}.",
+   "type": "p"
+  }
+ ],
+ "eyebrow": "GROUP HUNTS",
+ "h1": "Group accountability where the pot goes to the people who finish.",
+ "meta_description": "Group accountability on Huntz: everyone stakes $25 to $500, posts daily proof, and the pot of forfeited stakes goes to the people who finish.",
+ "title_tag": "Group Accountability With a Money Pot | Huntz",
+ "updated": "2026-11-28"
+}

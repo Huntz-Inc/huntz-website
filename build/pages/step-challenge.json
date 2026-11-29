@@ -1,0 +1,111 @@
+{
+ "blocks": [
+  {
+   "text": "A step Hunt on Huntz sets a daily step goal, and you hit it every day for the length of the Hunt. You stake between $25 and $500, and your steps are read from Apple Health or a trusted wearable. Finishers get their whole stake back plus a share of the stakes forfeited by people who quit.",
+   "type": "p"
+  },
+  {
+   "text": "How does proof work for a step Hunt?",
+   "type": "h2"
+  },
+  {
+   "text": "Your daily step total is read from Apple Health or a trusted wearable, so there is nothing to photograph or type in. The Today card shows your steps against the goal, and the Submit button lights up once you reach it.",
+   "type": "p"
+  },
+  {
+   "text": "You can submit as soon as you hit the goal, without waiting for the day to end. If the day closes with a readable total under the goal, it settles as a missed day and keeps your total on record. Automated checks make the first pass, and a person reviews anything unclear.",
+   "type": "p"
+  },
+  {
+   "caption": "What a step Hunt asks of you.",
+   "head": [
+    "Topic",
+    "What to know"
+   ],
+   "rows": [
+    [
+     "Stake",
+     "$25 to $500, each Hunt sets its range"
+    ],
+    [
+     "Daily goal",
+     "Set by the host and shown in the rules before you join"
+    ],
+    [
+     "Daily proof",
+     "Step total from Apple Health or a trusted wearable"
+    ],
+    [
+     "Grace",
+     "Grace days are built in; the Hunt's rules show how many"
+    ],
+    [
+     "Finishers get",
+     "Their whole stake back plus a share of forfeited stakes"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "text": "What happens if I miss the step goal one day?",
+   "type": "h2"
+  },
+  {
+   "text": "A missed day is covered by a grace day if the Hunt gives you one, and the rules show how many. A day that ends under goal settles as missed at the deadline, so there is nothing to argue over afterward. Miss more days than the Hunt allows and you do not finish.",
+   "type": "p"
+  },
+  {
+   "text": "Who gets the money when someone quits?",
+   "type": "h2"
+  },
+  {
+   "text": "The people who finish. Every stake forfeited by a Hunter who quits or misses too many days goes into the pool for finishers, and nothing goes to Huntz or to the host. Hosts run Hunts and take no cut. Finish the Hunt and you get your whole stake back plus a share of that pool.",
+   "type": "p"
+  },
+  {
+   "text": "How much do I put on the line?",
+   "type": "h2"
+  },
+  {
+   "text": "You stake between $25 and $500, and each Hunt sets its own range. You also pay a service fee when you join, shown before you commit. The fee is never a percentage of the pool and never comes out of forfeited stakes. Most people pick a number that stings a little on a lazy day.",
+   "type": "p"
+  },
+  {
+   "text": "Can I do it with friends?",
+   "type": "h2"
+  },
+  {
+   "text": "Yes. You can run a private Hunt with friends that only people with the Hunt code can join. Everyone chases the same daily goal, so the group chat fills up with people who already hit theirs. Each Hunt also has a group chat with check-in cards, so you can see who has shown up today.",
+   "type": "p"
+  },
+  {
+   "text": "How it compares",
+   "type": "h2"
+  },
+  {
+   "text": "StepBet and DietBet split the pot after the company takes its share. On Huntz the service fee is never a percentage of the pool, and forfeited stakes go only to finishers. {a:/blog/huntz-vs-stepbet|Huntz vs StepBet and DietBet} compares how each one splits the pot.",
+   "type": "p"
+  },
+  {
+   "text": "How do I join?",
+   "type": "h2"
+  },
+  {
+   "text": "Download Huntz from the {a:https://apps.apple.com/app/id6802558635|App Store}, open a step Hunt in Discover or Happening now, and read its rules. You must be 18 or older. Hunts run as weekly editions, so a new one starts regularly. Android is coming; the notify form on the {a:/|home page} will email you when it launches.",
+   "type": "p"
+  },
+  {
+   "text": "Not sure what a Hunt is yet? {a:/how-it-works|How Huntz works} walks through one from stake to payout, and the {a:/faq|FAQ} covers the rest.",
+   "type": "p"
+  },
+  {
+   "text": "Ready to try one? {a:https://apps.apple.com/app/id6802558635|Download Huntz on the App Store}.",
+   "type": "p"
+  }
+ ],
+ "eyebrow": "STEP HUNTS",
+ "h1": "A daily step challenge with money on the line.",
+ "meta_description": "A daily step challenge on Huntz: stake $25 to $500, hit the step goal every day, and finishers split the stakes of those who quit.",
+ "title_tag": "Step Challenge With Money on the Line | Huntz",
+ "updated": "2026-11-28"
+}

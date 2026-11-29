@@ -46,6 +46,11 @@ const CARRIERS = [
   'contact.html',
   'faq.html',
   'how-it-works.html',
+  'wake-up-challenge.html',
+  'step-challenge.html',
+  'workout-challenge.html',
+  'reading-challenge.html',
+  'group-accountability.html',
   'api/_lib/home-fallback.html',
   'api/_lib/hunt-fallback.html',
 ];

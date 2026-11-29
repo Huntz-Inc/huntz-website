@@ -77,6 +77,20 @@
   {
    "type": "p",
    "text": "Accountability challenges show up wherever consistency is the whole game: fitness, reading, content creation, applying to jobs, live streaming, productivity. Huntz's first Hunt categories are fitness, reading, content creation, applying to jobs, and live streaming."
+  },
+  {
+   "type": "h2",
+   "text": "Which accountability challenges can I join?"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "{a:/wake-up-challenge|Wake-up challenge}: check in with a photo by your wake time, then write a reflection later the same morning.",
+    "{a:/step-challenge|Step challenge}: hit a daily step goal, read from Apple Health or a trusted wearable.",
+    "{a:/workout-challenge|Workout challenge}: prove a workout a day with a photo, a video or Apple Health.",
+    "{a:/reading-challenge|Reading challenge}: write a short reflection on what you read each day.",
+    "{a:/group-accountability|Group accountability}: the same rules and one pot, shared with friends or a whole community."
+   ]
   }
  ],
  "eyebrow": "THE CATEGORY",

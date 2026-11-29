@@ -1,0 +1,111 @@
+{
+ "blocks": [
+  {
+   "text": "A reading Hunt on Huntz is a daily reading challenge where your stake works like a deposit. You put in between $25 and $500 and write a short reflection on what you read each day. Finish the Hunt and you get your whole deposit back plus a share of the stakes forfeited by people who quit.",
+   "type": "p"
+  },
+  {
+   "text": "How does proof work for a reading Hunt?",
+   "type": "h2"
+  },
+  {
+   "text": "Each day you write a short reflection about what you read, between 120 and 1,200 characters, in answer to a prompt in the app. Reflections are checked by an automated first pass and by a person when anything is unclear.",
+   "type": "p"
+  },
+  {
+   "text": "Want to pair reading with an early start? The wake-up and read Hunt combines a wake-time photo check-in with a reflection due later the same morning.",
+   "type": "p"
+  },
+  {
+   "caption": "What a reading Hunt asks of you.",
+   "head": [
+    "Topic",
+    "What to know"
+   ],
+   "rows": [
+    [
+     "Stake",
+     "$25 to $500, each Hunt sets its range"
+    ],
+    [
+     "Length",
+     "7, 14, 21, 28 or 30 days, set by the host"
+    ],
+    [
+     "Daily proof",
+     "A short written reflection"
+    ],
+    [
+     "Grace",
+     "Grace days are built in; the Hunt's rules show how many"
+    ],
+    [
+     "Finishers get",
+     "Their whole stake back plus a share of forfeited stakes"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "text": "What happens if I miss a day of reading?",
+   "type": "h2"
+  },
+  {
+   "text": "A missed day is covered by a grace day if the Hunt gives you one, and the rules show how many. Past that, each missed day counts against you, and missing more than the Hunt allows means you do not finish and your stake is forfeited.",
+   "type": "p"
+  },
+  {
+   "text": "Who gets the money when someone quits?",
+   "type": "h2"
+  },
+  {
+   "text": "The people who finish. Every stake forfeited by a Hunter who quits or misses too many days goes into the pool for finishers, and nothing goes to Huntz or to the host. Hosts run Hunts and take no cut. Finish the Hunt and you get your whole stake back plus a share of that pool.",
+   "type": "p"
+  },
+  {
+   "text": "How much do I put on the line?",
+   "type": "h2"
+  },
+  {
+   "text": "You stake between $25 and $500, and each Hunt sets its own range. You also pay a service fee when you join, shown before you commit. The fee is never a percentage of the pool and never comes out of forfeited stakes. A deposit you want back is the whole point, so pick one you would miss.",
+   "type": "p"
+  },
+  {
+   "text": "Can I do it with friends?",
+   "type": "h2"
+  },
+  {
+   "text": "Yes. You can run a private Hunt with friends that only people with the Hunt code can join. A private reading Hunt works like a book club where the reflections are due every day. Each Hunt also has a group chat with check-in cards, so you can see who has shown up today.",
+   "type": "p"
+  },
+  {
+   "text": "How it compares",
+   "type": "h2"
+  },
+  {
+   "text": "stickK and Beeminder let you set your own reading goal and your own penalty. On Huntz the rules are fixed by the host before you join, and forfeits go to finishers. See {a:/blog/huntz-vs-stickk|Huntz vs stickK} and {a:/blog/huntz-vs-beeminder|Huntz vs Beeminder}.",
+   "type": "p"
+  },
+  {
+   "text": "How do I join?",
+   "type": "h2"
+  },
+  {
+   "text": "Download Huntz from the {a:https://apps.apple.com/app/id6802558635|App Store}, open a reading Hunt in Discover or Happening now, and read its rules. You must be 18 or older. Hunts run as weekly editions, so a new one starts regularly. Android is coming; the notify form on the {a:/|home page} will email you when it launches.",
+   "type": "p"
+  },
+  {
+   "text": "Not sure what a Hunt is yet? {a:/how-it-works|How Huntz works} walks through one from stake to payout, and the {a:/faq|FAQ} covers the rest.",
+   "type": "p"
+  },
+  {
+   "text": "Ready to try one? {a:https://apps.apple.com/app/id6802558635|Download Huntz on the App Store}.",
+   "type": "p"
+  }
+ ],
+ "eyebrow": "READING HUNTS",
+ "h1": "A daily reading challenge with a deposit you earn back.",
+ "meta_description": "A daily reading challenge on Huntz: stake $25 to $500 as a deposit, write a short reflection each day, and finish to get it back plus a share of forfeits.",
+ "title_tag": "Reading Challenge With a Deposit | Huntz",
+ "updated": "2026-11-28"
+}
