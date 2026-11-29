@@ -135,8 +135,16 @@ test('card copy is escaped, template expressions stay literal, and replacement d
 test('sitemap includes every page of Discover and drops removed Hunts on regeneration', async () => {
   const first = await render(sitemap.handle, async (url) => new URL(url).searchParams.has('cursor')
     ? page([{ ...item, id: 'second' }]) : page([item], 'next'));
-  assert.match(first.body, /https:\/\/huntz.ai\/hunt\/public-hunt/);
-  assert.match(first.body, /https:\/\/huntz.ai\/hunt\/second/);
+  // One host: crawlers get www for every Hunt (the apex serves the same route for Universal Links).
+  assert.ok(first.body.includes('<loc>https://www.huntz.ai/hunt/public-hunt</loc>'));
+  assert.ok(first.body.includes('<loc>https://www.huntz.ai/hunt/second</loc>'));
+  assert.doesNotMatch(first.body, /<loc>https:\/\/huntz\.ai\//, 'no apex URL in the sitemap');
+  assert.doesNotMatch(first.body, /<url><loc>https:\/\/www\.huntz\.ai\/hunt\/public-hunt<\/loc><lastmod>/, 'no lastmod when Discover exposes none');
+  const stamped = await render(sitemap.handle, async () => page([{ ...item, updatedAt: '2026-10-02T18:30:00Z' },
+    { ...item, id: 'bad-stamp', updatedAt: 'nope', publishedAt: '2026-09-30T01:00:00Z' }]));
+  assert.ok(stamped.body.includes('<loc>https://www.huntz.ai/hunt/public-hunt</loc><lastmod>2026-10-02</lastmod>'));
+  assert.ok(stamped.body.includes('<loc>https://www.huntz.ai/hunt/bad-stamp</loc><lastmod>2026-09-30</lastmod>'), 'publishedAt when updatedAt is unusable');
+  assert.match(first.body, /<loc>https:\/\/www\.huntz\.ai\/about<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, 'static entries carry a lastmod');
   assert.ok(first.body.includes('<loc>https://www.huntz.ai/about</loc>'));
   const closed = await render(sitemap.handle, async () => page([]));
   assert.equal(closed.body, baseSitemap);
@@ -152,7 +160,7 @@ test('PUBLIC open detail confirmed in Discover is crawlable with canonical, OG, 
     return upstream()(url);
   }, '/hunt/public-hunt?ref=SECRET_REF&via=SECRET_VIA');
   assert.match(result.body, /name="robots" content="index, follow"/);
-  assert.match(result.body, /rel="canonical" href="https:\/\/huntz.ai\/hunt\/public-hunt"/);
+  assert.match(result.body, /rel="canonical" href="https:\/\/www.huntz.ai\/hunt\/public-hunt"/);
   assert.match(result.body, /name="description" content="Read and reflect daily\."/);
   for (const value of ['21 days', 'Reflection each day', 'October 20, 2026', 'From $25', 'Jordan']) assert.ok(result.body.includes(value));
   assert.doesNotMatch(result.body + calls.join(''), /SECRET_REF|SECRET_VIA|[?&](?:ref|via)=|978654321|876543219/);

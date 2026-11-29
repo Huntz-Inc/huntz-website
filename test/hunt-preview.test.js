@@ -220,7 +220,7 @@ test('a resolved Hunt gets escaped details above the existing steps', async () =
     assert.match(r.text, /<meta name="description" content="Hosted by Jordan\. Starts October 5, 2026\. 14 days\.">/);
     assert.match(r.text, /<meta property="og:title" content="Read 12 Books \| Huntz">/);
     assert.match(r.text, /<meta property="og:description" content="Hosted by Jordan\. Starts October 5, 2026\. 14 days\.">/);
-    assert.match(r.text, /<meta property="og:url" content="https:\/\/huntz\.ai\/hunt\/read-12-books">/);
+    assert.match(r.text, /<meta property="og:url" content="https:\/\/www\.huntz\.ai\/hunt\/read-12-books">/);
     assert.match(r.text, /<meta property="og:image" content="https:\/\/api\.huntz\.ai\/v1\/hunts\/read-12-books\/cover-art\?v=asset-1">/);
 
     // Untouched: robots, site_name, og:type, twitter:card, and everything from <body> on.
@@ -282,7 +282,7 @@ test('a decoded id round-trips through encodeURIComponent into the upstream URL 
   try {
     const r = await server.get('/hunt/' + encodeURIComponent('hunt.id~2026'));
     assert.equal(calls[0], 'https://api.huntz.ai/v1/hunts/hunt.id~2026');
-    assert.match(r.text, /<meta property="og:url" content="https:\/\/huntz\.ai\/hunt\/hunt\.id~2026">/);
+    assert.match(r.text, /<meta property="og:url" content="https:\/\/www\.huntz\.ai\/hunt\/hunt\.id~2026">/);
   } finally {
     await server.close();
   }
