@@ -21,7 +21,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const ROOT = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(ROOT, 'build', 'home-template.generated.html'), 'utf8');
 
 /** The markup from one marker up to the next, both required to exist. */
 function between(startMarker, endMarker, src = html) {

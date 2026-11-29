@@ -176,8 +176,8 @@ test('buttons: every App Store link is a plain anchor to the listing: no handler
     }
   }
   // The home page fills the template value from one constant, the same URL.
-  assert.match(read('index.html'), /APP_STORE_URL = 'https:\/\/apps\.apple\.com\/app\/id6802558635'/);
-  assert.match(read('index.html'), /appStoreUrl: this\.APP_STORE_URL/);
+  assert.match(read('build/home-template.generated.html'), /APP_STORE_URL = 'https:\/\/apps\.apple\.com\/app\/id6802558635'/);
+  assert.match(read('build/home-template.generated.html'), /appStoreUrl: this\.APP_STORE_URL/);
 });
 
 test('script: plain ES5 and ASCII, and it never redirects, cancels a click, reads the URL or stores anything', () => {
