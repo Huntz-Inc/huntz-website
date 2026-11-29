@@ -56,6 +56,38 @@ a:focus-visible,button:focus-visible{ outline:2px solid #C24E1F; outline-offset:
   [data-hz-footernav] a{ display:flex; align-items:center; min-height:44px; margin-left:0 !important }
 }
 
+
+/* Article body: a measure that stays readable, and a table that restacks rather
+   than scrolling sideways on a phone - the same treatment the legal pages give
+   their retention table. */
+article h2{ text-wrap:pretty !important }
+[data-hz-toc] a{ color:#4A453C; text-decoration:none; border-bottom:1px solid rgba(22,19,14,.16) }
+[data-hz-toc] a:hover{ color:#C24E1F }
+[data-hz-tablewrap]{ margin:0 0 22px; overflow-x:auto; -webkit-overflow-scrolling:touch }
+[data-hz-table]{ width:100%; border-collapse:collapse; font:400 14.5px/1.55 'Figtree',Arial,Helvetica,sans-serif; color:#4A453C }
+[data-hz-table] caption{ caption-side:bottom; padding-top:12px; font:400 12.5px/1.6 'Figtree',Arial,Helvetica,sans-serif;
+  color:#6E6759; text-align:left }
+[data-hz-table] th{ text-align:left; font:700 10.5px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing:.13em;
+  text-transform:uppercase; color:#6E6759; padding:0 16px 10px 0;
+  border-bottom:1px solid rgba(22,19,14,.20) }
+[data-hz-table] td{ padding:13px 16px 13px 0; border-bottom:1px solid rgba(22,19,14,.10);
+  vertical-align:top }
+[data-hz-table] td:first-child{ font-weight:600; color:#16130E }
+@media (max-width:640px){
+  [data-hz-tablewrap]{ overflow-x:visible }
+  /* Once the table is no longer a table, caption-side stops applying and the
+     caption would jump above the rows. Flex ordering puts it back underneath. */
+  [data-hz-table]{ display:flex; flex-direction:column; width:auto }
+  [data-hz-table] caption{ order:2; padding-top:10px }
+  [data-hz-table] tbody{ order:1 }
+  [data-hz-table] tbody,[data-hz-table] tr,[data-hz-table] td{ display:block; width:auto }
+  [data-hz-table] thead{ display:none }
+  [data-hz-table] tr{ padding:15px 0; border-bottom:1px solid rgba(22,19,14,.14) }
+  [data-hz-table] td{ padding:0 0 8px; border:0 }
+  [data-hz-table] td::before{ content:attr(data-label); display:block; font:700 9.5px 'Figtree',Arial,Helvetica,sans-serif;
+    letter-spacing:.13em; text-transform:uppercase; color:#6E6759; margin-bottom:3px }
+}
+
 @media print{ header,[data-cta],#hz-menu{ display:none !important } body::before{ display:none } body{ background:#fff } }
 </style>
 <script>
@@ -261,7 +293,7 @@ a:focus-visible,button:focus-visible{ outline:2px solid #C24E1F; outline-offset:
 <h2 style="margin:38px 0 12px;font:600 clamp(23px,2.5vw,30px)/1.2 'Playfair Display','Times New Roman',serif;letter-spacing:-.012em;color:#16130E;text-wrap:balance">How does proof work for a reading Hunt?</h2>
 <p style="margin:0 0 15px;font:400 15.5px/1.75 'Figtree',Arial,Helvetica,sans-serif;color:#4A453C;text-wrap:pretty">Each day you write a short reflection about what you read, between 120 and 1,200 characters, in answer to a prompt in the app. Reflections are checked by an automated first pass and by a person when anything is unclear.</p>
 <p style="margin:0 0 15px;font:400 15.5px/1.75 'Figtree',Arial,Helvetica,sans-serif;color:#4A453C;text-wrap:pretty">Want to pair reading with an early start? The wake-up and read Hunt combines a wake-time photo check-in with a reflection due later the same morning.</p>
-<div data-hz-tablewrap><table data-hz-table><caption>What a reading Hunt asks of you.</caption><thead><tr><th scope="col"></th><th scope="col">Details</th></tr></thead><tbody><tr><td data-label="">Stake</td><td data-label="Details">$25 to $500, each Hunt sets its range</td></tr><tr><td data-label="">Length</td><td data-label="Details">7, 14, 21, 28 or 30 days, set by the host</td></tr><tr><td data-label="">Daily proof</td><td data-label="Details">A short written reflection</td></tr><tr><td data-label="">Grace</td><td data-label="Details">Grace days are built in; the Hunt's rules show how many</td></tr><tr><td data-label="">Finishers get</td><td data-label="Details">Their whole stake back plus a share of forfeited stakes</td></tr></tbody></table></div>
+<div data-hz-tablewrap><table data-hz-table><caption>What a reading Hunt asks of you.</caption><thead><tr><th scope="col">Topic</th><th scope="col">What to know</th></tr></thead><tbody><tr><td data-label="Topic">Stake</td><td data-label="What to know">$25 to $500, each Hunt sets its range</td></tr><tr><td data-label="Topic">Length</td><td data-label="What to know">7, 14, 21, 28 or 30 days, set by the host</td></tr><tr><td data-label="Topic">Daily proof</td><td data-label="What to know">A short written reflection</td></tr><tr><td data-label="Topic">Grace</td><td data-label="What to know">Grace days are built in; the Hunt's rules show how many</td></tr><tr><td data-label="Topic">Finishers get</td><td data-label="What to know">Their whole stake back plus a share of forfeited stakes</td></tr></tbody></table></div>
 <h2 style="margin:38px 0 12px;font:600 clamp(23px,2.5vw,30px)/1.2 'Playfair Display','Times New Roman',serif;letter-spacing:-.012em;color:#16130E;text-wrap:balance">What happens if I miss a day of reading?</h2>
 <p style="margin:0 0 15px;font:400 15.5px/1.75 'Figtree',Arial,Helvetica,sans-serif;color:#4A453C;text-wrap:pretty">A missed day is covered by a grace day if the Hunt gives you one, and the rules show how many. Past that, each missed day counts against you, and missing more than the Hunt allows means you do not finish and your stake is forfeited.</p>
 <h2 style="margin:38px 0 12px;font:600 clamp(23px,2.5vw,30px)/1.2 'Playfair Display','Times New Roman',serif;letter-spacing:-.012em;color:#16130E;text-wrap:balance">Who gets the money when someone quits?</h2>
