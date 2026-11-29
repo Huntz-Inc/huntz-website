@@ -29,12 +29,14 @@ PAGES = {
     "/how-it-works": "how-it-works.html",
     "/accountability-challenges": "accountability-challenges.html",
     "/blog": "blog.html",
-    "/blog/best-accountability-apps-2026": "blog/best-accountability-apps-2026.html",
-    "/blog/why-you-dont-achieve-your-goals": "blog/why-you-dont-achieve-your-goals.html",
 }
+# Every build/blog/<slug>.json is an article at /blog/<slug>; deriving the list
+# means a new article cannot ship without these checks covering it.
+ARTICLES = [f"/blog/{p.stem}" for p in sorted((ROOT / "build/blog").glob("*.json"))]
+for _route in ARTICLES:
+    PAGES[_route] = f"{_route[1:]}.html"
 # Articles keep the author's voice, em dashes and all, so they are excluded from
 # the marketing-copy rules that apply to the hand-written pages.
-ARTICLES = ["/blog/best-accountability-apps-2026", "/blog/why-you-dont-achieve-your-goals"]
 
 failures = []
 
@@ -650,6 +652,8 @@ for route in ARTICLES:
     # and that same-site, same-tab download link is not a citation.
     article_body = t[t.index("<article>"):t.index("</article>")]
     for href in re.findall(r'<a href="(https://[^"]+)"[^>]*>', article_body):
+        if href == APP_STORE_URL:
+            continue  # Huntz's own listing is a plain same-tab store button, never a citation
         tag = re.search(r'<a href="' + re.escape(href) + r'"[^>]*>', article_body).group(0)
         if 'rel="noopener noreferrer"' not in tag or 'target="_blank"' not in tag:
             fail(f"{route}: external link {href} is not target=_blank + rel=noopener noreferrer")
@@ -1212,6 +1216,34 @@ for rule in vercel.get("headers", []):
     if any(h["key"] == "Content-Security-Policy" for h in rule["headers"]) and \
             rule["source"] not in ("/mailbox/gmail-action/pair", "/payouts/(return|refresh)", "/auth/callback"):
         fail(f"vercel.json: {rule['source']} sets a CSP; the analytics script needs the PostHog hosts allowed there")
+
+
+# ---- internal links resolve (2026-11-28) ----
+# Every root-relative href on every built public page must land on a page we
+# serve (or an existing file), so a comparison article cannot link to a slug
+# that was renamed or never written.
+_served = set(PAGES) | {"/hunt", "/auth/callback", "/blog"}
+for path, fname in PAGES.items():
+    for href in re.findall(r'href="(/[^"]*)"', (ROOT / fname).read_text()):
+        target = re.split(r"[#?]", href)[0] or "/"
+        if target in _served or (ROOT / target.lstrip("/")).is_file() or \
+                (ROOT / (target.strip("/") + ".html")).is_file() or target.startswith(("/hunt/", "/assets/")):
+            continue
+        fail(f"{path}: internal link {href} does not resolve to a built page")
+
+# ---- article freshness (2026-11-28) ----
+for route in ARTICLES:
+    src = json.loads((ROOT / f"build/blog{route[len('/blog'):]}.json").read_text())
+    html_ = (ROOT / PAGES[route]).read_text()
+    upd = src.get("updated")
+    ld_ = re.findall(r'"dateModified":\s*"([^"]+)"', html_)
+    if ld_ != [upd or src["published"]]:
+        fail(f"{route}: JSON-LD dateModified {ld_} does not match the source")
+    shows = "Last updated" in html_
+    if shows != bool(upd and upd != src["published"]):
+        fail(f"{route}: 'Last updated' line {'present' if shows else 'missing'} against the source dates")
+    if f'>{src.get("eyebrow", "BLOG")}</div>' not in html_:
+        fail(f"{route}: eyebrow {src.get('eyebrow', 'BLOG')!r} not rendered")
 
 
 if failures:
