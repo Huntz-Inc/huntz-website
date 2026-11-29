@@ -13,12 +13,12 @@
    "type": "p"
   },
   {
-   "alt": "Huntz app proof screen asking for a short live clip recorded in the app, with a record button.",
-   "caption": "The proof screen in the Huntz app: a short live clip recorded in the app, with no camera-roll uploads.",
-   "h": 1170,
-   "src": "huntz-app-live-clip-proof-check-in.png",
+   "alt": "Huntz app exercise check-in screen with a Start session button and two alternatives, Use a photo instead and Use a short video instead.",
+   "caption": "One workout a day, three ways to prove it: start a timed session read through Apple Health, or switch to a photo or a short video recorded in the app.",
+   "h": 1688,
+   "src": "huntz-app-workout-exercise-check-in.png",
    "type": "image",
-   "w": 540
+   "w": 780
   },
   {
    "text": "An automated first pass checks each submission against the Hunt's published rules, and a person reviews anything the system cannot clear. If your health data cannot be read, the day goes to review instead of counting against you.",
