@@ -13,6 +13,14 @@
    "type": "p"
   },
   {
+   "alt": "Huntz app finished-Hunt screen showing a full streak grid, the stake returned and the share of forfeited stakes.",
+   "caption": "A finished Hunt in the Huntz app: the full streak, your stake returned and a share of forfeited stakes.",
+   "h": 1170,
+   "src": "huntz-app-hunt-complete-stake-returned.png",
+   "type": "image",
+   "w": 540
+  },
+  {
    "text": "You can submit as soon as you hit the goal, without waiting for the day to end. If the day closes with a readable total under the goal, it settles as a missed day and keeps your total on record. Automated checks make the first pass, and a person reviews anything unclear.",
    "type": "p"
   },
@@ -106,6 +114,7 @@
  "eyebrow": "STEP HUNTS",
  "h1": "A daily step challenge with money on the line.",
  "meta_description": "A daily step challenge on Huntz: stake $25 to $500, hit the step goal every day, and finishers split the stakes of those who quit.",
+ "og_image": "/assets/social/og-step-challenge.jpg",
  "title_tag": "Step Challenge With Money on the Line | Huntz",
  "updated": "2026-11-28"
 }

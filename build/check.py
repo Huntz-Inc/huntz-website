@@ -29,6 +29,7 @@ PAGES = {
     "/how-it-works": "how-it-works.html",
     "/accountability-challenges": "accountability-challenges.html",
     "/blog": "blog.html",
+    "/press": "press.html",
 }
 # Use-case pages (build/pages/<slug>.json): derived from the page list so a new
 # one cannot ship without the per-page rules further down covering it.
@@ -438,7 +439,7 @@ elif not (ROOT / "icon-512.png").exists():
 
 # ---- navigation, active route, footer (2026-08-13) ----
 ROUTES = ["/", "/how-it-works", "/accountability-challenges", "/faq", "/about",
-          "/contact", "/terms", "/privacy"]
+          "/contact", "/press", "/terms", "/privacy"]
 NAV_PAGES = {p: f for p, f in PAGES.items() if p not in ("/terms", "/privacy")}
 
 for path, fname in NAV_PAGES.items():
@@ -618,7 +619,7 @@ if "novalidate" not in contact:
 # ---- no credential or environment value may reach a generated page ----
 API = ROOT / "api"
 SECRET_NAMES = ("HUNTZ_SMTP_PASSWORD",)
-for f in [ROOT / v for v in PAGES.values()] + sorted(ROOT.glob("assets/*")):
+for f in [ROOT / v for v in PAGES.values()] + [f for f in sorted(ROOT.glob("assets/*")) if f.is_file()]:
     t = f.read_text()
     for n in SECRET_NAMES:
         if n in t:
@@ -1308,6 +1309,39 @@ for route in ARTICLES:
         fail(f"{route}: eyebrow {src.get('eyebrow', 'BLOG')!r} not rendered")
 
 
+# ---- product imagery and /press (2026-11-28) ----
+import json as _json
+_press = (ROOT / "press.html").read_text()
+if "<title>Huntz Press Kit | Huntz</title>" not in _press or ">Huntz press kit</h1>" not in _press:
+    fail("/press: title or H1 changed")
+for needle in ("Huntz is a challenge app where you put real money on your goal and get it back when you finish",
+               "is not a hunting app, a treasure-hunt app or a scavenger-hunt app", "team@huntz.ai"):
+    if needle not in _press:
+        fail(f"/press: missing {needle!r}")
+for _slug in ("wake-up-challenge", "step-challenge", "workout-challenge", "reading-challenge", "group-accountability"):
+    _t = (ROOT / f"{_slug}.html").read_text()
+    for _m in (f'og:image" content="https://www.huntz.ai/assets/social/og-{_slug}.jpg"',
+               f'twitter:image" content="https://www.huntz.ai/assets/social/og-{_slug}.jpg"'):
+        if _m not in _t:
+            fail(f"/{_slug}: per-page share image missing ({_m})")
+    if 'alt="Huntz app' not in _t or 'loading="lazy"' not in _t:
+        fail(f"/{_slug}: screenshot with Huntz app alt text and lazy loading missing")
+if 'alt="Huntz app' not in (ROOT / "how-it-works.html").read_text():
+    fail("/how-it-works: screenshot missing")
+for _f in sorted((ROOT / "assets/screens").iterdir()) + sorted((ROOT / "assets/social").iterdir()):
+    if _f.stat().st_size > 300_000:
+        fail(f"{_f.name}: over 300 KB")
+_home = (ROOT / "index.html").read_text()
+for _blob in __import__("re").findall(r'<script type="application/ld\+json">(.*?)</script>', _home):
+    _o = _json.loads(_blob)
+    if _o.get("@type") == "MobileApplication" and not (_o.get("screenshot") and _o.get("image")):
+        fail("/: MobileApplication lacks screenshot/image")
+    if _o.get("@type") == "Organization" and not (_o.get("logo") and _o.get("image")):
+        fail("/: Organization lacks logo/image")
+    for _u in (_o.get("screenshot") or []):
+        if not (ROOT / _u.replace("https://www.huntz.ai/", "")).exists():
+            fail(f"/: structured data screenshot missing on disk: {_u}")
+
 if failures:
     print(f"FAIL ({len(failures)}):")
     for m in failures:
@@ -1317,3 +1351,4 @@ print(f"OK: {len(PAGES)} pages, {len(titles)} unique titles, sitemap + robots + 
 print(f"OK: AASA at {len(AASA_FILES)} paths for {EXPECTED_APP_ID}, {SIGNED_ASSOCIATED_DOMAIN}, /hunt fallback token-safe")
 print(f"OK: /auth/callback fallback code-safe, apex routing matrix {len(MATRIX)}x2 verified")
 print(f"OK: analytics script once on {len(PAGES) + 1} public pages, absent from {len(ANALYTICS_OPT_OUT)} token-handling pages, one project token")
+print("OK: /press, per-page share cards, screenshots with alt text, JSON-LD images verified")

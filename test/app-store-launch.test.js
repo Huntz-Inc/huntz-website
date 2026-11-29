@@ -83,7 +83,7 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id6802558635';
 
 /** Every public page that embeds the shared chrome (drawer, nav pill, closing block). */
 const SHARED_CHROME_PAGES = [
-  'how-it-works.html', 'faq.html', 'about.html', 'contact.html',
+  'how-it-works.html', 'faq.html', 'about.html', 'contact.html', 'press.html',
   'accountability-challenges.html', 'blog.html',
   'wake-up-challenge.html', 'step-challenge.html', 'workout-challenge.html', 'reading-challenge.html',
   'group-accountability.html',
@@ -683,11 +683,11 @@ test('live: accountability-challenges.html\'s meta description says the app is a
 // build/in-app-notice.js, was added to every page with an App Store button;
 // test/in-app-notice.test.js covers it. 2026-11-01: re-pinned when the PostHog
 // analytics script, build/analytics.js, was added to every public page;
-// test/analytics.test.js covers it. 2026-11-15: re-pinned for the company address change to San Francisco.)
+// test/analytics.test.js covers it. 2026-11-15: re-pinned for the company address change to San Francisco. 2026-11-28: re-pinned for the Press footer link.)
 test('live: about.html is byte-for-byte the committed launched page (sha256 pin)', () => {
   const bytes = fs.readFileSync(path.join(ROOT, 'about.html'));
   const hash = crypto.createHash('sha256').update(bytes).digest('hex');
-  assert.equal(hash, '3aa4144010fce8ceea3eec323ab44ff82989d87274ea25cf42c9a65fd335336e',
+  assert.equal(hash, '33ed804d63f9aa37dbb93d5d6cdf9ed9a55bb0b8e07d4ffe886ec925010ae0ef',
     'about.html changed: the launched (APP_STORE_URL set) state must stay byte-for-byte identical to the committed page');
 });
 
@@ -898,7 +898,7 @@ test('live: api/_lib/hunt-fallback.html sends the recipient to the App Store (dr
 const APPLE_ITUNES_META = '<meta name="apple-itunes-app" content="app-id=6802558635">';
 
 const PUBLIC_PAGES = [
-  'index.html', 'how-it-works.html', 'faq.html', 'about.html', 'contact.html',
+  'index.html', 'how-it-works.html', 'faq.html', 'about.html', 'contact.html', 'press.html',
   'accountability-challenges.html', 'blog.html',
   'wake-up-challenge.html', 'step-challenge.html', 'workout-challenge.html', 'reading-challenge.html',
   'group-accountability.html',
