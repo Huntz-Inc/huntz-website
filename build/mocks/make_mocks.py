@@ -98,9 +98,9 @@ def back(title=None, right=""):
     t = f'<div class="title" style="flex:1">{title}</div>' if title else '<div style="flex:1"></div>'
     return f'<div class="hdr"><div class="side"><div class="back"><i></i></div></div>{t}<div style="flex-shrink:0">{right}</div></div>'
 
-def page(body):
-    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{STATUS}'
-            f'{body}<div class="home"></div></body></html>')
+def page(body, time="9:41", home=True):
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{STATUS.replace('9:41', time)}'
+            f'{body}{'<div class="home"></div>' if home else ''}</body></html>')
 
 def tally(states):
     cls = {"done": "done", "grace": "grace", "today": "tdy", "todo": "todo"}
@@ -144,20 +144,44 @@ def step_screen():
 </div>
 </div>''')
 
-# ---- 2. wake-up Hunt: app/(app)/evidence/camera/[windowId].tsx (companion check-in, second photo pending) ----
+# ---- 2. wake-up Hunt: my-hunts/[huntId].tsx dayStepsCard + src/ui/DayStepsList.tsx + src/evidence/dayParts.ts ----
+def day_step(title, detail, state, strong, first=False):
+    c = "#fff" if strong else "rgba(255,255,255,.8)"
+    bt = "" if first else "border-top:.5px solid rgba(255,255,255,.8);"
+    return (f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0;{bt}">'
+            f'<div style="flex:1"><div class="titleSm" style="color:#fff">{title}</div>'
+            f'<div class="captionSm" style="color:rgba(255,255,255,.8);margin-top:2px">{detail}</div></div>'
+            f'<div class="caption" style="color:{c};text-align:right;max-width:45%">{state}</div></div>')
+
 def wake_screen():
-    return page('''<div class="screen">
-''' + back("Photo evidence") + '''
-<div class="display" style="margin:8px 0 16px">Day 6<span class="accent">.</span></div>
-<div class="card">
-  <div class="ch"><div class="ct">Check-in</div></div>
-  <div class="step"><div class="mk accent">&#10003;</div><div class="b"><div class="hd"><div class="tt">First photo</div><div class="vv">5:57 AM</div></div></div></div>
-  <div class="step"><div class="mk muted">&#9675;</div><div class="b"><div class="hd"><div class="tt">Second photo</div><div class="vv">6:17 to 6:37 AM</div></div>
-    <div class="sub">We'll ask once, at a random minute. You'll have 5 minutes.</div></div></div>
-  <div class="body" style="font:400 16px/23.68px 'Schibsted Grotesk'">Keep Huntz handy so you don't miss it.</div>
-  <div class="bodySm" style="margin-top:8px">Next: write your reflection by 8:00 AM PST.</div>
+    states = ["done", "done", "grace", "done", "done", "today", "todo"]
+    group = f'<div class="pill">{svg(MESSAGES, 18, "#AA5820", 2.2)}<span>Group</span></div>'
+    return page(f'''<div class="screen">
+{back(right=group)}
+<div class="displaySm" style="margin-top:8px">6am Club</div>
+{host_row("Day 6 of 7 · Hosted by Huntz")}
+<div class="today">
+  <div class="title h">Today’s steps</div>
+  <div style="margin-top:4px">
+  {day_step("1. Wake-up check-in", "By 6:00 AM PST (in 12m)", "Up next", True, True)}
+  {day_step("2. Reading reflection", "By 8:00 AM PST (in 2h)", "After your check-in", False)}
+  </div>
+  <div class="cta buttonSm">Take photo</div>
 </div>
-</div>''')
+<div class="card roomy" style="margin-bottom:16px">
+  <div class="ch"><div class="ct">Your streak</div>{svg(SHARE, 18)}</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0">
+    <div class="titleSm">5 of 7 days · grace used</div><span class="badge" style="background:var(--sunken);color:var(--ink)">Due</span></div>
+  {tally(states)}{legend({"done","grace","today","todo"})}
+  <div class="kv" style="margin-top:12px"><span>Grace days remaining</span><strong style="color:var(--muted)">0 of 1</strong></div>
+</div>
+<div class="money">
+  <div class="m"><b>$50</b><span>your stake</span></div>
+  <div class="m"><b style="color:var(--accent)">+$18</b><span>estimated bonus</span></div>
+  <div class="m"><b>$620</b><span>pool</span></div>
+  <div class="note">Pool includes your stake. Bonus may change.</div>
+</div>
+</div>''', "5:48")
 
 # ---- 3. workout Hunt: app/(app)/evidence/health/[windowId].tsx (exercise check-in, before the session) ----
 def workout_screen():
@@ -174,7 +198,7 @@ def workout_screen():
     <div class="sbtn">Use a short video instead</div>
   </div>
 </div>
-</div>''')
+</div>''', home=False)
 
 # ---- 4. reading Hunt: app/(app)/reading/[participationId]/reflect.tsx ----
 REFLECTION = ("Today's chapters were about how small daily habits add up. The author's main idea is that you do not need "
@@ -243,9 +267,13 @@ def group_screen():
     <div class="body" style="flex:1;color:var(--muted)">Message your Hunt</div></div></div>
 </div>''')
 
+# Screens whose content ends in the upper part of the frame are cropped to the content plus a margin
+# (css px height; the status bar and back button stay at the top).
+CROP = {"huntz-app-workout-exercise-check-in.png": 582}
+
 SCREENS = [
     ("huntz-app-step-hunt-today-card.png", step_screen),
-    ("huntz-app-wake-up-check-in-second-photo.png", wake_screen),
+    ("huntz-app-wake-up-hunt-today-card.png", wake_screen),
     ("huntz-app-workout-exercise-check-in.png", workout_screen),
     ("huntz-app-reading-reflection-composer.png", reading_screen),
     ("huntz-app-group-chat-check-in-cards.png", group_screen),
@@ -256,7 +284,7 @@ def render(name, fn, tmp):
     src.write_text(fn())
     out = ROOT / "assets/screens" / name
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
-                    "--window-size=390,844", "--virtual-time-budget=12000", f"--screenshot={out}", f"file://{src}"],
+                    f"--window-size=390,{CROP.get(name, 844)}", "--virtual-time-budget=12000", f"--screenshot={out}", f"file://{src}"],
                    check=True, capture_output=True)
     print(out.relative_to(ROOT), out.stat().st_size)
 

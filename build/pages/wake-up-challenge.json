@@ -13,10 +13,10 @@
    "type": "p"
   },
   {
-   "alt": "Huntz app wake-up check-in screen: first photo done at 5:57 AM, a second photo expected between 6:17 and 6:37 AM, and the reflection due by 8:00 AM.",
-   "caption": "First photo in at 5:57 AM, ahead of a 6:00 wake time. The second photo arrives at a random minute inside the window shown, and the card tells you the reflection is due by 8:00 AM.",
+   "alt": "Huntz app Hunt screen for a wake-up Hunt: the Today card lists the wake-up check-in due by 6:00 AM and the reading reflection due by 8:00 AM, above the streak grid and the stake.",
+   "caption": "The day is two steps: a wake-up check-in due by 6:00 AM, then a reflection due by 8:00 AM that unlocks after it. Take photo opens the in-app camera; the second photo is asked for at a random minute afterward.",
    "h": 1688,
-   "src": "huntz-app-wake-up-check-in-second-photo.png",
+   "src": "huntz-app-wake-up-hunt-today-card.png",
    "type": "image",
    "w": 780
   },
