@@ -2120,6 +2120,39 @@ def human_date(iso: str) -> str:
     return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 
+ARTICLE_CSS = f"""
+/* Article body: a measure that stays readable, and a table that restacks rather
+   than scrolling sideways on a phone - the same treatment the legal pages give
+   their retention table. */
+article h2{{ text-wrap:pretty !important }}
+[data-hz-toc] a{{ color:{BODYC}; text-decoration:none; border-bottom:1px solid rgba(22,19,14,.16) }}
+[data-hz-toc] a:hover{{ color:{CLAY} }}
+[data-hz-tablewrap]{{ margin:0 0 22px; overflow-x:auto; -webkit-overflow-scrolling:touch }}
+[data-hz-table]{{ width:100%; border-collapse:collapse; font:400 14.5px/1.55 {SANS}; color:{BODYC} }}
+[data-hz-table] caption{{ caption-side:bottom; padding-top:12px; font:400 12.5px/1.6 {SANS};
+  color:{MUTED}; text-align:left }}
+[data-hz-table] th{{ text-align:left; font:700 10.5px {SANS}; letter-spacing:.13em;
+  text-transform:uppercase; color:{MUTED}; padding:0 16px 10px 0;
+  border-bottom:1px solid rgba(22,19,14,.20) }}
+[data-hz-table] td{{ padding:13px 16px 13px 0; border-bottom:1px solid rgba(22,19,14,.10);
+  vertical-align:top }}
+[data-hz-table] td:first-child{{ font-weight:600; color:{INK} }}
+@media (max-width:640px){{
+  [data-hz-tablewrap]{{ overflow-x:visible }}
+  /* Once the table is no longer a table, caption-side stops applying and the
+     caption would jump above the rows. Flex ordering puts it back underneath. */
+  [data-hz-table]{{ display:flex; flex-direction:column; width:auto }}
+  [data-hz-table] caption{{ order:2; padding-top:10px }}
+  [data-hz-table] tbody{{ order:1 }}
+  [data-hz-table] tbody,[data-hz-table] tr,[data-hz-table] td{{ display:block; width:auto }}
+  [data-hz-table] thead{{ display:none }}
+  [data-hz-table] tr{{ padding:15px 0; border-bottom:1px solid rgba(22,19,14,.14) }}
+  [data-hz-table] td{{ padding:0 0 8px; border:0 }}
+  [data-hz-table] td::before{{ content:attr(data-label); display:block; font:700 9.5px {SANS};
+    letter-spacing:.13em; text-transform:uppercase; color:{MUTED}; margin-bottom:3px }}
+}}
+"""
+
 PAGES_DIR = BUILD / "pages"
 CONTENT_PAGES = []
 for spec_path in sorted(PAGES_DIR.glob("*.json")):
@@ -2159,7 +2192,7 @@ for spec_path in sorted(PAGES_DIR.glob("*.json")):
             .replace("{{DRAWER}}", drawer(nav_current, "/#waitlist"))
             .replace("{{FOOTER_NAV}}", footer_nav(nav_current))
             .replace("{{NAV_JS}}", NAV_JS + "\n" + IN_APP_JS)
-            .replace("{{PAGE_CSS}}", FORM_CSS + "\n" if slug == "contact" else "")
+            .replace("{{PAGE_CSS}}", FORM_CSS + "\n" if slug == "contact" else (ARTICLE_CSS + "\n" if '"type": "table"' in json.dumps(spec["blocks"]) else ""))
             .replace("{{PAGE_JS}}", CONTACT_JS + "\n" if slug == "contact" else "")
             .replace("{{BODY}}", body))
     assert "{{" not in page, f"unfilled placeholder in {slug}.html"
@@ -2183,38 +2216,6 @@ BLOG_TITLE_TAG = "Huntz Blog | Accountability, Goals and Follow-Through"
 BLOG_DESC = ("Notes on accountability from the team building Huntz: why goals fall apart, "
              "what holds them together, and how the accountability apps compare.")
 
-ARTICLE_CSS = f"""
-/* Article body: a measure that stays readable, and a table that restacks rather
-   than scrolling sideways on a phone - the same treatment the legal pages give
-   their retention table. */
-article h2{{ text-wrap:pretty !important }}
-[data-hz-toc] a{{ color:{BODYC}; text-decoration:none; border-bottom:1px solid rgba(22,19,14,.16) }}
-[data-hz-toc] a:hover{{ color:{CLAY} }}
-[data-hz-tablewrap]{{ margin:0 0 22px; overflow-x:auto; -webkit-overflow-scrolling:touch }}
-[data-hz-table]{{ width:100%; border-collapse:collapse; font:400 14.5px/1.55 {SANS}; color:{BODYC} }}
-[data-hz-table] caption{{ caption-side:bottom; padding-top:12px; font:400 12.5px/1.6 {SANS};
-  color:{MUTED}; text-align:left }}
-[data-hz-table] th{{ text-align:left; font:700 10.5px {SANS}; letter-spacing:.13em;
-  text-transform:uppercase; color:{MUTED}; padding:0 16px 10px 0;
-  border-bottom:1px solid rgba(22,19,14,.20) }}
-[data-hz-table] td{{ padding:13px 16px 13px 0; border-bottom:1px solid rgba(22,19,14,.10);
-  vertical-align:top }}
-[data-hz-table] td:first-child{{ font-weight:600; color:{INK} }}
-@media (max-width:640px){{
-  [data-hz-tablewrap]{{ overflow-x:visible }}
-  /* Once the table is no longer a table, caption-side stops applying and the
-     caption would jump above the rows. Flex ordering puts it back underneath. */
-  [data-hz-table]{{ display:flex; flex-direction:column; width:auto }}
-  [data-hz-table] caption{{ order:2; padding-top:10px }}
-  [data-hz-table] tbody{{ order:1 }}
-  [data-hz-table] tbody,[data-hz-table] tr,[data-hz-table] td{{ display:block; width:auto }}
-  [data-hz-table] thead{{ display:none }}
-  [data-hz-table] tr{{ padding:15px 0; border-bottom:1px solid rgba(22,19,14,.14) }}
-  [data-hz-table] td{{ padding:0 0 8px; border:0 }}
-  [data-hz-table] td::before{{ content:attr(data-label); display:block; font:700 9.5px {SANS};
-    letter-spacing:.13em; text-transform:uppercase; color:{MUTED}; margin-bottom:3px }}
-}}
-"""
 
 
 def reading_time(blocks) -> str:
