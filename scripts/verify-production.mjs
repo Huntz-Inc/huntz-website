@@ -155,7 +155,7 @@ async function main() {
     } catch { fail(`${url} has invalid or missing JSON-LD`); }
   }
   const landing = await (await siteFetch(WWW + '/')).text();
-  const shareTitle = 'Huntz: Become someone who finishes.';
+  const shareTitle = 'Huntz: Accountability Challenges With Real Money Stakes';
   for (const tag of [`<title>${shareTitle}</title>`,
     `<meta property="og:title" content="${shareTitle}">`,
     `<meta name="twitter:title" content="${shareTitle}">`,

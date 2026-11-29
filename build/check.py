@@ -30,6 +30,23 @@ PAGES = {
     "/accountability-challenges": "accountability-challenges.html",
     "/blog": "blog.html",
 }
+# Use-case pages (build/pages/<slug>.json): derived from the page list so a new
+# one cannot ship without the per-page rules further down covering it.
+USE_CASES = {
+    "/wake-up-challenge": ("Wake-Up Challenge With Real Money Stakes | Huntz",
+        "A wake-up challenge where oversleeping costs you money.", "/blog/huntz-vs-forfeit"),
+    "/step-challenge": ("Step Challenge With Money on the Line | Huntz",
+        "A daily step challenge with money on the line.", "/blog/huntz-vs-stepbet"),
+    "/workout-challenge": ("Workout Challenge Where Quitting Costs You | Huntz",
+        "A daily workout challenge where quitting costs you money.", "/blog/huntz-vs-forfeit"),
+    "/reading-challenge": ("Reading Challenge With a Deposit | Huntz",
+        "A daily reading challenge with a deposit you earn back.", "/blog/huntz-vs-stickk"),
+    "/group-accountability": ("Group Accountability With a Money Pot | Huntz",
+        "Group accountability where the pot goes to the people who finish.",
+        "/blog/apps-that-make-you-pay-when-you-skip-a-habit"),
+}
+for _p in USE_CASES:
+    PAGES[_p] = f"{_p[1:]}.html"
 # Every build/blog/<slug>.json is an article at /blog/<slug>; deriving the list
 # means a new article cannot ship without these checks covering it.
 ARTICLES = [f"/blog/{p.stem}" for p in sorted((ROOT / "build/blog").glob("*.json"))]
@@ -165,9 +182,9 @@ for needle in (">Make</span>", ">something<span", 'id="familiar"', "Sound famili
 # stands on its own. The share card's titles are the closing line.
 if home_text.count("The marketplace for accountability.") != 1 or "Put your money where your goals are" in home_text:
     fail("/: the footer brand block should carry the page's one tagline, and the retired brand line should be gone")
-for tag in ('<title>Huntz: Become someone who finishes.</title>',
-            '<meta property="og:title" content="Huntz: Become someone who finishes.">',
-            '<meta name="twitter:title" content="Huntz: Become someone who finishes.">'):
+for tag in ('<title>Huntz: Accountability Challenges With Real Money Stakes</title>',
+            '<meta property="og:title" content="Huntz: Accountability Challenges With Real Money Stakes">',
+            '<meta name="twitter:title" content="Huntz: Accountability Challenges With Real Money Stakes">'):
     if tag not in home:
         fail(f"/: share card title missing: {tag}")
 # "Sound familiar?" is three cards on the mechanic steps' card system (founder
@@ -218,6 +235,50 @@ for path in ("/about", "/contact", "/faq", "/how-it-works", "/accountability-cha
     body = t[t.index("<main"):].replace(CONTACT_SUCCESS, "")
     if "—" in body:
         fail(f"{path}: em dash in marketing copy")
+
+# Use-case pages (AEO): query-shaped title and H1, 450-700 words, a direct answer
+# under the H1, question H2s, one table, a comparison link, an App Store link,
+# a visible last-updated date, breadcrumbs, and links in from the hub and home.
+import html as _html
+_BANNED = ("could not", "we read", "pages we", "blocked", "not stated", "cannot tell", "unverified",
+           "do not say", "does not say", "not confirmed", "join fee")
+_hub = (ROOT / "accountability-challenges.html").read_text()
+for path, (title, h1, compare) in USE_CASES.items():
+    t = (ROOT / PAGES[path]).read_text()
+    if f"<title>{title}</title>" not in t or len(title) >= 60 or not title.endswith(" | Huntz"):
+        fail(f"{path}: title tag is not {title!r} (under 60 chars, ending '| Huntz')")
+    if f">{h1}</h1>" not in t:
+        fail(f"{path}: H1 is not {h1!r}")
+    main = t[t.index("<main"):t.index("</main>")]
+    words = len(re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", main))).split())
+    if not 450 <= words <= 700:
+        fail(f"{path}: {words} words, expected 450 to 700")
+    if "—" in main or "–" in main:
+        fail(f"{path}: em or en dash in copy")
+    low = main.lower()
+    for bad in _BANNED:
+        if bad in low:
+            fail(f"{path}: banned phrase {bad!r}")
+    qs = re.findall(r"<h2[^>]*>([^<]*\?)</h2>", main)
+    if len(qs) < 5:
+        fail(f"{path}: only {len(qs)} question H2s")
+    if main.count("<table") != 1:
+        fail(f"{path}: expected exactly one table")
+    if not re.search(r"</h1>\s*<p[^>]*>Last updated <time datetime=\"\d{4}-\d\d-\d\d\">", main):
+        fail(f"{path}: no visible Last updated date under the H1")
+    if f'href="{compare}"' not in main:
+        fail(f"{path}: does not link to its comparison page {compare}")
+    if f'href="{APP_STORE_URL}"' not in main:
+        fail(f"{path}: no App Store link in the copy")
+    if '"@type":"BreadcrumbList"' not in t.replace(" ", "") or h1 not in t:
+        fail(f"{path}: BreadcrumbList structured data missing")
+    if f'href="{path}"' not in _hub:
+        fail(f"/accountability-challenges: does not link to {path}")
+    if f'href="{path}"' not in home:
+        fail(f"/: footer does not link to {path}")
+
+if "<title>Huntz: Accountability Challenges With Real Money Stakes</title>" not in home:
+    fail("/: title tag is not the AEO title")
 
 # robots + sitemap
 robots = ROOT / "robots.txt"
@@ -408,7 +469,8 @@ for path, fname in NAV_PAGES.items():
     marked = re.findall(r'<a href="([^"]+)"[^>]*aria-current="page"', t)
     # An article has no navigation entry of its own, so the nav marks the
     # section it lives in; the breadcrumb is what marks the article itself.
-    expected = "/blog" if path in ARTICLES else ("/" if path == "/" else path)
+    expected = ("/blog" if path in ARTICLES else "/accountability-challenges" if path in USE_CASES
+                else ("/" if path == "/" else path))
     # The account-deletion page is linked from the app and the store listing
     # rather than the primary nav, so no nav entry is current on it.
     if path == "/account-deletion":

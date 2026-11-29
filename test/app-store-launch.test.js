@@ -85,6 +85,8 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id6802558635';
 const SHARED_CHROME_PAGES = [
   'how-it-works.html', 'faq.html', 'about.html', 'contact.html',
   'accountability-challenges.html', 'blog.html',
+  'wake-up-challenge.html', 'step-challenge.html', 'workout-challenge.html', 'reading-challenge.html',
+  'group-accountability.html',
   'blog/best-accountability-apps-2026.html', 'blog/why-you-dont-achieve-your-goals.html',
   'blog/apps-that-make-you-pay-when-you-skip-a-habit.html',
   'blog/huntz-vs-beeminder.html',
@@ -898,6 +900,8 @@ const APPLE_ITUNES_META = '<meta name="apple-itunes-app" content="app-id=6802558
 const PUBLIC_PAGES = [
   'index.html', 'how-it-works.html', 'faq.html', 'about.html', 'contact.html',
   'accountability-challenges.html', 'blog.html',
+  'wake-up-challenge.html', 'step-challenge.html', 'workout-challenge.html', 'reading-challenge.html',
+  'group-accountability.html',
   'blog/best-accountability-apps-2026.html', 'blog/why-you-dont-achieve-your-goals.html',
   'blog/apps-that-make-you-pay-when-you-skip-a-habit.html',
   'blog/huntz-vs-beeminder.html',

@@ -1,0 +1,111 @@
+{
+ "blocks": [
+  {
+   "text": "A wake-up Hunt on Huntz asks you to check in with a photo by a set wake time every day, then write a short reflection later the same morning. You stake between $25 and $500 to join. Proof is checked automatically first and by a person when anything is unclear, and the money forfeited by people who quit goes to the people who finish.",
+   "type": "p"
+  },
+  {
+   "text": "How does proof work for a wake-up Hunt?",
+   "type": "h2"
+  },
+  {
+   "text": "You take a photo with the in-app camera inside a check-in window that opens shortly before your wake time. A photo that reaches us up to 15 minutes after the wake time still counts. A second photo request arrives at a random moment soon after, so you cannot snap the first one and go back to bed.",
+   "type": "p"
+  },
+  {
+   "text": "Later the same morning you write a short reflection before the deadline the Hunt sets, in your own time zone. Screenshots and camera-roll uploads are not accepted. An automated first pass looks at each submission, and a person reviews anything unclear before it counts against you.",
+   "type": "p"
+  },
+  {
+   "caption": "What a wake-up Hunt asks of you.",
+   "head": [
+    "",
+    "Details"
+   ],
+   "rows": [
+    [
+     "Stake",
+     "$25 to $500, each Hunt sets its range"
+    ],
+    [
+     "Length",
+     "7, 14, 21 or 30 days, set by the host"
+    ],
+    [
+     "Daily proof",
+     "In-app camera photo at your wake time, a follow-up photo, then a written reflection"
+    ],
+    [
+     "Grace",
+     "Grace days are built in; the Hunt's rules show how many"
+    ],
+    [
+     "Finishers get",
+     "Their whole stake back plus a share of forfeited stakes"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "text": "What happens if I oversleep once?",
+   "type": "h2"
+  },
+  {
+   "text": "One slept-in morning does not knock you out, because Hunts include grace days that cover a missed day. The rules show how many before you join. Once you use them up, the next miss counts against you, and too many misses mean you do not finish and your stake is forfeited.",
+   "type": "p"
+  },
+  {
+   "text": "Who gets the money when someone quits?",
+   "type": "h2"
+  },
+  {
+   "text": "The people who finish. Every stake forfeited by a Hunter who quits or misses too many days goes into the pool for finishers, and nothing goes to Huntz or to the host. Hosts run Hunts and take no cut. Finish the Hunt and you get your whole stake back plus a share of that pool.",
+   "type": "p"
+  },
+  {
+   "text": "How much do I put on the line?",
+   "type": "h2"
+  },
+  {
+   "text": "You stake between $25 and $500, and each Hunt sets its own range. You also pay a service fee when you join, shown before you commit. The fee is never a percentage of the pool and never comes out of forfeited stakes. Choose an amount that makes the alarm hard to ignore.",
+   "type": "p"
+  },
+  {
+   "text": "Can I do it with friends?",
+   "type": "h2"
+  },
+  {
+   "text": "Yes. You can run a private Hunt with friends that only people with the Hunt code can join. Everyone in the Hunt works to the same wake time and the same rules. Each Hunt also has a group chat with check-in cards, so you can see who has shown up today.",
+   "type": "p"
+  },
+  {
+   "text": "How it compares",
+   "type": "h2"
+  },
+  {
+   "text": "Forfeit is a personal contract: you set a habit and a penalty. A Huntz wake-up Hunt is a group challenge with the wake time and rules published before you join, and forfeited stakes go to the people who finished. {a:/blog/huntz-vs-forfeit|Huntz vs Forfeit} sets the two side by side.",
+   "type": "p"
+  },
+  {
+   "text": "How do I join?",
+   "type": "h2"
+  },
+  {
+   "text": "Download Huntz from the {a:https://apps.apple.com/app/id6802558635|App Store}, open a wake-up Hunt in Discover or Happening now, and read its rules. You must be 18 or older. Hunts run as weekly editions, so a new one starts regularly. Android is coming; the notify form on the {a:/|home page} will email you when it launches.",
+   "type": "p"
+  },
+  {
+   "text": "Not sure what a Hunt is yet? {a:/how-it-works|How Huntz works} walks through one from stake to payout, and the {a:/faq|FAQ} covers the rest.",
+   "type": "p"
+  },
+  {
+   "text": "Ready to try one? {a:https://apps.apple.com/app/id6802558635|Download Huntz on the App Store}.",
+   "type": "p"
+  }
+ ],
+ "eyebrow": "WAKE-UP HUNTS",
+ "h1": "A wake-up challenge where oversleeping costs you money.",
+ "meta_description": "A daily wake-up challenge on Huntz: stake $25 to $500, check in with a photo by your wake time, and finishers split the stakes of those who quit.",
+ "title_tag": "Wake-Up Challenge With Real Money Stakes | Huntz",
+ "updated": "2026-11-28"
+}

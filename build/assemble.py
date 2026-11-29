@@ -370,6 +370,11 @@ for old, new in EM_DASH_COPY:
 
 # ---- 2d. SEO phase 1 content edits (2026-08-13, approved plan) ----
 
+# The five use-case pages (build/pages/*.json) are linked from the footer too.
+USE_CASE_LINKS = [("wake-up-challenge", "Wake-up challenge"), ("step-challenge", "Step challenge"),
+                  ("workout-challenge", "Workout challenge"), ("reading-challenge", "Reading challenge"),
+                  ("group-accountability", "Group accountability")]
+
 # (S-1) Footer becomes the crawlable route map. "How it works" points at the
 # dedicated page (the home section keeps its header anchor), and the new
 # Accountability challenges and FAQ pages join the PLATFORM column.
@@ -380,7 +385,8 @@ assert old in html, "footer How it works not found"
 html = html.replace(old,
     f'<a href="/how-it-works" {LINK_STYLE}>How it works</a>\n'
     f'            <a href="/accountability-challenges" {LINK_STYLE}>Accountability challenges</a>\n'
-    f'            <a href="/faq" {LINK_STYLE}>FAQ</a>')
+    f'            <a href="/faq" {LINK_STYLE}>FAQ</a>\n'
+    + "".join(f'            <a href="/{s}" {LINK_STYLE}>{l}</a>\n' for s, l in USE_CASE_LINKS).rstrip("\n"))
 
 # (S-2) About is a real page now; the COMING SOON pill comes off.
 old = (f'<a href="#top" {LINK_STYLE}>About<span style="display:inline-block;margin-left:9px;padding:3px 8px;'
@@ -1576,7 +1582,7 @@ def breadcrumb_ld(title: str, slug: str) -> str:
 # three titles use the approved card copy. This also changes the search title.
 # Chrome on iOS supplies its own page snapshot; these tags cannot replace it.
 # The social descriptions repeat the hero sub so the card agrees with the page.
-SHARE_TITLE = "Huntz: Become someone who finishes."
+SHARE_TITLE = "Huntz: Accountability Challenges With Real Money Stakes"
 HEAD_META = f"""<title>{SHARE_TITLE}</title>
 <meta name="description" content="{HERO_SUB_NEW}">
 <link rel="canonical" href="{SITE_URL}/">
@@ -2108,6 +2114,12 @@ CONTENT_LIVE_COPY = {
     },
 }
 
+def human_date(iso: str) -> str:
+    from datetime import date
+    d = date.fromisoformat(iso)
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
 PAGES_DIR = BUILD / "pages"
 CONTENT_PAGES = []
 for spec_path in sorted(PAGES_DIR.glob("*.json")):
@@ -2124,6 +2136,13 @@ for spec_path in sorted(PAGES_DIR.glob("*.json")):
         for old_frag, new_frag in live_copy.get("body", []):
             assert body.count(old_frag) == 1, f"{slug}: expected in-copy waitlist sentence not found"
             body = body.replace(old_frag, new_frag)
+    if spec.get("updated"):
+        # Optional visible "Last updated" line under the H1 (ISO date in the JSON).
+        body = (f'<p style="margin:-8px 0 22px;font:600 12px {SANS};letter-spacing:.06em;color:{MUTED}">'
+                f'Last updated <time datetime="{spec["updated"]}">{human_date(spec["updated"])}</time></p>\n' + body)
+    # A use-case page has no navigation entry of its own, so the nav marks the
+    # Challenges hub it hangs under (as articles mark /blog).
+    nav_current = "/accountability-challenges" if slug in dict(USE_CASE_LINKS) else f"/{slug}"
     page = (content_tpl
             .replace("{{TITLE_TAG}}", spec["title_tag"])
             .replace("{{TITLE}}", spec["h1"])
@@ -2135,10 +2154,10 @@ for spec_path in sorted(PAGES_DIR.glob("*.json")):
             .replace("{{FONTS_HREF}}", FONTS_HREF)
             .replace("{{BREADCRUMB_LD}}", breadcrumb_ld(spec["h1"], slug))
             .replace("{{NAV_CSS}}", NAV_CSS)
-            .replace("{{HEADER_NAV}}", header_nav(f"/{slug}"))
+            .replace("{{HEADER_NAV}}", header_nav(nav_current))
             .replace("{{MENU_BUTTON}}", MENU_BUTTON)
-            .replace("{{DRAWER}}", drawer(f"/{slug}", "/#waitlist"))
-            .replace("{{FOOTER_NAV}}", footer_nav(f"/{slug}"))
+            .replace("{{DRAWER}}", drawer(nav_current, "/#waitlist"))
+            .replace("{{FOOTER_NAV}}", footer_nav(nav_current))
             .replace("{{NAV_JS}}", NAV_JS + "\n" + IN_APP_JS)
             .replace("{{PAGE_CSS}}", FORM_CSS + "\n" if slug == "contact" else "")
             .replace("{{PAGE_JS}}", CONTACT_JS + "\n" if slug == "contact" else "")
@@ -2211,12 +2230,6 @@ def heading_id(text: str) -> str:
     keep = [c.lower() if c.isalnum() else "-" for c in text]
     slug = re.sub(r"-+", "-", "".join(keep)).strip("-")
     return "s-" + slug[:60].strip("-")
-
-
-def human_date(iso: str) -> str:
-    from datetime import date
-    d = date.fromisoformat(iso)
-    return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 
 def crumbs(trail) -> str:
