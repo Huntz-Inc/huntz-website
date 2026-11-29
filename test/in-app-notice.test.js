@@ -36,12 +36,7 @@ const CARRIERS = [
   'account-deletion.html',
   'accountability-challenges.html',
   'blog.html',
-  'blog/apps-that-make-you-pay-when-you-skip-a-habit.html',
   'blog/best-accountability-apps-2026.html',
-  'blog/huntz-vs-beeminder.html',
-  'blog/huntz-vs-forfeit.html',
-  'blog/huntz-vs-stepbet.html',
-  'blog/huntz-vs-stickk.html',
   'blog/why-you-dont-achieve-your-goals.html',
   'contact.html',
   'faq.html',
@@ -170,10 +165,7 @@ test('buttons: every App Store link is a plain anchor to the listing: no handler
   for (const rel of CARRIERS) {
     const html = read(rel);
     const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0])
-      .filter((tag) => tag.includes('apps.apple.com') || tag.includes('{{ appStoreUrl }}'))
-      // Comparison articles cite other apps' store listings as outbound sources
-      // (they open in a new tab); only Huntz's own listing is a button.
-      .filter((tag) => !/apps\.apple\.com\/us\/app\//.test(tag));
+      .filter((tag) => tag.includes('apps.apple.com') || tag.includes('{{ appStoreUrl }}'));
     assert.ok(anchors.length > 0, `${rel}: no App Store anchors found`);
     for (const tag of anchors) {
       const href = /\shref="([^"]*)"/.exec(tag);
