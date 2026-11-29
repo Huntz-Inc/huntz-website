@@ -1,192 +1,167 @@
 {
- "title": "Huntz vs stickK: who keeps your money when you fail?",
- "title_tag": "Huntz vs stickK: Which Should You Use? | Huntz",
- "meta_description": "stickK sends a failed stake to a friend, charity or anti-charity. Huntz pays it to finishers. How they differ on proof, groups and cost.",
- "description": "Huntz and stickK both put money behind a goal, but they differ on who judges you, who gets the money, and whether you do it alone.",
- "published": "2026-11-29",
- "updated": "2026-11-29",
- "author": "Huntz Team",
- "eyebrow": "COMPARISON",
- "blocks": [
-  {
-   "type": "h2",
-   "text": "Quick answer"
-  },
-  {
-   "type": "p",
-   "text": "stickK is a commitment-contract app for personal goals. You name a referee and, if you want, an amount that goes to a friend, a charity or an anti-charity when you fail. Huntz is built for group challenges: you stake money on a Hunt, post proof each day, and the stakes of people who quit go to the people who finish."
-  },
-  {
-   "type": "p",
-   "text": "If your goal is solo and you want one person to judge it, look at stickK. If you want other people doing it with you, with daily proof, look at Huntz."
-  },
-  {
-   "type": "note",
-   "text": "Disclosure: We make Huntz, so we are biased. Facts below come from each company's own pages, linked, as of November 2026."
-  },
-  {
-   "type": "h2",
-   "text": "How did we compare them?"
-  },
-  {
-   "type": "p",
-   "text": "We read stickK's US App Store listing and Huntz's own site and App Store listing in November 2026. stickK's own website blocked our automated browser with a security check, so we could not read its FAQ, pricing or terms. What we could not confirm is listed near the end."
-  },
-  {
-   "type": "h2",
-   "text": "What is the difference between Huntz and stickK?"
-  },
-  {
-   "type": "p",
-   "text": "stickK is built around a commitment contract between you now and you later. Huntz is built around a Hunt: a group challenge with rules published before anyone joins."
-  },
-  {
-   "type": "p",
-   "text": "stickK's listing says it was created by behavioral economists from Yale University and claims over 600,000 users, a figure we could not check. On Huntz, a host runs each Hunt from a template (daily habits, steps, workouts, wake-up, reading and more). You put $25 to $500 on the line, and each Hunt sets its own range."
-  },
-  {
-   "type": "h2",
-   "text": "Who keeps your money when you fail?"
-  },
-  {
-   "type": "p",
-   "text": "On stickK, you choose: a friend, one of 20+ charities, or an anti-charity. On Huntz, the Hunters who finished the same Hunt split it. Huntz does not keep it, and neither does the host."
-  },
-  {
-   "type": "table",
-   "caption": "Huntz and stickK side by side, as of November 2026.",
-   "head": [
-    "",
-    "stickK",
-    "Huntz"
-   ],
-   "rows": [
-    [
-     "What you commit to",
-     "A personal goal, with a referee",
-     "A group Hunt with published rules"
-    ],
-    [
-     "Is money required?",
-     "No, stakes are optional",
-     "Yes, $25 to $500, set by each Hunt"
-    ],
-    [
-     "If you fail",
-     "Your pledged amount goes to a friend, a charity or an anti-charity",
-     "Your stake goes to the Hunters who finished"
-    ],
-    [
-     "Who checks",
-     "A referee, who has the final word",
-     "Automated first pass, then human review"
-    ],
-    [
-     "Other people",
-     "Supporters and communities",
-     "Group Hunts, group chat with check-in cards, private Hunts with friends"
-    ],
-    [
-     "Cost",
-     "Not stated on the listing we read",
-     "A service fee when you join, never a percentage of the pool"
-    ],
-    [
-     "Platforms",
-     "iPhone app (iOS 14 or later); website not readable to us",
-     "iPhone app now, Android coming"
-    ]
-   ]
-  },
-  {
-   "type": "p",
-   "text": "stickK's listing calls the anti-charity option its most popular one."
-  },
-  {
-   "type": "h2",
-   "text": "How does each one check that you did it?"
-  },
-  {
-   "type": "p",
-   "text": "stickK uses a referee, a person who has the final word on your report. Huntz uses proof that the Hunt itself specifies."
-  },
-  {
-   "type": "p",
-   "text": "On Huntz, each day in a proof window you post objective proof: a photo or video, or steps or wearable data, depending on the Hunt. An automated check makes the first pass, a person reviews anything unclear, and disputes are handled by Huntz, not the host. Huntz does not claim certainty. It judges your proof against rules you read before you joined."
-  },
-  {
-   "type": "p",
-   "text": "A referee who knows you can be flexible. Fixed rules plus review are less personal. Which one you want depends on the goal."
-  },
-  {
-   "type": "h2",
-   "text": "Can you do it with other people?"
-  },
-  {
-   "type": "p",
-   "text": "Yes on both, in different ways. stickK lists supporters and communities. Huntz Hunts are group challenges with a group chat and check-in cards, and private, code-only Hunts with friends are live."
-  },
-  {
-   "type": "p",
-   "text": "Creating your own Hunt is not self-service yet. Self-service hosting tools are coming. See {a:/how-it-works|how a Hunt works}."
-  },
-  {
-   "type": "h2",
-   "text": "What does each one cost?"
-  },
-  {
-   "type": "p",
-   "text": "We cannot tell you what stickK costs. Its listing does not state fees, and its website blocked us."
-  },
-  {
-   "type": "p",
-   "text": "On Huntz, you stake $25 to $500 and pay a service fee when you join. The service fee is never a percentage of the pool and never comes out of forfeits. Huntz does not publish the fee amount on its site, so we will not guess at one. Finish and you get your whole stake back plus a share of the stakes forfeited by Hunters who did not finish."
-  },
-  {
-   "type": "h2",
-   "text": "What could we not confirm about stickK?"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "Fees or processing charges.",
-    "Minimum and maximum stakes.",
-    "What its website offers beyond the app.",
-    "Refund terms."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "\"Not stated\" means the pages we could read did not say it, not that it is false."
-  },
-  {
-   "type": "h2",
-   "text": "Bottom line: who should pick which?"
-  },
-  {
-   "type": "p",
-   "text": "Pick stickK if the goal is yours alone and you want a referee to judge it. Its referee model and its choice of friend, charity or anti-charity are distinctive, and Huntz has nothing like them. Money is optional there, which makes it a gentler start."
-  },
-  {
-   "type": "p",
-   "text": "Pick Huntz if you want a group, daily proof, and a payout structure where finishers get their stake back plus a share of what quitters forfeited. For the wider field, see {a:/blog/apps-that-make-you-pay-when-you-skip-a-habit|the full comparison of apps that make you pay}."
-  },
-  {
-   "type": "p",
-   "text": "Huntz is free to download on iOS: {a:https://apps.apple.com/app/id6802558635|Huntz on the App Store}. Android is coming. You must be 18 or older."
-  },
-  {
-   "type": "h2",
-   "text": "Sources"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "{a:https://apps.apple.com/us/app/id776128765|stickK: Goals & Accountability, US App Store listing}",
-    "{a:https://www.huntz.ai/|Huntz home page}",
-    "{a:https://www.huntz.ai/faq|Huntz FAQ}",
-    "{a:https://apps.apple.com/app/id6802558635|Huntz on the US App Store}"
-   ]
-  }
- ]
+  "title": "Huntz vs stickK: who keeps your money when you fail?",
+  "title_tag": "Huntz vs stickK: Which Should You Use? | Huntz",
+  "meta_description": "stickK sends a failed stake to a friend, charity or anti-charity. Huntz pays it to finishers. How they differ on proof, groups and cost.",
+  "description": "Huntz and stickK both put money behind a goal, but they differ on who judges you, who gets the money, and whether you do it alone.",
+  "published": "2026-11-29",
+  "updated": "2026-11-29",
+  "author": "Huntz Team",
+  "eyebrow": "COMPARISON",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Quick answer"
+    },
+    {
+      "type": "p",
+      "text": "stickK is a commitment-contract platform for personal goals. You can name a referee who verifies your reports, and if you put money on the line, a failed stake goes to a friend, a charity, stickK itself or an Anti-Charity. Huntz is built for group challenges: you stake money on a Hunt, post proof each day, and the stakes of people who quit go to the people who finish."
+    },
+    {
+      "type": "p",
+      "text": "If your goal is solo and you want a referee to verify it, pick stickK. If you want other people doing it with you, with daily proof, pick Huntz."
+    },
+    {
+      "type": "note",
+      "text": "Disclosure: We make Huntz, so we are biased. The facts below come from each company's own pages and App Store listings, linked at the end, as of November 2026."
+    },
+    {
+      "type": "h2",
+      "text": "What is the difference between Huntz and stickK?"
+    },
+    {
+      "type": "p",
+      "text": "stickK is a commitment contract between you now and you later. Huntz is a Hunt: a group challenge with rules published before anyone joins."
+    },
+    {
+      "type": "p",
+      "text": "stickK was founded by Yale's Dean Karlan, Ian Ayres and Jordan Goldberg, who was its CEO from 2007 to 2016. It claims 600,000+ users. On Huntz, a host runs each Hunt from a template: daily habits, steps, workouts, wake-up, reading and more. You put $25 to $500 on the line, and each Hunt sets its own range."
+    },
+    {
+      "type": "h2",
+      "text": "Who keeps your money when you fail?"
+    },
+    {
+      "type": "p",
+      "text": "On stickK, you choose the recipient: a friend, one of 15+ charities, stickK itself or an Anti-Charity, which stickK calls its most popular option. On Huntz, the Hunters who finished the same Hunt split it. Huntz does not keep it, and neither does the host."
+    },
+    {
+      "type": "table",
+      "caption": "Huntz and stickK side by side, as of November 2026.",
+      "head": [
+        "",
+        "stickK",
+        "Huntz"
+      ],
+      "rows": [
+        [
+          "What you commit to",
+          "A commitment contract for a personal goal",
+          "A group Hunt with published rules"
+        ],
+        [
+          "Is money required?",
+          "No, stakes are optional",
+          "Yes, $25 to $500, set by each Hunt"
+        ],
+        [
+          "If you fail",
+          "Your stake goes to a friend, a charity, stickK or an Anti-Charity",
+          "Your stake goes to the Hunters who finished"
+        ],
+        [
+          "Who checks",
+          "An optional referee, who verifies your reports",
+          "Automated first pass, then human review"
+        ],
+        [
+          "Other people",
+          "An optional referee",
+          "Group Hunts, group chat with check-in cards, private Hunts with friends"
+        ],
+        [
+          "Cost",
+          "Free to create; $5 fee on commitments with stakes",
+          "A service fee when you join, never a percentage of the pool"
+        ],
+        [
+          "Platforms",
+          "Web and iPhone app",
+          "iPhone app now, Android coming"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "How does each one check that you did it?"
+    },
+    {
+      "type": "p",
+      "text": "stickK lets you pick a referee to verify your reports. Huntz uses proof that the Hunt itself specifies."
+    },
+    {
+      "type": "p",
+      "text": "On Huntz, each day inside a proof window you post objective proof: a photo or video, or steps or wearable data, depending on the Hunt. An automated check makes the first pass, a person reviews anything unclear, and disputes are decided by Huntz. Huntz judges your proof against rules you read before you joined."
+    },
+    {
+      "type": "p",
+      "text": "Which one you want depends on the goal and on whether you want a person you know or published rules."
+    },
+    {
+      "type": "h2",
+      "text": "Can you do it with other people?"
+    },
+    {
+      "type": "p",
+      "text": "Yes on both, in different ways. On stickK you can add a referee. Huntz Hunts are group challenges with a group chat and check-in cards, and private, code-only Hunts with friends are live."
+    },
+    {
+      "type": "p",
+      "text": "Creating your own Hunt is not self-service yet. Self-service hosting tools are coming. See {a:/how-it-works|how a Hunt works}."
+    },
+    {
+      "type": "h2",
+      "text": "What does each one cost?"
+    },
+    {
+      "type": "p",
+      "text": "stickK is free to create. It charges a flat $5 fee on new commitments with stakes, applied when the commitment is created, and the stake itself is whatever you choose to put up."
+    },
+    {
+      "type": "p",
+      "text": "On Huntz, you stake $25 to $500 and pay a service fee when you join, shown before you commit. The service fee is never a percentage of the pool and never comes out of forfeits. Finish and you get your whole stake back plus a share of the stakes forfeited by Hunters who did not finish."
+    },
+    {
+      "type": "h2",
+      "text": "Bottom line: who should pick which?"
+    },
+    {
+      "type": "p",
+      "text": "Pick stickK if the goal is yours alone and you want a referee to verify it. Its referee model and its choice of friend, charity, stickK or Anti-Charity are distinctive, and Huntz has nothing like them. Money is optional there, and the commitment is free to create, which makes it a gentler start."
+    },
+    {
+      "type": "p",
+      "text": "Pick Huntz if you want a group, daily proof, and a payout where finishers get their stake back plus a share of what quitters forfeited. For the wider field, see {a:/blog/apps-that-make-you-pay-when-you-skip-a-habit|the full comparison of apps that make you pay}."
+    },
+    {
+      "type": "p",
+      "text": "Huntz is on iOS: {a:https://apps.apple.com/app/id6802558635|Huntz on the App Store}. Android is coming. You must be 18 or older."
+    },
+    {
+      "type": "h2",
+      "text": "Sources"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "{a:https://stickk.zendesk.com/hc/en-us/articles/206109308-What-is-stickK|stickK help center: What is stickK}",
+        "{a:https://stickk.zendesk.com/hc/en-us/articles/24859287962003-Understanding-the-New-5-Commitment-Creation-Fee|stickK help center: the $5 commitment creation fee}",
+        "{a:https://stickk.zendesk.com/hc/en-us/articles/206109408-Where-do-my-stakes-go-if-I-m-unsuccessful|stickK help center: where stakes go}",
+        "{a:https://stickk.zendesk.com/hc/en-us/articles/360025828514-Our-Founders|stickK help center: our founders}",
+        "{a:https://www.huntz.ai/|Huntz home page}",
+        "{a:https://www.huntz.ai/faq|Huntz FAQ}",
+        "{a:https://www.huntz.ai/how-it-works|How a Hunt works}",
+        "{a:https://apps.apple.com/app/id6802558635|Huntz on the US App Store}"
+      ]
+    }
+  ]
 }

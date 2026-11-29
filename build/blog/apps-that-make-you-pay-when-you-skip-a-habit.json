@@ -1,312 +1,278 @@
 {
- "title": "Apps that make you pay when you skip a habit: where your money actually goes (2026)",
- "title_tag": "Apps That Make You Pay When You Skip a Habit | Huntz",
- "meta_description": "Eight apps put your money on a habit. Who keeps it when you fail? A table of Huntz, stickK, Beeminder, Forfeit, StepBet, DietBet and more.",
- "description": "Eight apps compared on what you commit to, how it is verified, who keeps the money when you fail, and cost, from each company's own pages.",
- "published": "2026-11-29",
- "updated": "2026-11-29",
- "author": "Huntz Team",
- "eyebrow": "COMPARISON",
- "blocks": [
-  {
-   "type": "h2",
-   "text": "Quick answer"
-  },
-  {
-   "type": "p",
-   "text": "When you fail, your money goes to a friend, charity or anti-charity you pick (stickK), the app itself (Beeminder and Forfeit), the winning players, after the company's fees (StepBet and DietBet), or only the players who finished (Huntz). For FineStreak and TaskRatchet, the pages we read do not say."
-  },
-  {
-   "type": "p",
-   "text": "That one question tells you more about an app than its feature list. If the company keeps your money, it makes money when you fail. If other people get it, you are playing a game against them. If a friend or a charity gets it, the money is a threat and nothing more."
-  },
-  {
-   "type": "note",
-   "text": "Disclosure: We make Huntz, so we are biased. Facts below come from each company's own pages, linked, as of November 2026."
-  },
-  {
-   "type": "h2",
-   "text": "How we compared"
-  },
-  {
-   "type": "p",
-   "text": "We read each product's own site, help pages, terms and US App Store listing in November 2026, and wrote down only what those pages say. Where a page did not say something, we say so instead of guessing."
-  },
-  {
-   "type": "p",
-   "text": "Three limits. stickK's website blocked our automated browser, so its facts come from its US App Store listing. Where fine print sits in a collapsed FAQ, we may have missed it. And \"not stated\" means the pages we read did not say it, not that it is false. Every link is in the sources list at the end."
-  },
-  {
-   "type": "h2",
-   "text": "Which apps make you pay when you skip a habit?"
-  },
-  {
-   "type": "p",
-   "text": "Eight apps put your own money behind a goal, with different rules for who judges you and who gets the money. Here they are side by side."
-  },
-  {
-   "type": "table",
-   "caption": "Apps that put your money on a goal, as of November 2026.",
-   "head": [
-    "App",
-    "What you commit to",
-    "How it is verified",
-    "Who keeps the money when you fail",
-    "Cost"
-   ],
-   "rows": [
-    [
-     "Huntz",
-     "A group Hunt with daily proof",
-     "Photo or video, steps or wearable data; automated first pass, then human review",
-     "Hunters who finished. Not Huntz, not the host",
-     "$25 to $500 stake, plus a service fee (amount not published)"
-    ],
-    [
-     "stickK",
-     "A personal goal; money optional",
-     "A referee with the final word",
-     "A friend, a charity or an anti-charity you pick",
-     "Not stated on the listing we read"
-    ],
-    [
-     "Beeminder",
-     "A measurable goal on a graph",
-     "Self-entered data or autodata integrations",
-     "Beeminder (half to charity on the $81 plan)",
-     "Plans $0 to $81 a month; pledges $5 to $2430"
-    ],
-    [
-     "Forfeit",
-     "A habit, a deadline, a penalty you set",
-     "AI photo, human timelapse, self or friend verify, GPS, Apple Health, Strava, Whoop",
-     "Forfeit",
-     "Your penalties, plus a subscription (price not confirmed)"
-    ],
-    [
-     "StepBet",
-     "Personalized step goals in a game",
-     "Apple Health, Apple Watch, Fitbit, Garmin, Health Connect",
-     "Winning players split the pot",
-     "Bet amount not stated on pages read"
-    ],
-    [
-     "DietBet",
-     "Weight-loss game: 4% in 4 weeks or 10% in 6 months",
-     "Two weigh-in photos reviewed by a referee",
-     "Winning players split the pot, less DietBet's fee",
-     "Live bets of $40 and $100"
-    ],
-    [
-     "FineStreak",
-     "Your own goal; fines optional, off by default",
-     "Self-report, photo or screenshot, Apple Health, live photo and location",
-     "Not stated on the page text we read",
-     "Plans $5, $8 and $20 a month; fines $0 to $50 by rank"
-    ],
-    [
-     "TaskRatchet",
-     "A task with a deadline and a stake you set",
-     "Self check-off; appeal if you forgot",
-     "Not stated on its home page",
-     "Not stated"
-    ]
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "Who actually keeps the money when you fail?"
-  },
-  {
-   "type": "p",
-   "text": "It depends on the app, and it is the question to ask first. There are five answers, counting \"the pages do not say.\""
-  },
-  {
-   "type": "h3",
-   "text": "A friend, a charity or an anti-charity"
-  },
-  {
-   "type": "p",
-   "text": "stickK lets you pick: a friend, one of 20+ 501(c)(3) charities, or an anti-charity. Its listing calls the anti-charity its most popular option. The company is not the recipient."
-  },
-  {
-   "type": "h3",
-   "text": "The app itself"
-  },
-  {
-   "type": "p",
-   "text": "Beeminder says outright that collecting fees is its business model. Its $81-a-month plan can send half of each pledge to GiveDirectly, Watsi or the Electronic Frontier Foundation. Forfeit's terms say penalties are paid to Forfeit and are separate from any subscription fee."
-  },
-  {
-   "type": "h3",
-   "text": "The other players, less the company's fees"
-  },
-  {
-   "type": "p",
-   "text": "In StepBet and DietBet, winners split the pot. DietBet's page says the pot, less DietBet's fee, is divided, and StepBet's terms say its fees include a percentage of the payouts. Neither site states the percentage on the pages we read."
-  },
-  {
-   "type": "h3",
-   "text": "Only the finishers"
-  },
-  {
-   "type": "p",
-   "text": "In Huntz, the stakes forfeited by Hunters who did not finish go to the Hunters who did, on top of their own stake back. Huntz does not keep them and the host does not either. Huntz earns only a service fee when you join, which is never a percentage of the pool and never comes out of forfeits."
-  },
-  {
-   "type": "h3",
-   "text": "The pages do not say"
-  },
-  {
-   "type": "p",
-   "text": "For FineStreak and TaskRatchet, the pages we read do not say where a charged fine or stake goes. We will not guess."
-  },
-  {
-   "type": "h2",
-   "text": "How do these apps check that you did it?"
-  },
-  {
-   "type": "p",
-   "text": "There are three approaches: you say so, a person judges, or data and proof decide."
-  },
-  {
-   "type": "ul",
-   "items": [
-    "You say so: TaskRatchet checks off your own tasks, with an appeal if you forget. Beeminder takes numbers you enter, or numbers pulled from connected apps.",
-    "A person judges: stickK's referee has the final word. DietBet's referee reviews two weigh-in photos.",
-    "Data and proof: StepBet syncs steps from wearables and health apps. Forfeit accepts AI-reviewed photos, human-reviewed timelapse, GPS, Apple Health and more. Huntz asks for objective proof each day in a proof window, a photo or video or steps or wearable data, depending on the Hunt, with an automated first pass and human review."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Huntz does not promise absolute proof of anything. It judges what you submitted against rules published before you joined, and disputes are handled by Huntz, not the host."
-  },
-  {
-   "type": "h2",
-   "text": "What do they cost?"
-  },
-  {
-   "type": "p",
-   "text": "Most of these apps charge for the app and also take your pledge or penalty, so read both numbers."
-  },
-  {
-   "type": "ul",
-   "items": [
-    "Huntz: you stake $25 to $500, set by each Hunt, and pay a service fee when you join. The fee amount is not published on the site.",
-    "Beeminder: plans of $0, $8, $16 and $81 a month, plus pledges from a ladder that runs $5, $10, $30, $90, $270, $810 and $2430.",
-    "FineStreak: plans of $5, $8 and $20 a month, and optional fines capped at $0 to $50 by rank.",
-    "DietBet: live games with bets of $40 and $100.",
-    "stickK, Forfeit, StepBet and TaskRatchet: we could not confirm current prices or stake ranges, so we are not quoting any."
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "Which apps are often listed with these, but work differently?"
-  },
-  {
-   "type": "p",
-   "text": "Three apps show up on the same lists and are not the same thing."
-  },
-  {
-   "type": "h3",
-   "text": "Pavlok"
-  },
-  {
-   "type": "p",
-   "text": "Pavlok is a wearable that delivers an electric shock to deter a habit. There is no money pot on the pages we read. A friend can take charge of the zap."
-  },
-  {
-   "type": "h3",
-   "text": "Habitica"
-  },
-  {
-   "type": "p",
-   "text": "Habitica is a free habit tracker that turns your tasks into a role-playing game. It has parties and challenges for groups, and no real-money stakes on the listing we read."
-  },
-  {
-   "type": "h3",
-   "text": "Steppa"
-  },
-  {
-   "type": "p",
-   "text": "Steppa is a step-challenge app. You pay a fixed entry fee per challenge, players who qualify share a prize pool, and its listing says there are no penalties or charges for missing goals. It is 18+, steps are verified through Apple Health, and entry fee amounts are not stated."
-  },
-  {
-   "type": "h2",
-   "text": "What could we not confirm?"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "stickK: fees, stake limits and website details (its site blocked us).",
-    "Beeminder: the exact number of integrations (it says dozens) and its App Store rating.",
-    "Forfeit: current subscription price and any stake limits.",
-    "StepBet and DietBet: the percentage each takes from the pot, and StepBet's game length and bet size.",
-    "FineStreak: where fines go and who makes it.",
-    "TaskRatchet: price, stake limits and who keeps the money.",
-    "Pavlok and Steppa: prices and entry fees."
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "Which one should you pick?"
-  },
-  {
-   "type": "p",
-   "text": "Pick by who you want holding your money and who you want judging you."
-  },
-  {
-   "type": "ul",
-   "items": [
-    "A solo goal and a person you trust to judge it: stickK. Its referee model and its friend, charity or anti-charity choice are its best features.",
-    "A number to hit, with data pulled from your other apps: Beeminder. Its integrations and graphs are better than anything Huntz offers.",
-    "A simple personal penalty with many ways to verify: Forfeit, for its simplicity and solo use.",
-    "Steps or weight in a game with lots of players: StepBet or DietBet, which have large player communities on their side, and StepBet adds wearable sync.",
-    "Other people in the same challenge, daily proof, and forfeits going to the finishers: Huntz."
-   ]
-  },
-  {
-   "type": "p",
-   "text": "Huntz is free to download on iOS: {a:https://apps.apple.com/app/id6802558635|Huntz on the App Store}. Android is coming. You must be 18 or older. Private, code-only Hunts with friends are live; creating your own Hunt is not self-service yet. Read how it works: {a:/how-it-works|how a Hunt works}."
-  },
-  {
-   "type": "p",
-   "text": "Head to head: {a:/blog/huntz-vs-stickk|Huntz vs stickK}, {a:/blog/huntz-vs-beeminder|Huntz vs Beeminder}, {a:/blog/huntz-vs-forfeit|Huntz vs Forfeit}, {a:/blog/huntz-vs-stepbet|Huntz vs StepBet and DietBet}."
-  },
-  {
-   "type": "h2",
-   "text": "Bottom line"
-  },
-  {
-   "type": "p",
-   "text": "The right app is the one whose incentive matches why you quit. If you need a threat, any of these works. If you need other people, only some of them have any. And if you care who profits when you fail, check the table above, because the answers differ."
-  },
-  {
-   "type": "h2",
-   "text": "Sources"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "{a:https://apps.apple.com/us/app/id776128765|stickK, US App Store listing}",
-    "{a:https://www.beeminder.com/faq|Beeminder FAQ}",
-    "{a:https://www.beeminder.com/premium|Beeminder plans}",
-    "{a:https://www.forfeit.app/terms-and-conditions|Forfeit terms}",
-    "{a:https://apps.apple.com/us/app/id1633125787|Forfeit, US App Store listing}",
-    "{a:https://stepbet.com/|StepBet}",
-    "{a:https://stepbet.com/terms|StepBet terms of use}",
-    "{a:https://apps.apple.com/us/app/id1056175729|StepBet, US App Store listing}",
-    "{a:https://www.dietbet.com/|DietBet}",
-    "{a:https://www.dietbet.com/kickstarter/how-it-works|DietBet: how it works}",
-    "{a:https://finestreak.com/|FineStreak}",
-    "{a:https://taskratchet.com/|TaskRatchet}",
-    "{a:https://pavlok.com/|Pavlok}",
-    "{a:https://apps.apple.com/us/app/id994882113|Habitica, US App Store listing}",
-    "{a:https://apps.apple.com/us/app/id6755126064|Steppa, US App Store listing}",
-    "{a:https://www.huntz.ai/|Huntz home page}",
-    "{a:https://www.huntz.ai/faq|Huntz FAQ}",
-    "{a:https://apps.apple.com/app/id6802558635|Huntz, US App Store listing}"
-   ]
-  }
- ]
+  "title": "Apps that make you pay when you skip a habit: where your money actually goes (2026)",
+  "title_tag": "Apps That Make You Pay When You Skip a Habit | Huntz",
+  "meta_description": "Eight apps put your money on a habit. Who keeps it when you fail? Huntz, stickK, Beeminder, Forfeit, StepBet, DietBet and more, in one table.",
+  "description": "Eight apps compared on what you commit to, how it is verified, who keeps the money when you fail, and cost.",
+  "published": "2026-11-29",
+  "updated": "2026-11-29",
+  "author": "Huntz Team",
+  "eyebrow": "COMPARISON",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Quick answer"
+    },
+    {
+      "type": "p",
+      "text": "When you fail, your money goes to one of four places. Only the finishers (Huntz). The company (Beeminder, Forfeit and FineStreak). A recipient you choose (stickK). Or the winning players, after the house takes its fee (StepBet keeps 15%, DietBet 10 to 25%). TaskRatchet simply charges your card the stake on a miss."
+    },
+    {
+      "type": "p",
+      "text": "That one question tells you more about an app than its feature list. If the company keeps your money, it makes money when you fail. If other players get it, you are playing a game against them. If a friend or a charity gets it, the money is a threat and nothing more."
+    },
+    {
+      "type": "note",
+      "text": "Disclosure: We make Huntz, so we are biased. The facts below come from each company's own pages and App Store listings, linked at the end, as of November 2026."
+    },
+    {
+      "type": "h2",
+      "text": "Which apps make you pay when you skip a habit?"
+    },
+    {
+      "type": "p",
+      "text": "Eight apps put your own money behind a goal, with different rules for who judges you and who gets the money. Here they are side by side."
+    },
+    {
+      "type": "table",
+      "caption": "Apps that put your money on a goal, as of November 2026.",
+      "head": [
+        "App",
+        "What you commit to",
+        "How it is verified",
+        "Who keeps the money when you fail",
+        "Cost"
+      ],
+      "rows": [
+        [
+          "Huntz",
+          "A group Hunt with daily proof",
+          "Photo or video, steps or wearable data; automated first pass, then human review",
+          "Hunters who finished. Not Huntz, not the host",
+          "$25 to $500 stake, plus a service fee when you join"
+        ],
+        [
+          "stickK",
+          "A personal commitment contract; money optional",
+          "An optional referee who verifies your reports",
+          "A friend, a charity, stickK or an Anti-Charity you pick",
+          "Free to create; $5 fee on commitments with stakes"
+        ],
+        [
+          "Beeminder",
+          "An ongoing numeric goal with an escalating pledge",
+          "Self-entered data or autodata integrations",
+          "Beeminder (half to charity on the $81 plan)",
+          "Plans $0 to $81 a month; pledges $5 to $2430"
+        ],
+        [
+          "Forfeit",
+          "A habit or task with a deadline and a penalty you set",
+          "Photo, timelapse, AI and human review, Apple Health, GPS",
+          "Forfeit, for now",
+          "$10.99 a month in the US, plus your stake"
+        ],
+        [
+          "StepBet",
+          "Personalized weekly step goals, usually six weeks",
+          "Apple Health, Apple Watch, Fitbit, Garmin",
+          "Winning players split the pot; StepBet keeps 15%",
+          "Bet amount; most bets are $40"
+        ],
+        [
+          "DietBet",
+          "Lose 4% in 4 weeks or 10% in 6 months",
+          "Two weigh-in photos reviewed by a referee",
+          "Winning players split the pot; DietBet keeps 10 to 25%",
+          "Bets from $10"
+        ],
+        [
+          "FineStreak",
+          "Daily goals checked by AI calls and texts; fines optional",
+          "Self-report, photo or screenshot, Apple Health, live photo and location",
+          "FineStreak",
+          "Plans $5, $8 and $20 a month; fines from $0.10, capped $3 to $50 by rank"
+        ],
+        [
+          "TaskRatchet",
+          "A task with a deadline and a stake",
+          "Self check-off",
+          "Charges your card the stake when you miss",
+          "Free; pay only on a miss; $200 default monthly stake limit"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Who actually keeps the money when you fail?"
+    },
+    {
+      "type": "p",
+      "text": "It depends on the app, and it is the question to ask first. There are four answers."
+    },
+    {
+      "type": "h3",
+      "text": "The finishers"
+    },
+    {
+      "type": "p",
+      "text": "In Huntz, the stakes forfeited by Hunters who did not finish go to the Hunters who did, on top of their own stake back. Huntz does not keep them and the host does not either. Huntz earns only a service fee when you join, which is never a percentage of the pool and never comes out of forfeits."
+    },
+    {
+      "type": "h3",
+      "text": "The company"
+    },
+    {
+      "type": "p",
+      "text": "Beeminder says collecting the fees is its business model. Its $81 a month plan can send half of each pledge to GiveDirectly, Watsi or the Electronic Frontier Foundation. Forfeit's FAQ says that for now forfeited money is retained by Forfeit, and that it is building an option to send it to friends or your own savings. FineStreak's FAQ says fines are developer revenue; FineStreak is operated by Acrevant LLC."
+    },
+    {
+      "type": "h3",
+      "text": "A recipient you choose"
+    },
+    {
+      "type": "p",
+      "text": "stickK lets you pick: a friend, one of 15+ 501(c)(3) charities, stickK itself or an Anti-Charity, which it calls its most popular option. A friend or a charity gets the money. stickK takes it only if you pick stickK."
+    },
+    {
+      "type": "h3",
+      "text": "The winning players, after the house fee"
+    },
+    {
+      "type": "p",
+      "text": "In StepBet and DietBet, winners split the pot. StepBet keeps 15% of the gross pot. DietBet takes 10 to 25%, depending on the size of the initial bet."
+    },
+    {
+      "type": "h2",
+      "text": "How do these apps check that you did it?"
+    },
+    {
+      "type": "p",
+      "text": "There are three approaches: you say so, a person judges, or data and proof decide."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "You say so: TaskRatchet uses self check-off. Beeminder takes numbers you enter, or numbers pulled from connected apps. FineStreak's lowest tier is self-report.",
+        "A person judges: stickK's optional referee verifies your reports. DietBet's referee reviews two weigh-in photos.",
+        "Data and proof: StepBet syncs steps from Apple Health, Apple Watch, Fitbit and Garmin. Forfeit accepts photo and timelapse proof, Apple Health and GPS. FineStreak's higher tiers ask for photos, Apple Health data and live location. Huntz asks for objective proof each day in a proof window, a photo or video or steps or wearable data, depending on the Hunt, with an automated first pass and human review."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Huntz judges what you submitted against rules published before you joined, and disputes are decided by Huntz."
+    },
+    {
+      "type": "h2",
+      "text": "What do they cost?"
+    },
+    {
+      "type": "p",
+      "text": "Many of these apps have two costs, a plan or fee and the stake or pledge itself, so read both numbers."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Huntz: you stake $25 to $500, set by each Hunt, and pay a service fee when you join.",
+        "stickK: free to create, with a flat $5 fee on new commitments with stakes.",
+        "Beeminder: plans of $0, $8, $16 and $81 a month, plus pledges from a ladder that runs $5, $10, $30, $90, $270, $810 and $2430.",
+        "Forfeit: $10.99 a month in the US, plus the stake you put on a goal.",
+        "StepBet: most bets are $40, and most games run six weeks.",
+        "DietBet: bets start at $10.",
+        "FineStreak: plans of $5, $8 and $20 a month, with optional fines from $0.10, capped from $3 to $50 by rank.",
+        "TaskRatchet: free to use, and you pay only when you miss. The monthly stake limit defaults to $200."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Which apps are often listed with these, but work differently?"
+    },
+    {
+      "type": "p",
+      "text": "Three apps show up on the same lists and are not the same thing."
+    },
+    {
+      "type": "h3",
+      "text": "Pavlok"
+    },
+    {
+      "type": "p",
+      "text": "Pavlok is a wearable that vibrates, beeps and zaps to deter a habit. The Pavlok 3 Pro costs $110.99 and comes with a 180-day money-back guarantee. There are no money stakes."
+    },
+    {
+      "type": "h3",
+      "text": "Habitica"
+    },
+    {
+      "type": "p",
+      "text": "Habitica is a free habit tracker that turns your tasks into a role-playing game. It has parties and challenges for groups, and no money stakes. It is for ages 13 and up."
+    },
+    {
+      "type": "h3",
+      "text": "Steppa"
+    },
+    {
+      "type": "p",
+      "text": "Steppa is a step-challenge app. You pay a fixed entry fee, players who qualify share a prize pool, and there are no penalties for missed goals."
+    },
+    {
+      "type": "h2",
+      "text": "Which one should you pick?"
+    },
+    {
+      "type": "p",
+      "text": "Pick by who you want holding your money and who you want judging you."
+    },
+    {
+      "type": "ul",
+      "items": [
+        "A solo goal and a person you trust to judge it: stickK. Its optional referee and its choice of friend, charity, stickK or Anti-Charity are its best features, and it is free to create.",
+        "A number to hit, with data pulled from your other apps: Beeminder. Its autodata integrations are its strength.",
+        "A simple personal penalty with many ways to verify: Forfeit, for its simplicity, its solo use and its reach across iOS, Android, Mac and web.",
+        "Steps or weight in a game with a set format: StepBet or DietBet. StepBet adds wearable sync, and both offer refund windows.",
+        "A task and a deadline with no subscription: TaskRatchet, which is free until you miss.",
+        "Other people in the same challenge, daily proof, and forfeits going to the finishers: Huntz."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Huntz is on iOS: {a:https://apps.apple.com/app/id6802558635|Huntz on the App Store}. Android is coming. You must be 18 or older. Private, code-only Hunts with friends are live; creating your own Hunt is not self-service yet. Read {a:/how-it-works|how a Hunt works}."
+    },
+    {
+      "type": "p",
+      "text": "Head to head: {a:/blog/huntz-vs-stickk|Huntz vs stickK}, {a:/blog/huntz-vs-beeminder|Huntz vs Beeminder}, {a:/blog/huntz-vs-forfeit|Huntz vs Forfeit}, {a:/blog/huntz-vs-stepbet|Huntz vs StepBet and DietBet}."
+    },
+    {
+      "type": "h2",
+      "text": "Bottom line"
+    },
+    {
+      "type": "p",
+      "text": "The right app is the one whose incentive matches why you quit. If you need a threat, any of these works. If you need other people, only some of them have any. And if you care who profits when you fail, check the table above, because the answers differ."
+    },
+    {
+      "type": "h2",
+      "text": "Sources"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "{a:https://stickk.zendesk.com/hc/en-us/articles/206109308-What-is-stickK|stickK help center}",
+        "{a:https://stickk.zendesk.com/hc/en-us/articles/24859287962003-Understanding-the-New-5-Commitment-Creation-Fee|stickK $5 commitment fee}",
+        "{a:https://www.beeminder.com/faq|Beeminder FAQ}",
+        "{a:https://www.beeminder.com/premium|Beeminder plans}",
+        "{a:https://www.forfeit.app/|Forfeit FAQ and pricing}",
+        "{a:https://stepbet.com/faq|StepBet FAQ}",
+        "{a:https://www.dietbet.com/faq|DietBet FAQ}",
+        "{a:https://finestreak.com/|FineStreak FAQ}",
+        "{a:https://finestreak.com/terms|FineStreak terms}",
+        "{a:https://docs.taskratchet.com/faq|TaskRatchet FAQ}",
+        "{a:https://pavlok.com/products/pavlok3|Pavlok 3}",
+        "{a:https://apps.apple.com/us/app/id6755126064|Steppa, US App Store listing}",
+        "{a:https://www.huntz.ai/|Huntz home page}",
+        "{a:https://www.huntz.ai/faq|Huntz FAQ}",
+        "{a:https://www.huntz.ai/how-it-works|How a Hunt works}",
+        "{a:https://apps.apple.com/app/id6802558635|Huntz on the US App Store}"
+      ]
+    }
+  ]
 }
