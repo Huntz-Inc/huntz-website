@@ -64,9 +64,9 @@
   },
   {
    "items": [
-    "{a:/icon-512.png|Huntz app icon, 512 by 512 PNG}",
-    "{a:/apple-touch-icon.png|Huntz app icon, 180 by 180 PNG}",
-    "{a:/og-image.png|Huntz wordmark card, 1200 by 630 PNG}"
+    "{a:/icon-512.png|Huntz app icon (512 by 512 PNG)}",
+    "{a:/apple-touch-icon.png|Huntz app icon (180 by 180 PNG)}",
+    "{a:/og-image.png|Huntz wordmark card (1200 by 630 PNG)}"
    ],
    "type": "ul"
   },
