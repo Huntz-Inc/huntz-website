@@ -86,6 +86,11 @@ const SHARED_CHROME_PAGES = [
   'how-it-works.html', 'faq.html', 'about.html', 'contact.html',
   'accountability-challenges.html', 'blog.html',
   'blog/best-accountability-apps-2026.html', 'blog/why-you-dont-achieve-your-goals.html',
+  'blog/apps-that-make-you-pay-when-you-skip-a-habit.html',
+  'blog/huntz-vs-beeminder.html',
+  'blog/huntz-vs-forfeit.html',
+  'blog/huntz-vs-stepbet.html',
+  'blog/huntz-vs-stickk.html',
 ];
 
 /** Escapes a string for safe use inside a RegExp built at runtime. */
@@ -894,6 +899,11 @@ const PUBLIC_PAGES = [
   'index.html', 'how-it-works.html', 'faq.html', 'about.html', 'contact.html',
   'accountability-challenges.html', 'blog.html',
   'blog/best-accountability-apps-2026.html', 'blog/why-you-dont-achieve-your-goals.html',
+  'blog/apps-that-make-you-pay-when-you-skip-a-habit.html',
+  'blog/huntz-vs-beeminder.html',
+  'blog/huntz-vs-forfeit.html',
+  'blog/huntz-vs-stepbet.html',
+  'blog/huntz-vs-stickk.html',
   'terms.html', 'privacy.html',
 ];
 

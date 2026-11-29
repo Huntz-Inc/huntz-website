@@ -1754,6 +1754,10 @@ def render_text(s: str) -> str:
     def _link(m):
         href, label = m.group(1), m.group(2)
         style = f'color:{CLAY};text-decoration:none;border-bottom:1px solid rgba(194,78,31,.4)'
+        if href == APP_STORE_URL:
+            # Huntz's own listing stays a plain anchor, like every other App
+            # Store button on the site (the store opens it natively on iOS).
+            return f'<a href="{href}" style="{style}">{label}</a>'
         if href.startswith("https://"):
             # Citations and competitor sources leave the site, so they open in a
             # new tab and cannot reach back through window.opener.
@@ -2079,7 +2083,9 @@ CONTENT_LIVE_COPY = {
             'text-wrap:pretty">Yes. Huntz is live on the App Store, with the first Hunts developed directly with '
             f'our first creators. <a href="{APP_STORE_URL}" style="color:#C24E1F;text-decoration:none;'
             'border-bottom:1px solid rgba(194,78,31,.4)">Download the app</a> to join one. Huntz is for adults '
-            '18 and up.</p>',
+            '18 and up. Android is coming; use the notify form on the '
+            '<a href="/" style="color:#C24E1F;text-decoration:none;'
+            'border-bottom:1px solid rgba(194,78,31,.4)">home page</a> and we will email you when it launches.</p>',
         )],
     },
     "how-it-works": {
@@ -2269,12 +2275,17 @@ for spec_path in sorted(BLOG_DIR.glob("*.json")):
             b["id"] = heading_id(b["text"])
 
     trail = [("Huntz", "/"), ("Blog", "/blog"), (a["title"], route)]
+    # `updated` is optional; it is only shown (and only differs from the
+    # published date in the record) when it is a later date than `published`.
+    modified = a.get("updated") or a["published"]
+    assert modified >= a["published"], f"{slug}: updated is before published"
+    show_updated = modified != a["published"]
     posting = ld({
         "@context": "https://schema.org", "@type": "BlogPosting",
         "headline": a["title"],
         "description": a["meta_description"],
         "datePublished": a["published"],
-        "dateModified": a["published"],
+        "dateModified": modified,
         "author": {"@type": "Organization", "name": a["author"], "url": SITE_URL + "/"},
         "publisher": {"@type": "Organization", "name": "Huntz",
                       "logo": {"@type": "ImageObject", "url": SITE_URL + "/icon-512.png"}},
@@ -2306,6 +2317,11 @@ for spec_path in sorted(BLOG_DIR.glob("*.json")):
             .replace("{{AUTHOR}}", H_ESCAPE(a["author"]))
             .replace("{{PUBLISHED_ISO}}", a["published"])
             .replace("{{PUBLISHED_HUMAN}}", human_date(a["published"]))
+            .replace("{{MODIFIED_META}}",
+                     f'<meta property="article:modified_time" content="{modified}">' if show_updated else "")
+            .replace("{{UPDATED_HTML}}",
+                     f'<span aria-hidden="true">·</span><span>Last updated '
+                     f'<time datetime="{modified}">{human_date(modified)}</time></span>' if show_updated else "")
             .replace("{{READING_TIME}}", reading_time(a["blocks"]))
             .replace("{{TOC}}", toc_of(a["blocks"]))
             .replace("{{BODY}}", render_blocks(a["blocks"])))
@@ -2315,10 +2331,19 @@ for spec_path in sorted(BLOG_DIR.glob("*.json")):
     out.write_text(with_analytics(page))
     ARTICLES.append({"slug": slug, "route": route, "title": a["title"],
                      "description": a["description"], "published": a["published"],
+                     "updated": modified, "eyebrow": a.get("eyebrow", "BLOG"),
                      "author": a["author"], "reading": reading_time(a["blocks"])})
 
 # Newest first, so the index does not silently depend on filename order.
 ARTICLES.sort(key=lambda x: (x["published"], x["title"]), reverse=True)
+
+def card_label(x) -> str:
+    """Comparison pieces say so on their index card; plain posts carry no label."""
+    if x["eyebrow"] != "COMPARISON":
+        return ""
+    return (f'<span style="font-weight:700;letter-spacing:.14em;color:{CLAY}">COMPARISON</span>'
+            f' <span aria-hidden="true">·</span> ')
+
 
 cards = "\n  ".join(
     f'<article><a data-hz-post href="{x["route"]}" style="display:block;margin:0 0 18px;'
@@ -2326,7 +2351,7 @@ cards = "\n  ".join(
     f'background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.34));'
     f'text-decoration:none;transition:border-color .25s ease">'
     f'<div style="font:500 12px {SANS};color:{MUTED};margin-bottom:9px">'
-    f'<time datetime="{x["published"]}">{human_date(x["published"])}</time>'
+    f'{card_label(x)}<time datetime="{x["published"]}">{human_date(x["published"])}</time>'
     f' <span aria-hidden="true">·</span> {x["reading"]}</div>'
     f'<h2 data-hz-posttitle style="margin:0 0 9px;font:600 clamp(21px,2.5vw,27px)/1.25 {SERIF};'
     f'letter-spacing:-.012em;color:{INK};transition:color .25s ease">{H_ESCAPE(x["title"])}</h2>'
@@ -2344,7 +2369,7 @@ list_ld = ld({"@context": "https://schema.org", "@type": "Blog",
                             "logo": {"@type": "ImageObject", "url": SITE_URL + "/icon-512.png"}},
               "blogPost": [{"@type": "BlogPosting", "headline": x["title"],
                             "url": SITE_URL + x["route"], "datePublished": x["published"],
-                            "description": x["description"]} for x in ARTICLES]})
+                            "dateModified": x["updated"], "description": x["description"]} for x in ARTICLES]})
 
 index_page = (index_tpl
               .replace("{{TITLE_TAG}}", H_ESCAPE(BLOG_TITLE_TAG))
