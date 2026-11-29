@@ -1,0 +1,132 @@
+{
+ "blocks": [
+  {
+   "text": "Huntz is a challenge app where you put real money on your goal and get it back when you finish: wake-up challenges, step challenges, workouts, reading and more.",
+   "type": "p"
+  },
+  {
+   "text": "How a Hunt works",
+   "type": "h2"
+  },
+  {
+   "text": "Each Hunt sets its own stake, from $25 to $500. Hunters post proof every day, checked by an automated first pass and by a person when anything is unclear. Finishers get their stake back plus a share of the stakes forfeited by people who quit. Forfeits never go to Huntz or to the host. Huntz charges a service fee on joining. Huntz is for people 18 and over. The app is live on iOS, and Android is coming.",
+   "type": "p"
+  },
+  {
+   "text": "Facts",
+   "type": "h2"
+  },
+  {
+   "caption": "Huntz at a glance.",
+   "head": [
+    "Fact",
+    "Detail"
+   ],
+   "rows": [
+    [
+     "Name",
+     "Huntz"
+    ],
+    [
+     "Company",
+     "Huntz, Inc"
+    ],
+    [
+     "Platform",
+     "iOS, with Android coming"
+    ],
+    [
+     "App Store",
+     "{a:https://apps.apple.com/app/id6802558635|Huntz on the App Store}"
+    ],
+    [
+     "Website",
+     "{a:/|huntz.ai}"
+    ],
+    [
+     "Contact",
+     "team@huntz.ai"
+    ]
+   ],
+   "type": "table"
+  },
+  {
+   "text": "The name",
+   "type": "h2"
+  },
+  {
+   "text": "Huntz is the accountability challenge app. It is not a hunting app, a treasure-hunt app or a scavenger-hunt app.",
+   "type": "p"
+  },
+  {
+   "text": "Logo files",
+   "type": "h2"
+  },
+  {
+   "items": [
+    "{a:/icon-512.png|Huntz app icon (512 by 512 PNG)}",
+    "{a:/apple-touch-icon.png|Huntz app icon (180 by 180 PNG)}",
+    "{a:/og-image.png|Huntz wordmark card (1200 by 630 PNG)}"
+   ],
+   "type": "ul"
+  },
+  {
+   "text": "Screenshots",
+   "type": "h2"
+  },
+  {
+   "images": [
+    {
+     "alt": "Huntz app screen of a Hunt in progress, showing a Submit today's proof button, a day-by-day streak grid and the stake.",
+     "caption": "A Hunt in progress in the Huntz app: today's proof button, the day-by-day streak grid and your stake.",
+     "h": 1170,
+     "src": "huntz-app-hunt-day-streak-grid-stake.png",
+     "type": "image",
+     "w": 540
+    },
+    {
+     "alt": "Huntz app Discover screen listing Hunts with their length, number of Hunters and prize pool.",
+     "caption": "The Discover list in the Huntz app, with Hunts for fitness, reading and more.",
+     "h": 1170,
+     "src": "huntz-app-discover-hunts-list.jpg",
+     "type": "image",
+     "w": 540
+    },
+    {
+     "alt": "Huntz app proof screen asking for a short live clip recorded in the app, with a record button.",
+     "caption": "The proof screen in the Huntz app: a short live clip recorded in the app, with no camera-roll uploads.",
+     "h": 1170,
+     "src": "huntz-app-live-clip-proof-check-in.png",
+     "type": "image",
+     "w": 540
+    },
+    {
+     "alt": "Huntz app finished-Hunt screen showing a full streak grid, the stake returned and the share of forfeited stakes.",
+     "caption": "A finished Hunt in the Huntz app: the full streak, your stake returned and a share of forfeited stakes.",
+     "h": 1170,
+     "src": "huntz-app-hunt-complete-stake-returned.png",
+     "type": "image",
+     "w": 540
+    },
+    {
+     "alt": "Huntz app payout screen showing the stake returned plus a share of forfeits, ready to withdraw.",
+     "caption": "The payout screen in the Huntz app: stake returned plus a share of forfeits, ready to withdraw.",
+     "h": 1170,
+     "src": "huntz-app-payout-screen.png",
+     "type": "image",
+     "w": 540
+    }
+   ],
+   "type": "gallery"
+  },
+  {
+   "text": "These assets may be used in coverage of Huntz.",
+   "type": "p"
+  }
+ ],
+ "eyebrow": "PRESS",
+ "h1": "Huntz press kit",
+ "meta_description": "Huntz press kit: a one-sentence description, how a Hunt works, key facts, logo files and captioned screenshots of the Huntz app for coverage.",
+ "og_image": "/assets/social/og-home.jpg",
+ "title_tag": "Huntz Press Kit | Huntz"
+}

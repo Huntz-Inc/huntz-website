@@ -17,6 +17,14 @@
    "type": "p"
   },
   {
+   "alt": "Huntz app finished-Hunt screen showing a full streak grid, the stake returned and the share of forfeited stakes.",
+   "caption": "A finished Hunt in the Huntz app: the full grid, your stake returned and a share of forfeited stakes.",
+   "h": 1170,
+   "src": "huntz-app-hunt-complete-stake-returned.png",
+   "type": "image",
+   "w": 540
+  },
+  {
    "caption": "How a group Hunt works.",
    "head": [
     "Topic",
@@ -106,6 +114,7 @@
  "eyebrow": "GROUP HUNTS",
  "h1": "Group accountability where the pot goes to the people who finish.",
  "meta_description": "Group accountability on Huntz: everyone stakes $25 to $500, posts daily proof, and the pot of forfeited stakes goes to the people who finish.",
+ "og_image": "/assets/social/og-group-accountability.jpg",
  "title_tag": "Group Accountability With a Money Pot | Huntz",
  "updated": "2026-11-28"
 }

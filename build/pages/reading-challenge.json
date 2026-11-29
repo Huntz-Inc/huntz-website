@@ -13,6 +13,14 @@
    "type": "p"
   },
   {
+   "alt": "Huntz app Discover screen listing Hunts with their length, number of Hunters and prize pool.",
+   "caption": "The Discover list in the Huntz app, with Hunts for fitness, reading and more.",
+   "h": 1170,
+   "src": "huntz-app-discover-hunts-list.jpg",
+   "type": "image",
+   "w": 540
+  },
+  {
    "text": "Want to pair reading with an early start? The wake-up and read Hunt combines a wake-time photo check-in with a reflection due later the same morning.",
    "type": "p"
   },
@@ -106,6 +114,7 @@
  "eyebrow": "READING HUNTS",
  "h1": "A daily reading challenge with a deposit you earn back.",
  "meta_description": "A daily reading challenge on Huntz: stake $25 to $500 as a deposit, write a short reflection each day, and finish to get it back plus a share of forfeits.",
+ "og_image": "/assets/social/og-reading-challenge.jpg",
  "title_tag": "Reading Challenge With a Deposit | Huntz",
  "updated": "2026-11-28"
 }

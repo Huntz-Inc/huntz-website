@@ -46,6 +46,7 @@ const CARRIERS = [
   'contact.html',
   'faq.html',
   'how-it-works.html',
+  'press.html',
   'wake-up-challenge.html',
   'step-challenge.html',
   'workout-challenge.html',

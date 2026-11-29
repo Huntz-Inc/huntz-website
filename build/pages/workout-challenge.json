@@ -13,6 +13,14 @@
    "type": "p"
   },
   {
+   "alt": "Huntz app proof screen asking for a short live clip recorded in the app, with a record button.",
+   "caption": "The proof screen in the Huntz app: a short live clip recorded in the app, with no camera-roll uploads.",
+   "h": 1170,
+   "src": "huntz-app-live-clip-proof-check-in.png",
+   "type": "image",
+   "w": 540
+  },
+  {
    "text": "An automated first pass checks each submission against the Hunt's published rules, and a person reviews anything the system cannot clear. If your health data cannot be read, the day goes to review instead of counting against you.",
    "type": "p"
   },
@@ -106,6 +114,7 @@
  "eyebrow": "WORKOUT HUNTS",
  "h1": "A daily workout challenge where quitting costs you money.",
  "meta_description": "A daily workout challenge on Huntz: stake $25 to $500, prove each workout with a photo, a video or Apple Health, and finishers split the forfeits.",
+ "og_image": "/assets/social/og-workout-challenge.jpg",
  "title_tag": "Workout Challenge Where Quitting Costs You | Huntz",
  "updated": "2026-11-28"
 }

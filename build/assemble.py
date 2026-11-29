@@ -399,7 +399,8 @@ html = html.replace(old, f'<a href="/about" {LINK_STYLE}>About</a>\n'
 # (S-3) Contact gets its own page; the page itself carries the mailto.
 old = f'<a href="mailto:team@huntz.ai" {LINK_STYLE}>Contact</a>'
 assert old in html, "footer Contact not found"
-html = html.replace(old, f'<a href="/contact" {LINK_STYLE}>Contact</a>')
+html = html.replace(old, f'<a href="/contact" {LINK_STYLE}>Contact</a>\n'
+                         f'            <a href="/press" {LINK_STYLE}>Press</a>')
 
 # (S-4) Removed 2026-08-13 (founder decision): no hero pre-launch disclaimer.
 # The waitlist CTA and the COMING SOON labels carry the pre-launch signal.
@@ -473,6 +474,7 @@ ROUTES = [
     ("/blog",                      "Blog",         "BLOG",         True,  True),
     ("/about",                     "About",        "ABOUT",        True,  True),
     ("/contact",                   "Contact",      "CONTACT",      True,  True),
+    ("/press",                     "Press",        "PRESS",        False, False),
     ("/terms",                     "Terms",        "TERMS",        False, False),
     ("/privacy",                   "Privacy",      "PRIVACY",      False, False),
 ]
@@ -1551,6 +1553,7 @@ ORG_LD = {
     "legalName": "Huntz, Inc.",
     "url": SITE_URL + "/",
     "logo": SITE_URL + "/icon-512.png",
+    "image": SITE_URL + "/assets/social/og-home.jpg",
     "email": "team@huntz.ai",
     "description": ("Huntz is a mobile accountability marketplace. Hunters stake their own money on a goal, "
                     "post proof every day, and finishers get their stake back plus a share of what the "
@@ -1564,9 +1567,14 @@ ORG_LD = {
 SITE_LD = {"@context": "https://schema.org", "@type": "WebSite",
            "name": "Huntz", "url": SITE_URL + "/"}
 # Home page only. No rating, review count or install claims: none are ours to assert here.
+SCREENSHOT_FILES = ["huntz-app-hunt-day-streak-grid-stake.png", "huntz-app-discover-hunts-list.jpg",
+                    "huntz-app-live-clip-proof-check-in.png", "huntz-app-hunt-complete-stake-returned.png",
+                    "huntz-app-payout-screen.png"]
 APP_LD = {"@context": "https://schema.org", "@type": "MobileApplication",
           "name": "Huntz", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication",
           "url": APP_STORE_URL,
+          "image": SITE_URL + "/assets/social/og-home.jpg",
+          "screenshot": [SITE_URL + "/assets/screens/" + f for f in SCREENSHOT_FILES],
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
 
 def ld(obj) -> str:
@@ -1591,13 +1599,13 @@ HEAD_META = f"""<title>{SHARE_TITLE}</title>
 <meta property="og:description" content="{HERO_SUB_NEW}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE_URL}/">
-<meta property="og:image" content="{SITE_URL}/og-image.jpg?v=2">
+<meta property="og:image" content="{SITE_URL}/assets/social/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{SHARE_TITLE}">
 <meta name="twitter:description" content="{HERO_SUB_NEW}">
-<meta name="twitter:image" content="{SITE_URL}/og-image.jpg?v=2">
+<meta name="twitter:image" content="{SITE_URL}/assets/social/og-home.jpg">
 <meta name="apple-itunes-app" content="app-id=6802558635">
 {ICON_LINKS}
 <link rel="preload" href="{FONTS_HREF}" as="style">
@@ -1743,7 +1751,7 @@ BS = {
              f"font:600 12px/1.8 {SANS};letter-spacing:.05em;text-transform:uppercase;color:{INK}"),
 }
 
-LINK_RE = re.compile(r"\{a:(https://[^|}]+|/[a-z0-9#/-]*|/#[a-z-]+)\|([^}]+)\}")
+LINK_RE = re.compile(r"\{a:(https://[^|}]+|/[a-z0-9#/.-]*|/#[a-z-]+)\|([^}]+)\}")
 
 def H_ESCAPE(s: str) -> str:
     """Escape for both text and double-quoted attributes. Apostrophes are left
@@ -1772,6 +1780,18 @@ def render_text(s: str) -> str:
         return f'<a href="{href}" style="{style}">{label}</a>'
     return LINK_RE.sub(_link, s)
 
+def render_figure(b, style, link=False) -> str:
+    """A product screenshot: fixed width/height so the page does not shift, lazy
+    loaded, with descriptive alt text and a visible caption."""
+    src = "/assets/screens/" + b["src"]
+    img = (f'<img src="{src}" alt="{H_ESCAPE(b["alt"])}" width="{b["w"]}" height="{b["h"]}" loading="lazy" '
+           f'decoding="async" style="display:block;width:100%;height:auto;border-radius:18px;'
+           f'border:1px solid rgba(22,19,14,.14)">')
+    if link:
+        img = f'<a href="{src}" style="border:0">{img}</a>'
+    return (f'<figure style="{style}">{img}<figcaption style="margin-top:10px;font:400 13.5px/1.55 {SANS};'
+            f'color:{MUTED}">{render_text(b["caption"])}</figcaption></figure>')
+
 def render_blocks(blocks) -> str:
     out = []
     for b in blocks:
@@ -1794,6 +1814,11 @@ def render_blocks(blocks) -> str:
             cap = f"<caption>{render_text(b['caption'])}</caption>" if b.get("caption") else ""
             out.append(f'<div data-hz-tablewrap><table data-hz-table>{cap}'
                        f"<thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table></div>")
+        elif k == "image":
+            out.append(render_figure(b, "margin:6px auto 28px;max-width:260px"))
+        elif k == "gallery":
+            figs = "".join(render_figure(i, "flex:0 1 220px;margin:0", link=True) for i in b["images"])
+            out.append(f'<div style="display:flex;flex-wrap:wrap;gap:24px;margin:8px 0 30px">{figs}</div>')
         elif k == "ul":
             items = "".join(
                 f'<li style="{BS["li"]}"><span style="position:absolute;left:-20px;top:.62em;width:5px;height:5px;'
@@ -2182,6 +2207,7 @@ for spec_path in sorted(PAGES_DIR.glob("*.json")):
             .replace("{{EYEBROW}}", spec.get("eyebrow", "HUNTZ"))
             .replace("{{DESC}}", meta_description)
             .replace("{{CANONICAL}}", f"{SITE_URL}/{slug}")
+            .replace("{{OG_IMAGE}}", SITE_URL + spec.get("og_image", "/og-image.jpg?v=2"))
             .replace("{{SITE}}", SITE_URL)
             .replace("{{ICONS}}", ICON_LINKS)
             .replace("{{FONTS_HREF}}", FONTS_HREF)
