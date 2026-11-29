@@ -2,8 +2,15 @@
 
 The pre-launch marketing site for [Huntz](https://huntz.ai), the marketplace for
 accountability. The pages are built ahead of time and committed, so nothing is
-compiled at deploy time and nothing is fetched at page-view time — React, the
-design runtime, the webfonts, and every graphic are inlined into `index.html`.
+compiled at deploy time and nothing is fetched at page-view time. The home page's
+Claude Design template is rendered to plain HTML at build time
+(`build/prerender.py`), so crawlers read final markup with no `{{ }}` or
+`<sc-if>`; the few interactive pieces (Android notify form, FAQ accordion, rail
+arrows, motion) are `build/home.js`, inlined, with no React or design runtime.
+Needs Python 3.10+ to build (`python3.12 build/assemble.py` on a Mac whose
+`python3` is 3.9). `build/home-template.generated.html` is the pre-render page
+the template-level tests read; it is not deployed. `scripts/indexnow-ping.mjs`
+submits the sitemap URLs to IndexNow by hand.
 The one dependency in the repo is a mail client for the contact function; Vercel
 installs it for that function alone and the pages are served exactly as
 committed.

@@ -109,7 +109,9 @@ const BADGE_LINK_RE = new RegExp(
   `<a href="${escapeRe(APP_STORE_URL)}" data-appstore-badge="" aria-label="Download on the App Store">`
   + '<img src="/assets/app-store-badge-black\\.[0-9a-f]{8}\\.svg" alt="Download on the App Store" width="144" height="48"></a>');
 
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+// The pre-render page: the reactive template as the design runtime received it (build/assemble.py
+// writes it beside the shipped, rendered index.html, which tests below read directly).
+const html = fs.readFileSync(path.join(ROOT, 'build', 'home-template.generated.html'), 'utf8');
 
 // ------------------------------------------------------------- the harness
 
@@ -809,10 +811,13 @@ test('default: build/assemble.py keeps the single "iOS & Android app / COMING SO
 // The statements the launch switch did not reach on its own, each fixed in
 // build/assemble.py (HEAD_META, CONTENT_LIVE_COPY) the day the app went live.
 
-test('live: the home meta description says Huntz is on the App Store, in under 160 characters', () => {
-  const m = html.match(/<meta name="description" content="([^"]*)">/);
+test('live: the home meta description is the sharper share description (same as og:description), in under 160 characters', () => {
+  const rendered = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const m = rendered.match(/<meta name="description" content="([^"]*)">/);
   assert.ok(m, 'home meta description missing');
-  assert.match(m[1], /Huntz is on the App Store\.$/);
+  assert.equal(m[1], rendered.match(/<meta property="og:description" content="([^"]*)">/)[1]);
+  assert.match(m[1], /^Pick a goal\. Put \$25 to \$500 on the line\./);
+  assert.equal((rendered.match(/name="viewport"/g) || []).length, 1, 'one viewport meta');
   assert.doesNotMatch(m[1], /pre-launch/i);
   assert.ok(m[1].length < 160, `home meta description is ${m[1].length} chars`);
 });

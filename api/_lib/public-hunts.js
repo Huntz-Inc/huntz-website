@@ -1,7 +1,11 @@
 'use strict';
 
 const API_ORIGIN = process.env.HUNTZ_API_URL || 'https://api.huntz.ai';
+// Apex stays the Hunt link host: iOS Universal Links are associated with it
+// (the apex redirect excludes /hunt/*). Crawlers get the www copy: WWW_ORIGIN is
+// the canonical and sitemap host, and www serves the same /hunt route.
 const HUNT_ORIGIN = 'https://huntz.ai';
+const WWW_ORIGIN = 'https://www.huntz.ai';
 const CACHE_CONTROL = 'public, max-age=0, s-maxage=300, must-revalidate';
 
 function safeHuntId(value) {
@@ -38,6 +42,16 @@ function isOpenPublic(hunt, now = new Date()) {
   if (hunt.requiresCode === true || hunt.codeRequired === true || hunt.canceledAt || hunt.cancelledAt) return false;
   if (hunt.enrollmentClosesAt != null && !(Date.parse(hunt.enrollmentClosesAt) > now.getTime())) return false;
   return true;
+}
+
+/** The Hunt's own last-change time as YYYY-MM-DD when Discover exposes one
+ * (updatedAt, else publishedAt); null when it does not, so no lastmod is guessed. */
+function lastModified(hunt) {
+  for (const key of ['updatedAt', 'publishedAt']) {
+    const t = Date.parse(hunt?.[key]);
+    if (Number.isFinite(t)) return new Date(t).toISOString().slice(0, 10);
+  }
+  return null;
 }
 
 /** Only the unauthenticated Discover list, including every cursor page. No
@@ -80,4 +94,4 @@ async function fetchPublicHunts(deps = {}) {
   }
 }
 
-module.exports = { API_ORIGIN, HUNT_ORIGIN, CACHE_CONTROL, safeHuntId, copy, minimumStake, stakeLabel, isOpenPublic, fetchPublicHunts };
+module.exports = { API_ORIGIN, HUNT_ORIGIN, WWW_ORIGIN, lastModified, CACHE_CONTROL, safeHuntId, copy, minimumStake, stakeLabel, isOpenPublic, fetchPublicHunts };

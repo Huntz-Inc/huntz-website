@@ -95,7 +95,9 @@ const HERO = between('<section id="hz-hero"', 'id="hz-phone"');
 const CLOSING = between('<section id="cta"', '<footer');
 const FIN_FORM = between('<div id="fin-form"', "WHAT'S LIVE", CLOSING);
 
-const BADGE_LINK = '<a href="{{ appStoreUrl }}" data-appstore-badge="" aria-label="Download on the App Store">'
+// index.html is the rendered page: the template's {{ appStoreUrl }} is already the literal URL.
+const template = fs.readFileSync(path.join(ROOT, 'build', 'home-template.generated.html'), 'utf8');
+const BADGE_LINK = `<a href="${APP_STORE_URL}" data-appstore-badge="" aria-label="Download on the App Store">`
   + `<img src="/assets/app-store-badge-black.${APPLE_BADGE_SHA256.slice(0, 8)}.svg" alt="Download on the App Store" width="144" height="48"></a>`;
 
 test('badge markup: the hero and the closing CTA each carry exactly one, as a plain link to the App Store listing', () => {
@@ -103,8 +105,8 @@ test('badge markup: the hero and the closing CTA each carry exactly one, as a pl
   assert.equal(FIN_FORM.split(BADGE_LINK).length - 1, 1, 'closing CTA');
   assert.equal(html.split(BADGE_LINK).length - 1, 2, 'and nowhere else on the page');
   // The link target is the same switch-driven store URL as the nav pill.
-  assert.match(html, new RegExp(`APP_STORE_URL = '${escapeRe(APP_STORE_URL)}'`));
-  assert.match(html, /appStoreUrl: this\.APP_STORE_URL/);
+  assert.match(template, new RegExp(`APP_STORE_URL = '${escapeRe(APP_STORE_URL)}'`));
+  assert.match(template, /appStoreUrl: this\.APP_STORE_URL/);
   // Accessible name and fallback text are Apple's own wording.
   assert.equal((BADGE_LINK.match(/Download on the App Store/g) || []).length, 2);
 });

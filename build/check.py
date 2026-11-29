@@ -124,10 +124,9 @@ APP_STORE_LIVE = f'data-hz-desknav href="{APP_STORE_URL}"' in (ROOT / "about.htm
 for marker in ("Governing law", "BINDING", "Arbitration Association", "hz-terms-doc"):
     if marker in home:
         fail(f"/: legal-document marker {marker!r} still embedded in home")
-# 2 today (hero + closing CTA) plus 1 more (2026-09-25): the App Store launch
-# switch's relocated Android form, present in the source year-round behind
-# sc-if and only ever rendered instead of the hero, never alongside it.
-if home.count('aria-label="Email address"') != 3:
+# One since the home template is rendered at build time (build/prerender.py): in
+# the live App Store state only the relocated Android notify form carries an email field.
+if home.count('aria-label="Email address"') != 1:
     fail("/: email inputs missing aria-label")
 if "Example outcome. Each Hunt's rules and verification method are shown before you join." not in home:
     fail("/: example-outcome caption missing")
@@ -193,7 +192,7 @@ badge_served = sorted((ROOT / "assets").glob("app-store-badge-black.????????.svg
 if len(badge_served) != 1 or not badge_src.exists() or badge_served[0].read_bytes() != badge_src.read_bytes():
     fail("assets/: the served App Store badge is missing, duplicated or not exactly the artwork in build/source/")
 else:
-    badge_link = ('<a href="{{ appStoreUrl }}" data-appstore-badge="" aria-label="Download on the App Store">'
+    badge_link = (f'<a href="{APP_STORE_URL}" data-appstore-badge="" aria-label="Download on the App Store">'
                   f'<img src="/assets/{badge_served[0].name}" alt="Download on the App Store" width="144" height="48"></a>')
     if home.count(badge_link) != 2:
         fail(f"/: expected the App Store badge exactly twice (hero, closing section), found {home.count(badge_link)}")
@@ -451,11 +450,16 @@ for path in ("/terms", "/privacy"):
 MC_ENDPOINT = "app.loops.so/api/newsletter-form/"
 if home.count(MC_ENDPOINT) != 1:
     fail(f"/: expected 1 waitlist endpoint, found {home.count(MC_ENDPOINT)}")
-# 3 since the App Store launch switch (2026-09-25) added the relocated
-# Android form; see the aria-label count above.
-n_email = home.count('type="email"')
-if n_email != 3:
-    fail(f"/: expected the 3 existing waitlist email inputs, found {n_email}")
+# Exactly the Android notify form; see the aria-label count above.
+n_email = len(re.findall(r'<input[^>]*type="email"', home))
+if n_email != 1:
+    fail(f"/: expected the 1 Android notify email input, found {n_email}")
+# The home page is served as final markup: no template markers for a crawler to read
+# as text, and no design runtime bundle.
+for marker in ("{{", "<sc-if", "<sc-for", "<x-dc", "/assets/app."):
+    for rel in ("index.html", "api/_lib/home-fallback.html", "api/_lib/hunt-card.html"):
+        if marker in (ROOT / rel).read_text():
+            fail(f"{rel}: contains {marker!r}; the home template must be rendered at build time")
 if "b_b7144d02c740628b3280ff55f_3ee28a30af" not in home:
     fail("/: honeypot field missing")
 if "list-manage" in home or "mailchimp" in home.lower():
