@@ -1751,7 +1751,7 @@ BS = {
              f"font:600 12px/1.8 {SANS};letter-spacing:.05em;text-transform:uppercase;color:{INK}"),
 }
 
-LINK_RE = re.compile(r"\{a:(https://[^|}]+|/[a-z0-9#/-]*|/#[a-z-]+)\|([^}]+)\}")
+LINK_RE = re.compile(r"\{a:(https://[^|}]+|/[a-z0-9#/.-]*|/#[a-z-]+)\|([^}]+)\}")
 
 def H_ESCAPE(s: str) -> str:
     """Escape for both text and double-quoted attributes. Apostrophes are left
