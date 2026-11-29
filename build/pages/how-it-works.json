@@ -57,10 +57,10 @@
    "type": "p"
   },
   {
-   "alt": "Huntz app proof screen asking for a short live clip recorded in the app, with a record button.",
-   "caption": "The proof screen in the Huntz app: a short live clip recorded in the app, with no camera-roll uploads.",
+   "alt": "Huntz app payout screen showing the stake returned plus a share of forfeits, ready to withdraw.",
+   "caption": "The payout screen in the Huntz app: stake returned plus a share of forfeits, ready to withdraw.",
    "h": 1170,
-   "src": "huntz-app-live-clip-proof-check-in.png",
+   "src": "huntz-app-payout-screen.png",
    "type": "image",
    "w": 540
   },

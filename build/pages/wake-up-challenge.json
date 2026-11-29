@@ -13,10 +13,10 @@
    "type": "p"
   },
   {
-   "alt": "Huntz app proof screen asking for a short live clip recorded in the app, with a record button.",
-   "caption": "The proof screen in the Huntz app: a short live clip recorded in the app, with no camera-roll uploads.",
+   "alt": "Huntz app screen of a Hunt in progress, showing a Submit today's proof button, a day-by-day streak grid and the stake.",
+   "caption": "A Hunt in progress in the Huntz app: today's proof button, the day-by-day grid and your stake.",
    "h": 1170,
-   "src": "huntz-app-live-clip-proof-check-in.png",
+   "src": "huntz-app-hunt-day-streak-grid-stake.png",
    "type": "image",
    "w": 540
   },

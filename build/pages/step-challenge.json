@@ -13,10 +13,10 @@
    "type": "p"
   },
   {
-   "alt": "Huntz app finished-Hunt screen showing a full streak grid, the stake returned and the share of forfeited stakes.",
-   "caption": "A finished Hunt in the Huntz app: the full streak, your stake returned and a share of forfeited stakes.",
+   "alt": "Huntz app screen of a Hunt in progress, showing a Submit today's proof button, a day-by-day streak grid and the stake.",
+   "caption": "A Hunt in progress in the Huntz app: today's proof button, the day-by-day grid and your stake.",
    "h": 1170,
-   "src": "huntz-app-hunt-complete-stake-returned.png",
+   "src": "huntz-app-hunt-day-streak-grid-stake.png",
    "type": "image",
    "w": 540
   },

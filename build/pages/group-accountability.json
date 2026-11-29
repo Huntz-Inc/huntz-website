@@ -17,10 +17,10 @@
    "type": "p"
   },
   {
-   "alt": "Huntz app payout screen showing the stake returned plus a share of forfeits, ready to withdraw.",
-   "caption": "The payout screen in the Huntz app: stake returned plus a share of forfeits, ready to withdraw.",
+   "alt": "Huntz app finished-Hunt screen showing a full streak grid, the stake returned and the share of forfeited stakes.",
+   "caption": "A finished Hunt in the Huntz app: the full grid, your stake returned and a share of forfeited stakes.",
    "h": 1170,
-   "src": "huntz-app-payout-screen.png",
+   "src": "huntz-app-hunt-complete-stake-returned.png",
    "type": "image",
    "w": 540
   },
