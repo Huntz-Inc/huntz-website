@@ -1,8 +1,8 @@
 {
-  "title": "Apps that make you pay when you skip a habit: where your money actually goes (2026)",
-  "title_tag": "Apps That Make You Pay When You Skip a Habit | Huntz",
-  "meta_description": "Eight apps put your money on a habit. Who keeps it when you fail? Huntz, stickK, Beeminder, Forfeit, StepBet, DietBet and more, in one table.",
-  "description": "Eight apps compared on what you commit to, how it is verified, who keeps the money when you fail, and cost.",
+  "title": "Apps that put money on your habit, compared (2026)",
+  "title_tag": "Apps That Put Money on Your Habit, Compared | Huntz",
+  "meta_description": "Eight apps put money on your habit: Huntz, stickK, Beeminder, Forfeit, StepBet, DietBet and more. Compare commitment, proof, cost and failure.",
+  "description": "Eight apps compared on what you commit to, how proof works, what you pay, and what happens when you fail.",
   "published": "2026-11-29",
   "updated": "2026-11-29",
   "author": "Huntz Team",
@@ -14,11 +14,7 @@
     },
     {
       "type": "p",
-      "text": "When you fail, your money goes to one of four places. Only the finishers (Huntz). The company (Beeminder, Forfeit and FineStreak). A recipient you choose (stickK). Or the winning players, after the house takes its fee (StepBet keeps 15%, DietBet 10 to 25%). TaskRatchet simply charges your card the stake on a miss."
-    },
-    {
-      "type": "p",
-      "text": "That one question tells you more about an app than its feature list. If the company keeps your money, it makes money when you fail. If other players get it, you are playing a game against them. If a friend or a charity gets it, the money is a threat and nothing more."
+      "text": "Money works where willpower does not, and eight apps will put yours behind a habit. They differ on four things: what you commit to, how proof works, what you pay, and what happens when you fail. Huntz is a group challenge with daily proof, a stake you get back when you finish, and a share of forfeits. stickK, Beeminder, Forfeit, StepBet, DietBet, FineStreak and TaskRatchet each make a different trade on those four."
     },
     {
       "type": "note",
@@ -26,11 +22,11 @@
     },
     {
       "type": "h2",
-      "text": "Which apps make you pay when you skip a habit?"
+      "text": "Which apps put money on your habit?"
     },
     {
       "type": "p",
-      "text": "Eight apps put your own money behind a goal, with different rules for who judges you and who gets the money. Here they are side by side."
+      "text": "Eight apps put your own money behind a goal. Here they are side by side."
     },
     {
       "type": "table",
@@ -103,47 +99,20 @@
     },
     {
       "type": "h2",
-      "text": "Who actually keeps the money when you fail?"
+      "text": "What do you commit to?"
     },
     {
-      "type": "p",
-      "text": "It depends on the app, and it is the question to ask first. There are four answers."
-    },
-    {
-      "type": "h3",
-      "text": "The finishers"
-    },
-    {
-      "type": "p",
-      "text": "In Huntz, the stakes forfeited by Hunters who did not finish go to the Hunters who did, on top of their own stake back. Huntz does not keep them and the host does not either. Huntz earns only a service fee when you join, which is never a percentage of the pool and never comes out of forfeits."
-    },
-    {
-      "type": "h3",
-      "text": "The company"
-    },
-    {
-      "type": "p",
-      "text": "Beeminder says collecting the fees is its business model. Its $81 a month plan can send half of each pledge to GiveDirectly, Watsi or the Electronic Frontier Foundation. Forfeit's FAQ says that for now forfeited money is retained by Forfeit, and that it is building an option to send it to friends or your own savings. FineStreak's FAQ says fines are developer revenue; FineStreak is operated by Acrevant LLC."
-    },
-    {
-      "type": "h3",
-      "text": "A recipient you choose"
-    },
-    {
-      "type": "p",
-      "text": "stickK lets you pick: a friend, one of 15+ 501(c)(3) charities, stickK itself or an Anti-Charity, which it calls its most popular option. A friend or a charity gets the money. stickK takes it only if you pick stickK."
-    },
-    {
-      "type": "h3",
-      "text": "The winning players, after the house fee"
-    },
-    {
-      "type": "p",
-      "text": "In StepBet and DietBet, winners split the pot. StepBet keeps 15% of the gross pot. DietBet takes 10 to 25%, depending on the size of the initial bet."
+      "type": "ul",
+      "items": [
+        "A personal contract: stickK, Forfeit and TaskRatchet. You set the goal, the deadline and the penalty or stake.",
+        "An ongoing number: Beeminder tracks a numeric goal, and FineStreak checks daily goals with AI calls and texts.",
+        "A game with a set format: StepBet is weekly step goals, usually six weeks, and DietBet is 4% in 4 weeks or 10% in 6 months.",
+        "A group Hunt: Huntz runs a challenge from a template, with rules published before anyone joins, and you do it alongside other Hunters."
+      ]
     },
     {
       "type": "h2",
-      "text": "How do these apps check that you did it?"
+      "text": "How does proof work?"
     },
     {
       "type": "p",
@@ -163,7 +132,7 @@
     },
     {
       "type": "h2",
-      "text": "What do they cost?"
+      "text": "What do you pay?"
     },
     {
       "type": "p",
@@ -172,7 +141,7 @@
     {
       "type": "ul",
       "items": [
-        "Huntz: you stake $25 to $500, set by each Hunt, and pay a service fee when you join.",
+        "Huntz: you stake $25 to $500, set by each Hunt, and pay a service fee when you join. There is no subscription.",
         "stickK: free to create, with a flat $5 fee on new commitments with stakes.",
         "Beeminder: plans of $0, $8, $16 and $81 a month, plus pledges from a ladder that runs $5, $10, $30, $90, $270, $810 and $2430.",
         "Forfeit: $10.99 a month in the US, plus the stake you put on a goal.",
@@ -181,6 +150,46 @@
         "FineStreak: plans of $5, $8 and $20 a month, with optional fines from $0.10, capped from $3 to $50 by rank.",
         "TaskRatchet: free to use, and you pay only when you miss. The monthly stake limit defaults to $200."
       ]
+    },
+    {
+      "type": "h2",
+      "text": "What happens when you fail?"
+    },
+    {
+      "type": "p",
+      "text": "Where the money goes is one of four answers, and it changes how the app treats you. If the company keeps your money, it makes money when you fail. If other players get it, you are playing a game against them. If a friend or a charity gets it, the money is a threat and nothing more."
+    },
+    {
+      "type": "h3",
+      "text": "The finishers"
+    },
+    {
+      "type": "p",
+      "text": "In Huntz, the stakes forfeited by Hunters who did not finish go to the Hunters who did, on top of their own stake back. Neither Huntz nor the host keeps them. Huntz earns only a service fee when you join, never a percentage of the pool."
+    },
+    {
+      "type": "h3",
+      "text": "The company"
+    },
+    {
+      "type": "p",
+      "text": "Beeminder says collecting the fees is its business model. Its $81 a month plan can send half of each pledge to GiveDirectly, Watsi or the Electronic Frontier Foundation. Forfeit's FAQ says that for now forfeited money is retained by Forfeit, and that it is building an option to send it to friends or your own savings. FineStreak's FAQ says fines are developer revenue; FineStreak is operated by Acrevant LLC. TaskRatchet charges your card the stake on a miss."
+    },
+    {
+      "type": "h3",
+      "text": "A recipient you choose"
+    },
+    {
+      "type": "p",
+      "text": "stickK lets you pick: a friend, one of 15+ 501(c)(3) charities, stickK itself or an Anti-Charity, which it calls its most popular option. A friend or a charity gets the money. stickK takes it only if you pick stickK."
+    },
+    {
+      "type": "h3",
+      "text": "The winning players, after the house fee"
+    },
+    {
+      "type": "p",
+      "text": "In StepBet and DietBet, winners split the pot. StepBet keeps 15% of the gross pot. DietBet takes 10 to 25%, depending on the size of the initial bet."
     },
     {
       "type": "h2",
@@ -220,7 +229,7 @@
     },
     {
       "type": "p",
-      "text": "Pick by who you want holding your money and who you want judging you."
+      "text": "Pick by what you want to commit to, who you want judging you, and what a miss should cost."
     },
     {
       "type": "ul",
@@ -248,10 +257,6 @@
     {
       "type": "p",
       "text": "The right app is the one whose incentive matches why you quit. If you need a threat, any of these works. If you need other people, only some of them have any. And if you care who profits when you fail, check the table above, because the answers differ."
-    },
-    {
-      "type": "h2",
-      "text": "Sources"
     },
     {
       "type": "ul",

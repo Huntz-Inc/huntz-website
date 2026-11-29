@@ -1,8 +1,8 @@
 {
-  "title": "Huntz vs Beeminder: data-driven goals or a group challenge?",
-  "title_tag": "Huntz vs Beeminder: Which Should You Use? | Huntz",
-  "meta_description": "Beeminder charges a pledge and keeps it. Huntz pays forfeited stakes to finishers. How they compare on money, proof, groups and cost.",
-  "description": "Beeminder tracks your numbers and charges you when you derail. Huntz runs group challenges where finishers share the forfeits.",
+  "title": "Huntz vs Beeminder: a pledge that keeps growing, or a stake you win back",
+  "title_tag": "Huntz vs Beeminder: Growing Pledge or Stake? | Huntz",
+  "meta_description": "Beeminder's pledge climbs from $5 to $2430 and Beeminder keeps it. Huntz has a fixed stake you get back when you finish. How they compare.",
+  "description": "Beeminder escalates your pledge each time you derail and keeps it. Huntz sets a fixed stake that you get back in full when you finish.",
   "published": "2026-11-29",
   "updated": "2026-11-29",
   "author": "Huntz Team",
@@ -14,11 +14,11 @@
     },
     {
       "type": "p",
-      "text": "Beeminder is a goal tracker with a financial penalty. You track an ongoing numeric goal, and if you go off track you are charged a pledge that Beeminder keeps. Huntz is a group challenge: you stake money up front, post proof each day, and the stakes of people who quit are shared among the finishers."
+      "text": "The main difference is what your money does. On Beeminder, each time you derail your pledge climbs a ladder from $5 up to $2430, and Beeminder keeps what you are charged. On Huntz, you put up one fixed stake, $25 to $500 set by each Hunt, and when you finish you get all of it back plus a share of the stakes forfeited by Hunters who did not."
     },
     {
       "type": "p",
-      "text": "Pick Beeminder if you have a number to hit and like data. Pick Huntz if you want other people in it and daily proof reviewed against published rules."
+      "text": "Pick Beeminder if you have a number to hit and want an app that pulls data from your other tools. Pick Huntz if you want a fixed challenge with other people and a stake you win back."
     },
     {
       "type": "note",
@@ -26,23 +26,15 @@
     },
     {
       "type": "h2",
-      "text": "What is the difference between Huntz and Beeminder?"
+      "text": "What do you pay, and what do you get back?"
     },
     {
       "type": "p",
-      "text": "Beeminder tracks a number toward a goal. If you derail, you pay. Huntz runs a fixed challenge with a start, an end and published rules, and you finish by keeping up with daily proof under those rules."
+      "text": "Beeminder's plans run $0, $8, $16 and $81 per month, and pledges are separate. The pledge escalates on a ladder that runs $5, $10, $30, $90, $270, $810 and $2430, so a derailment costs more each time. Its FAQ says collecting the fees is its business model. The one exception is its $81 a month plan, which can send half of each pledge to GiveDirectly, Watsi or the Electronic Frontier Foundation."
     },
     {
       "type": "p",
-      "text": "Beeminder is built around your own numeric goals. Huntz is a group product: a host runs each Hunt from a template, and you do it alongside other Hunters."
-    },
-    {
-      "type": "h2",
-      "text": "Who keeps your money when you fail?"
-    },
-    {
-      "type": "p",
-      "text": "On Beeminder, Beeminder does. Its FAQ says collecting the fees is its business model. The one exception is its $81 a month plan, which can send half of each pledge to GiveDirectly, Watsi or the Electronic Frontier Foundation. On Huntz, the Hunters who finished split it, and Huntz keeps none."
+      "text": "On Huntz, you stake $25 to $500 and pay a service fee when you join, with no subscription. The service fee is never a percentage of the pool and never comes out of forfeits. Finish and you get your whole stake back plus a share of the stakes forfeited by Hunters who did not finish. Huntz does not keep forfeits, and neither does the host."
     },
     {
       "type": "table",
@@ -87,11 +79,23 @@
     },
     {
       "type": "h2",
+      "text": "What happens when you miss a day?"
+    },
+    {
+      "type": "p",
+      "text": "Beeminder tracks a number toward a goal. If you go off track, you are charged the current pledge and the next one steps up the ladder. That rising cost is what makes it bite."
+    },
+    {
+      "type": "p",
+      "text": "Huntz runs a fixed challenge with a start, an end and published rules. A miss does not raise a price. Missing the Hunt's requirements means your stake is forfeited to the Hunters who finished, and the rules say what counts before you join."
+    },
+    {
+      "type": "h2",
       "text": "How does each one check that you did it?"
     },
     {
       "type": "p",
-      "text": "Beeminder takes your data, either typed in by you or pulled automatically from connected apps and devices through autodata integrations. That is a real strength."
+      "text": "Beeminder takes your data, either typed in by you or pulled automatically from connected apps and devices through autodata integrations. That is a real strength, and it works for any goal you can measure."
     },
     {
       "type": "p",
@@ -99,31 +103,15 @@
     },
     {
       "type": "h2",
-      "text": "What does each one cost?"
+      "text": "Can you do it with other people?"
     },
     {
       "type": "p",
-      "text": "Beeminder's plans run $0, $8, $16 and $81 per month. Pledges are separate: pledges escalate on a ladder that runs $5, $10, $30, $90, $270, $810 and $2430."
-    },
-    {
-      "type": "p",
-      "text": "On Huntz, you stake $25 to $500 and pay a service fee when you join. The service fee is never a percentage of the pool and never comes out of forfeits. Finish and you get your whole stake back plus a share of the stakes forfeited by Hunters who did not finish."
+      "text": "Huntz can. A Hunt is a group by design, with a group chat and check-in cards, and private, code-only Hunts with friends are live. A host runs each Hunt from a template. Beeminder is built around individual numeric goals. Creating your own Hunt is not self-service yet; self-service hosting tools are coming."
     },
     {
       "type": "h2",
-      "text": "Which one is better for a group?"
-    },
-    {
-      "type": "p",
-      "text": "Huntz. A Hunt is a group by design, with a group chat and check-in cards, and private, code-only Hunts with friends are live. Beeminder is built around individual numeric goals."
-    },
-    {
-      "type": "p",
-      "text": "Creating your own Hunt is not self-service yet; self-service hosting tools are coming."
-    },
-    {
-      "type": "h2",
-      "text": "Bottom line: who should pick which?"
+      "text": "Bottom line: which should you pick?"
     },
     {
       "type": "p",
@@ -131,15 +119,11 @@
     },
     {
       "type": "p",
-      "text": "Pick Huntz if you want a fixed challenge with other people, daily proof, and a payout where finishers get their whole stake back plus a share of what quitters forfeited. For the wider field, see {a:/blog/apps-that-make-you-pay-when-you-skip-a-habit|the full comparison of apps that make you pay}."
+      "text": "Pick Huntz if you want a fixed challenge with other people, daily proof, and a stake you get back in full when you finish, plus a share of what quitters forfeited. For the wider field, see {a:/blog/apps-that-make-you-pay-when-you-skip-a-habit|the full comparison of apps that make you pay}."
     },
     {
       "type": "p",
       "text": "Huntz is on iOS: {a:https://apps.apple.com/app/id6802558635|Huntz on the App Store}. Android is coming. You must be 18 or older."
-    },
-    {
-      "type": "h2",
-      "text": "Sources"
     },
     {
       "type": "ul",

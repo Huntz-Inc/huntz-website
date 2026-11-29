@@ -1,8 +1,8 @@
 {
-  "title": "Huntz vs StepBet and DietBet: how the pot gets split",
-  "title_tag": "Huntz vs StepBet and DietBet | Huntz",
-  "meta_description": "StepBet keeps 15% of the pot and DietBet 10 to 25%. Huntz pays forfeits to finishers and takes none. How they compare.",
-  "description": "StepBet and DietBet are bet-and-split-the-pot games for steps and weight. Huntz covers more habits and keeps no share of forfeits.",
+  "title": "Huntz vs StepBet and DietBet: what you really get back when you win",
+  "title_tag": "Huntz vs StepBet and DietBet: What You Get Back | Huntz",
+  "meta_description": "StepBet keeps 15% of the pot and DietBet 10 to 25%, then winners split the rest. Huntz returns your full stake plus a share of forfeits.",
+  "description": "StepBet and DietBet split the pot after the house takes its fee. Huntz returns your full stake plus a share of forfeits, with no fee taken from the pot.",
   "published": "2026-11-29",
   "updated": "2026-11-29",
   "author": "Huntz Team",
@@ -14,11 +14,11 @@
     },
     {
       "type": "p",
-      "text": "StepBet and DietBet are bet-and-split-the-pot games: you put money in, hit a goal, and winners divide the pot after the company takes its cut. StepBet keeps 15% of the gross pot and DietBet keeps 10 to 25%. Huntz works on a similar idea, but it covers more habits than steps and weight, and its service fee is never a percentage of the pool."
+      "text": "The main difference is what winners actually receive. In StepBet and DietBet, losers' bets go into a pot and winners split it after the company takes its cut: StepBet keeps 15% of the gross pot and DietBet keeps 10 to 25%. On Huntz, finishers get their whole stake back plus a share of the stakes forfeited by Hunters who did not finish, and the service fee never comes out of the pot."
     },
     {
       "type": "p",
-      "text": "Pick StepBet or DietBet if you want a step or weight-loss game with a proven format. Pick Huntz if you want a Hunt about something other than steps or weight, or a private Hunt with friends."
+      "text": "Huntz does charge a service fee when you join. Your share of forfeits depends on how many Hunters quit, and if none do, you get your stake back. Pick StepBet or DietBet for a steps or weight game with a set format. Pick Huntz for other goals or a private Hunt with friends."
     },
     {
       "type": "note",
@@ -26,23 +26,19 @@
     },
     {
       "type": "h2",
-      "text": "What are StepBet and DietBet?"
+      "text": "What do you pay, and what do you get back?"
     },
     {
       "type": "p",
-      "text": "StepBet has you hit personalized weekly step goals. Most bets are $40 and most games run six weeks. DietBet has you bet on losing weight: its Kickstarter game is 4% in 4 weeks, and its Transformer game is 10% in 6 months. Bets start at $10."
+      "text": "StepBet has you hit personalized weekly step goals. Most bets are $40 and most games run six weeks. DietBet has you bet on losing weight: its Kickstarter game is 4% in 4 weeks, and its Transformer game is 10% in 6 months. Bets start at $10. Both pay out through PayPal, as points first."
     },
     {
       "type": "p",
-      "text": "Both pay out through PayPal, as points first."
-    },
-    {
-      "type": "h2",
-      "text": "Who keeps your money when you fail?"
+      "text": "The cost is your bet, and the company takes its cut out of the pot before winners split it. App Store reviews of both apps include complaints that winnings came out smaller than expected or that the fee felt large. StepBet also has a No Lose Guarantee: if too many players win, it forfeits its portion of the pot."
     },
     {
       "type": "p",
-      "text": "The other players who win. Losers' bets go into the pot, and winners split it. StepBet keeps 15% of the gross pot. DietBet takes 10 to 25% of the pot, depending on the size of the initial bet. On Huntz, finishers split the forfeited stakes, and Huntz keeps none of it. Huntz charges a service fee when you join, never a percentage of the pool."
+      "text": "On Huntz, you stake $25 to $500 and pay a service fee when you join. The service fee is never a percentage of the pool and never comes out of forfeits. Finish and you get your whole stake back plus a share of the stakes forfeited by Hunters who did not finish. Huntz and the host keep none of the forfeits."
     },
     {
       "type": "table",
@@ -55,10 +51,10 @@
       ],
       "rows": [
         [
-          "What you do",
-          "Hit personalized weekly step goals",
-          "Lose 4% in 4 weeks or 10% in 6 months",
-          "A Hunt run by a host from a template"
+          "Who gets the pot",
+          "Winners split it; StepBet keeps 15%",
+          "Winners split it; DietBet keeps 10 to 25%",
+          "Finishers; Huntz and the host keep none of the forfeits"
         ],
         [
           "Money at stake",
@@ -67,16 +63,16 @@
           "$25 to $500, set by each Hunt"
         ],
         [
+          "What you do",
+          "Hit personalized weekly step goals",
+          "Lose 4% in 4 weeks or 10% in 6 months",
+          "A Hunt run by a host from a template"
+        ],
+        [
           "How it is checked",
           "Apple Health, Apple Watch, Fitbit, Garmin",
           "Two weigh-in photos reviewed by a DietBet Referee",
           "Photo, video, steps or wearable data; automated, then human review"
-        ],
-        [
-          "Who gets the pot",
-          "Winners split it; StepBet keeps 15%",
-          "Winners split it; DietBet keeps 10 to 25%",
-          "Finishers; Huntz and the host keep none of the forfeits"
         ],
         [
           "Refund window",
@@ -94,11 +90,11 @@
     },
     {
       "type": "h2",
-      "text": "How does each one check that you did it?"
+      "text": "Who judges whether you did it?"
     },
     {
       "type": "p",
-      "text": "StepBet syncs steps from Apple Health, Apple Watch, Fitbit or Garmin. That wearable verification is a real advantage for step goals. DietBet asks for two weigh-in photos, and a DietBet referee reviews each weigh-in."
+      "text": "StepBet syncs steps from Apple Health, Apple Watch, Fitbit or Garmin. That wearable verification is a real advantage for step goals. DietBet asks for two weigh-in photos, and a DietBet referee reviews each weigh-in. DietBet lets you cancel Kickstarter games up to 7 days from the start for a full refund, and disqualified players do not get a refund."
     },
     {
       "type": "p",
@@ -106,43 +102,27 @@
     },
     {
       "type": "h2",
-      "text": "What does each one cost?"
+      "text": "Can you do it with other people?"
     },
     {
       "type": "p",
-      "text": "The cost is your bet, and the company takes its cut out of the pot. StepBet also has a No Lose Guarantee: if too many players win, it forfeits its portion of the pot. DietBet lets you cancel Kickstarter games up to 7 days from the start for a full refund, and disqualified players do not get a refund."
-    },
-    {
-      "type": "p",
-      "text": "On Huntz, you stake $25 to $500 and pay a service fee when you join. The service fee is never a percentage of the pool and never comes out of forfeits. Finish and you get your whole stake back plus a share of the stakes forfeited by Hunters who did not finish."
+      "text": "DietBet lets anyone create a game, including invite-only ones. On Huntz, a host runs each Hunt from a template, with a group chat and check-in cards, and private, code-only Hunts with friends are live. Creating your own Hunt is not self-service yet; self-service hosting tools are coming."
     },
     {
       "type": "h2",
-      "text": "Who can start a game?"
+      "text": "Bottom line: which should you pick?"
     },
     {
       "type": "p",
-      "text": "DietBet lets anyone create a game, including invite-only ones. On Huntz, a host runs each Hunt from a template, and private, code-only Hunts with friends are live. Creating your own Hunt is not self-service yet; self-service hosting tools are coming."
-    },
-    {
-      "type": "h2",
-      "text": "Bottom line: who should pick which?"
+      "text": "Pick StepBet if the goal is steps and you want wearable-synced verification in a game with a set format. Pick DietBet if the goal is weight and you want a refund window and referee-reviewed weigh-ins. Both have set formats and large communities."
     },
     {
       "type": "p",
-      "text": "Pick StepBet if the goal is steps and you want wearable-synced verification in a game with a set format. Pick DietBet if the goal is weight and you want a refund window and referee-reviewed weigh-ins. Both have set formats."
-    },
-    {
-      "type": "p",
-      "text": "Pick Huntz if the goal is something else, or if you want a group of friends in a private Hunt. For the wider field, see {a:/blog/apps-that-make-you-pay-when-you-skip-a-habit|the full comparison of apps that make you pay}."
+      "text": "Pick Huntz if the goal is something else, if you want a group of friends in a private Hunt, or if you want a fee that never comes out of the pot. For the wider field, see {a:/blog/apps-that-make-you-pay-when-you-skip-a-habit|the full comparison of apps that make you pay}."
     },
     {
       "type": "p",
       "text": "Huntz is on iOS: {a:https://apps.apple.com/app/id6802558635|Huntz on the App Store}. Android is coming. You must be 18 or older."
-    },
-    {
-      "type": "h2",
-      "text": "Sources"
     },
     {
       "type": "ul",
