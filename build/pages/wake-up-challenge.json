@@ -13,12 +13,12 @@
    "type": "p"
   },
   {
-   "alt": "Huntz app screen of a Hunt in progress, showing a Submit today's proof button, a day-by-day streak grid and the stake.",
-   "caption": "A Hunt in progress in the Huntz app: today's proof button, the day-by-day grid and your stake.",
-   "h": 1170,
-   "src": "huntz-app-hunt-day-streak-grid-stake.png",
+   "alt": "Huntz app Hunt screen for a wake-up Hunt: the Today card lists the wake-up check-in due by 6:00 AM and the reading reflection due by 8:00 AM, above the streak grid and the stake.",
+   "caption": "The day is two steps: a wake-up check-in due by 6:00 AM, then a reflection due by 8:00 AM that unlocks after it. Take photo opens the in-app camera; the second photo is asked for at a random minute afterward.",
+   "h": 1688,
+   "src": "huntz-app-wake-up-hunt-today-card.png",
    "type": "image",
-   "w": 540
+   "w": 780
   },
   {
    "text": "Later the same morning you write a short reflection before the deadline the Hunt sets, in your own time zone. Screenshots and camera-roll uploads are not accepted. An automated first pass looks at each submission, and a person reviews anything unclear before it counts against you.",

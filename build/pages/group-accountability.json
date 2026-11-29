@@ -17,12 +17,12 @@
    "type": "p"
   },
   {
-   "alt": "Huntz app finished-Hunt screen showing a full streak grid, the stake returned and the share of forfeited stakes.",
-   "caption": "A finished Hunt in the Huntz app: the full grid, your stake returned and a share of forfeited stakes.",
-   "h": 1170,
-   "src": "huntz-app-hunt-complete-stake-returned.png",
+   "alt": "Huntz app group chat for a private Hunt with check-in cards showing who checked in, which day and when.",
+   "caption": "Each card says who checked in, which day of the Hunt and at what time. The group sees that someone showed up, not the proof itself unless they share it.",
+   "h": 1688,
+   "src": "huntz-app-group-chat-check-in-cards.png",
    "type": "image",
-   "w": 540
+   "w": 780
   },
   {
    "caption": "How a group Hunt works.",

@@ -13,12 +13,12 @@
    "type": "p"
   },
   {
-   "alt": "Huntz app Discover screen listing Hunts with their length, number of Hunters and prize pool.",
-   "caption": "The Discover list in the Huntz app, with Hunts for fitness, reading and more.",
-   "h": 1170,
-   "src": "huntz-app-discover-hunts-list.jpg",
+   "alt": "Huntz app reflection screen with today's prompt, a written reflection and a character counter reading 323 of 1,200.",
+   "caption": "Today's prompt sits above the box, and the counter shows 323 of 1,200 characters. A reflection needs at least 120 before Submit works.",
+   "h": 1688,
+   "src": "huntz-app-reading-reflection-composer.png",
    "type": "image",
-   "w": 540
+   "w": 780
   },
   {
    "text": "Want to pair reading with an early start? The wake-up and read Hunt combines a wake-time photo check-in with a reflection due later the same morning.",

@@ -1342,6 +1342,24 @@ for _blob in __import__("re").findall(r'<script type="application/ld\+json">(.*?
         if not (ROOT / _u.replace("https://www.huntz.ai/", "")).exists():
             fail(f"/: structured data screenshot missing on disk: {_u}")
 
+# Press lives in the small legal row beside Terms and Privacy, in that order, never in the main footer row (founder, 2026-11-28).
+import re as _re
+for _page in ("about.html", "faq.html", "how-it-works.html", "step-challenge.html"):
+    _nav = _re.search(r'<nav data-hz-footernav.*?</nav>', (ROOT / _page).read_text(), _re.S)
+    if not _nav:
+        fail(f"{_page}: footer nav missing")
+        continue
+    _main, _, _legal = _nav.group(0).partition("<span")
+    if "/press" in _main:
+        fail(f"{_page}: Press is still in the main footer row")
+    if _re.findall(r'href="(/[a-z]+)"', _legal) != ["/terms", "/privacy", "/press"]:
+        fail(f"{_page}: legal row must be Terms, Privacy, Press")
+# One screenshot at most per use-case page, directly after a paragraph (founder, 2026-11-28).
+for _slug in ("wake-up-challenge", "step-challenge", "workout-challenge", "reading-challenge", "group-accountability", "how-it-works"):
+    _t = (ROOT / f"{_slug}.html").read_text()
+    if _t.count('<img src="/assets/screens/') != 1:
+        fail(f"/{_slug}: expected exactly one app screenshot")
+
 if failures:
     print(f"FAIL ({len(failures)}):")
     for m in failures:

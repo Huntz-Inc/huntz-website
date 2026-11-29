@@ -399,8 +399,13 @@ html = html.replace(old, f'<a href="/about" {LINK_STYLE}>About</a>\n'
 # (S-3) Contact gets its own page; the page itself carries the mailto.
 old = f'<a href="mailto:team@huntz.ai" {LINK_STYLE}>Contact</a>'
 assert old in html, "footer Contact not found"
-html = html.replace(old, f'<a href="/contact" {LINK_STYLE}>Contact</a>\n'
-                         f'            <a href="/press" {LINK_STYLE}>Press</a>')
+html = html.replace(old, f'<a href="/contact" {LINK_STYLE}>Contact</a>')
+
+# Press sits in the small legal column beside Terms and Privacy (founder, 2026-11-28).
+old = f'<a href="/privacy" {LINK_STYLE}>Privacy policy</a>'
+assert old in html, "footer Privacy not found"
+html = html.replace(old, old + f'\n            <a href="/press" {LINK_STYLE}>Press</a>')
+
 
 # (S-4) Removed 2026-08-13 (founder decision): no hero pre-launch disclaimer.
 # The waitlist CTA and the COMING SOON labels carry the pre-launch signal.
@@ -474,9 +479,9 @@ ROUTES = [
     ("/blog",                      "Blog",         "BLOG",         True,  True),
     ("/about",                     "About",        "ABOUT",        True,  True),
     ("/contact",                   "Contact",      "CONTACT",      True,  True),
-    ("/press",                     "Press",        "PRESS",        False, False),
     ("/terms",                     "Terms",        "TERMS",        False, False),
     ("/privacy",                   "Privacy",      "PRIVACY",      False, False),
+    ("/press",                     "Press",        "PRESS",        False, False),
 ]
 
 # `current` is the route the page is being generated for, so the active state is
@@ -505,7 +510,7 @@ NAV_CSS = f"""
 @media (max-width:640px){{
   [data-hz-footernav]{{ display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr));
                         gap:0 18px !important; margin-left:0 !important }}
-  /* The legal pair is wrapped so it can sit right on desktop; the wrapper
+  /* The legal row (Terms, Privacy, Press) is wrapped so it can sit right on desktop; the wrapper
      carries an inline display:flex, which only !important can unseat. */
   [data-hz-footernav] > span{{ display:contents !important }}
   [data-hz-footernav] a{{ display:flex; align-items:center; min-height:44px; margin-left:0 !important }}
@@ -587,8 +592,8 @@ def footer_nav(current: str) -> str:
         on = href == current
         style = base + (f";color:{CLAY}" if on else f";color:{MUTED}") + extra
         return f'<a href="{href}"{_cur(href, current)} style="{style}">{label.upper()}</a>'
-    main = [link(h, hl) for h, _l, hl, _ih, _w in ROUTES if h not in ("/terms", "/privacy")]
-    legal = [link(h, hl) for h, _l, hl, _ih, _w in ROUTES if h in ("/terms", "/privacy")]
+    main = [link(h, hl) for h, _l, hl, _ih, _w in ROUTES if h not in ("/terms", "/privacy", "/press")]
+    legal = [link(h, hl) for h, _l, hl, _ih, _w in ROUTES if h in ("/terms", "/privacy", "/press")]
     return ('<nav data-hz-footernav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:10px 22px;'
             'align-items:baseline;margin-top:26px;padding-top:22px;border-top:1px solid rgba(22,19,14,.14)">\n    '
             + "\n    ".join(main)
