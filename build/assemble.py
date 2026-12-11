@@ -2488,7 +2488,7 @@ robots += f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
 
 # IndexNow ownership file: <key>.txt at the site root holding the key. Public by
 # design (the protocol makes the host prove it controls the key by serving it).
-# scripts/indexnow-ping.mjs reads the key from this file name; nothing pings
+# scripts/indexnow-submit.mjs reads the key from this file name; nothing pings
 # automatically.
 INDEXNOW_KEY = "1f6d1cc94cb8a380469614096b12cd41"
 for _old in ROOT.glob("????????????????????????????????.txt"):

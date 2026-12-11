@@ -9,7 +9,7 @@ Claude Design template is rendered to plain HTML at build time
 arrows, motion) are `build/home.js`, inlined, with no React or design runtime.
 Needs Python 3.10+ to build (`python3.12 build/assemble.py` on a Mac whose
 `python3` is 3.9). `build/home-template.generated.html` is the pre-render page
-the template-level tests read; it is not deployed. `scripts/indexnow-ping.mjs`
+the template-level tests read; it is not deployed. `scripts/indexnow-submit.mjs`
 submits the sitemap URLs to IndexNow by hand.
 The one dependency in the repo is a mail client for the contact function; Vercel
 installs it for that function alone and the pages are served exactly as
@@ -55,6 +55,25 @@ keep serving its parking page.
 Social previews reference `https://huntz.ai/og-image.png` absolutely, so link
 previews stay blank until the site answers on that domain. To deploy somewhere
 else, change `SITE_URL` in `build/assemble.py` and rebuild.
+
+## IndexNow
+
+IndexNow tells Bing (and through it DuckDuckGo and Yandex) about new and changed
+URLs within hours instead of waiting for a crawl. The ownership key is the file
+name of the `<key>.txt` at the repo root (served at `https://www.huntz.ai/<key>.txt`,
+body is the key; written by `build/assemble.py`). It is public by design.
+
+`.github/workflows/indexnow.yml` runs `scripts/indexnow-submit.mjs` after every
+successful Production deployment (Vercel's `deployment_status` event) and on
+manual dispatch. By hand:
+
+```bash
+node scripts/indexnow-submit.mjs                 # every sitemap URL
+node scripts/indexnow-submit.mjs --urls <a>,<b>  # a subset
+node scripts/indexnow-submit.mjs --dry-run       # print the payload, send nothing
+```
+
+Google ignores IndexNow; Search Console remains the Google path.
 
 ## Local preview
 
