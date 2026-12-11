@@ -60,6 +60,8 @@ const MATRIX = [
   // it is carrying a single-use code.
   [APEX, '/.well-known/apple-app-site-association', 'SERVE'],
   [APEX, '/apple-app-site-association', 'SERVE'],
+  // Google fetches Digital Asset Links on the apex and follows no redirects.
+  [APEX, '/.well-known/assetlinks.json', 'SERVE'],
   [APEX, '/hunt', 'SERVE'],
   [APEX, '/hunt/test-hunt', 'SERVE'],
   [APEX, '/hunt/test-hunt/', 'SERVE'],
@@ -109,6 +111,7 @@ const MATRIX = [
   [WWW, '/hunt/test-hunt', 'SERVE'],
   [WWW, '/auth/callback', 'SERVE'],
   [WWW, '/.well-known/apple-app-site-association', 'SERVE'],
+  [WWW, '/.well-known/assetlinks.json', 'SERVE'],
 ];
 
 test('exactly one apex redirect rule is configured', () => {

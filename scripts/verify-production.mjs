@@ -68,6 +68,29 @@ async function checkAasa(origin, path) {
   else pass(`${label} also 200 for a non-browser user agent`);
 }
 
+// --- Android Digital Asset Links, on whichever host is being checked ---
+async function checkAssetLinks(origin) {
+  const label = `${origin}/.well-known/assetlinks.json`;
+  const r = await head(label);
+  if (r.status !== 200) return fail(`${label} returned ${r.status}, expected 200`);
+  if (r.location) return fail(`${label} redirects to ${r.location}; Google follows no redirects`);
+  if (!(r.type || '').startsWith('application/json')) {
+    fail(`${label} content-type is ${r.type}, expected application/json`);
+  }
+  let body;
+  try { body = JSON.parse(await r.res.text()); }
+  catch (e) { return fail(`${label} is not valid JSON: ${e.message}`); }
+  const target = Array.isArray(body) ? body[0]?.target : null;
+  if (target?.package_name !== 'ai.huntz.app') {
+    return fail(`${label} package_name is ${target?.package_name}, expected ai.huntz.app`);
+  }
+  const prints = target.sha256_cert_fingerprints || [];
+  if (!prints.some((f) => f.startsWith('9D:69:7D:F5'))) {
+    return fail(`${label} is missing the Play app signing fingerprint (9D:69:7D:F5...)`);
+  }
+  pass(`${label} 200, no redirect, application/json, ai.huntz.app`);
+}
+
 // --- routes that must still serve normally on the canonical host ---
 const MARKETING = ['/', '/how-it-works', '/accountability-challenges', '/faq', '/blog',
                    '/blog/best-accountability-apps-2026', '/blog/why-you-dont-achieve-your-goals',
@@ -181,11 +204,13 @@ async function main() {
 
   console.log('\n== association file ==');
   await checkAasa(WWW, '/.well-known/apple-app-site-association');
+  await checkAssetLinks(WWW);
   if (PRE_ONLY) {
     console.log('\n-- skipping production-only apex redirect checks --');
   } else {
     await checkAasa(APEX, '/.well-known/apple-app-site-association');
     await checkAasa(APEX, '/apple-app-site-association');
+    await checkAssetLinks(APEX);
 
     console.log('\n== apex marketing still redirects to www (no duplicate content) ==');
     for (const p of ['/about', '/', '/faq', '/blog', '/how-it-works', '/terms']) {
