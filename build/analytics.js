@@ -1,12 +1,12 @@
 /* Huntz website analytics (PostHog), inlined into <head> by build/assemble.py.
  *
- * This header is not shipped; build/assemble.py strips it. Three tokens are
+ * This header is not shipped; build/assemble.py strips it. Two tokens are
  * filled in at build time from Python constants, so nothing here is edited by
- * hand when the token or the App Store switch changes:
+ * hand when the token changes:
  *
  *   __POSTHOG_TOKEN__   POSTHOG_PROJECT_TOKEN, a public write-only project token
- *   __WAITLIST_CTA__    "android_notify" while APP_STORE_URL is set, else "join_waitlist"
- *   __WAITLIST_FORM__   "android_notify" while APP_STORE_URL is set, else "waitlist"
+ *   __WAITLIST_CTA__    "join_waitlist" (the one remaining #waitlist link is the
+ *                       account-agnostic /auth/callback page's)
  *
  * What it does, and what it refuses to do:
  *   - Runs on huntz.ai and www.huntz.ai only. Vercel previews, localhost and any
@@ -21,8 +21,7 @@
  *     points at /hunt, /auth, /mailbox or /payouts, because those carry
  *     referral tokens, auth codes and pairing secrets.
  *
- * Events: website_cta_clicked, website_hunt_viewed, website_waitlist_submitted,
- * website_contact_submitted. See README.md, "Analytics".
+ * Events: website_cta_clicked, website_hunt_viewed, website_contact_submitted. See README.md, "Analytics".
  *
  * Plain ES5 on purpose, like in-app-notice.js: it must run in old webviews.
  * It must not contain a closing script tag. test/analytics.test.js pins the
@@ -95,11 +94,11 @@
     } catch (e) { /* analytics must never break the page */ }
   }
 
-  var APP_STORE = /^https:\/\/apps\.apple\.com\//;
+  // Both store listings are the same download_app CTA; the href property says which.
+  var APP_STORE = /^https:\/\/(?:apps\.apple\.com|play\.google\.com\/store\/apps)\//;
   var WAITLIST_CTA = '__WAITLIST_CTA__';
-  var WAITLIST_FORM = '__WAITLIST_FORM__';
   // CTAs that also write person properties, so the people who clicked can be browsed.
-  var PERSON_CTA = { download_app: 1, join_waitlist: 1, android_notify: 1 };
+  var PERSON_CTA = { download_app: 1, join_waitlist: 1 };
 
   // Same-site links keep their path and fragment, everything else keeps origin
   // and path; the query is always dropped. Non-web schemes (mailto:, huntz:) are ignored.
@@ -151,15 +150,6 @@
         props.$set_once = once;
       }
       track('website_cta_clicked', props);
-    } catch (err) { /* ignore */ }
-  }, true);
-
-  // The email form submits (Android notify, or the waitlist before launch). The address is never sent.
-  document.addEventListener('submit', function (e) {
-    try {
-      var f = e.target;
-      if (!f || !f.querySelector || f.id === 'hz-contact') return;
-      if (f.querySelector('input[type=email]')) track('website_waitlist_submitted', { form: WAITLIST_FORM });
     } catch (err) { /* ignore */ }
   }, true);
 

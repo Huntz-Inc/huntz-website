@@ -323,6 +323,11 @@ html[data-auth="recovery"] [data-when="recovery"]{ display:block }
   // A phone rotated to landscape, or a window dragged wider, must not leave the
   // sheet open over a desktop layout whose menu button is no longer rendered.
   addEventListener('resize', function () { if (open && innerWidth > 640) closeMenu(false); });
+  // Android visitors: the buttons marked data-store-link open Google Play.
+  if (/Android/.test(navigator.userAgent)) {
+    var stores = document.querySelectorAll('a[data-store-link]');
+    for (var s = 0; s < stores.length; s++) stores[s].setAttribute('href', 'https://play.google.com/store/apps/details?id=ai.huntz.app');
+  }
 })();
 </script>
 </body>

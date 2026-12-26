@@ -1,9 +1,11 @@
 'use strict';
 // Tests for Apple's "Download on the App Store" badge, which replaced the big
-// accent "Download app" pills in the home page's hero and closing section
-// (founder revision, 2026-10-09: build/assemble.py's App Store badge block,
-// with (AS-2) and (AS-3)). Our own small accent pill stays in the nav and the
-// drawer; those are asserted in test/app-store-launch.test.js.
+// accent "Download app" pill in the home page's hero (founder revision,
+// 2026-10-09: build/assemble.py's App Store badge block, with (AS-2)). Our own
+// small accent pill stays in the nav and the drawer, and since Huntz reached
+// Google Play (2026-12-26) the closing section carries two accent store buttons
+// instead of a second badge; those are asserted in test/play-store.test.js and
+// test/app-store-launch.test.js.
 //
 //     npm test          (or: node --test "test/*.test.js")
 //
@@ -100,10 +102,10 @@ const template = fs.readFileSync(path.join(ROOT, 'build', 'home-template.generat
 const BADGE_LINK = `<a href="${APP_STORE_URL}" data-appstore-badge="" aria-label="Download on the App Store">`
   + `<img src="/assets/app-store-badge-black.${APPLE_BADGE_SHA256.slice(0, 8)}.svg" alt="Download on the App Store" width="144" height="48"></a>`;
 
-test('badge markup: the hero and the closing CTA each carry exactly one, as a plain link to the App Store listing', () => {
+test('badge markup: the hero carries exactly one, as a plain link to the App Store listing, and the closing section none', () => {
   assert.equal(HERO.split(BADGE_LINK).length - 1, 1, 'hero');
-  assert.equal(FIN_FORM.split(BADGE_LINK).length - 1, 1, 'closing CTA');
-  assert.equal(html.split(BADGE_LINK).length - 1, 2, 'and nowhere else on the page');
+  assert.equal(FIN_FORM.split(BADGE_LINK).length - 1, 0, 'closing section: the two store buttons took its place');
+  assert.equal(html.split(BADGE_LINK).length - 1, 1, 'and nowhere else on the page');
   // The link target is the same switch-driven store URL as the nav pill.
   assert.match(template, new RegExp(`APP_STORE_URL = '${escapeRe(APP_STORE_URL)}'`));
   assert.match(template, /appStoreUrl: this\.APP_STORE_URL/);
@@ -127,12 +129,12 @@ test('badge markup: nothing is done to the artwork: no inline style, class, hove
   assert.doesNotMatch(html, /\[data-appstore-badge\][^{]*:(hover|active|focus)\s*\{/, 'no state styling of the artwork');
 });
 
-test('badge markup: our own Apple glyph never sits beside Apple\'s badge, and the old pills are gone from the hero and the closing CTA', () => {
-  for (const [name, region] of [['hero', HERO], ['closing CTA', FIN_FORM]]) {
-    assert.doesNotMatch(region, /viewBox="0 0 384 512"/, `${name}: the accent pill's glyph`);
-    assert.doesNotMatch(region, /appStoreLabel|Download app/, `${name}: the accent pill's label`);
-    assert.doesNotMatch(region, /border-radius:999px/, `${name}: the pill shape`);
-  }
+test('badge markup: our own Apple glyph never sits beside Apple\'s badge, and the hero has no accent pill', () => {
+  assert.doesNotMatch(HERO, /viewBox="0 0 384 512"/, 'hero: the accent pill\'s glyph');
+  assert.doesNotMatch(HERO, /appStoreLabel|Download app/, 'hero: the accent pill\'s label');
+  assert.doesNotMatch(HERO, /border-radius:999px/, 'hero: the pill shape');
+  // The closing section has no Apple badge, so its accent pills may carry the glyph.
+  assert.doesNotMatch(FIN_FORM, /data-appstore-badge/);
 });
 
 // ------------------------------------------------------------------- the size
@@ -170,7 +172,5 @@ test('badge clear space: whatever sits above or below a badge is at least a quar
   assert.equal(heroBlock.split('<a ').length - 1, 1, 'the hero badge block holds the badge and nothing else');
   assert.match(HERO, /<p style="margin: 0 0 34px;/, 'the sub above it ends 34px away');
   assert.ok(34 >= quarter);
-  // Closing: the line above is the headline, which keeps clamp(24px,4vh,34px) of its own.
-  assert.match(CLOSING, /<h2 style="margin:0 0 clamp\(24px,4vh,34px\);/);
-  assert.ok(24 >= quarter, 'the smallest value of that clamp still clears');
+  // The closing section has no badge to keep clear of any more (two accent buttons sit there).
 });

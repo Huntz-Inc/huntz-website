@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.huntz.ai"
 APP_STORE_URL = "https://apps.apple.com/app/id6802558635"
+PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ai.huntz.app"
 
 PAGES = {
     "/": "index.html",
@@ -144,10 +145,10 @@ APP_STORE_LIVE = f'data-hz-desknav href="{APP_STORE_URL}"' in (ROOT / "about.htm
 for marker in ("Governing law", "BINDING", "Arbitration Association", "hz-terms-doc"):
     if marker in home:
         fail(f"/: legal-document marker {marker!r} still embedded in home")
-# One since the home template is rendered at build time (build/prerender.py): in
-# the live App Store state only the relocated Android notify form carries an email field.
-if home.count('aria-label="Email address"') != 1:
-    fail("/: email inputs missing aria-label")
+# The home page carries no email form at all since Huntz reached Google Play
+# (2026-12-26): the Android notify form, its honeypot and its handler are gone.
+if 'aria-label="Email address"' in home or 'type="email"' in home:
+    fail("/: the home page must carry no email form")
 if "Example outcome. Each Hunt's rules and verification method are shown before you join." not in home:
     fail("/: example-outcome caption missing")
 # The dark HUNT No.0412 example card carries the founder-approved "PAID IN 48H"
@@ -214,18 +215,36 @@ if len(badge_served) != 1 or not badge_src.exists() or badge_served[0].read_byte
 else:
     badge_link = (f'<a href="{APP_STORE_URL}" data-appstore-badge="" aria-label="Download on the App Store">'
                   f'<img src="/assets/{badge_served[0].name}" alt="Download on the App Store" width="144" height="48"></a>')
-    if home.count(badge_link) != 2:
-        fail(f"/: expected the App Store badge exactly twice (hero, closing section), found {home.count(badge_link)}")
+    if home.count(badge_link) != 1:
+        fail(f"/: expected Apple's App Store badge exactly once (the hero; the closing section has the two store buttons), found {home.count(badge_link)}")
 badge_css = re.search(r"\[data-appstore-badge\] img\{display:block;height:(\d+)px;width:auto\}\n"
                       r"@media \(max-width:640px\)\{\[data-appstore-badge\] img\{height:(\d+)px\}\}", home)
 if not badge_css or min(int(badge_css.group(1)), int(badge_css.group(2))) < 40:
     fail("/: the App Store badge is under Apple's 40px minimum height (or its sizing rules are missing)")
-# The Android notify form sits directly under the closing badge (no section of its
-# own above the footer), and a small link under the hero's badge points at it.
-if home.count("data-android-link") != 1 or '<section id="waitlist"' in home:
-    fail("/: the Android notify form's hero link is missing, or the form is back in a section of its own")
-if not re.search(r'data-appstore-badge="" aria-label="Download on the App Store"><img [^>]*></a>\s*<div id="waitlist"', home):
-    fail("/: the Android notify form does not follow the closing section's badge directly")
+# Huntz is on Google Play (2026-12-26): the Android notify form and the hero's link to it
+# are gone, and the closing section carries one line of copy over two store buttons.
+if "data-android-link" in home or "Android Waitlist" in home or 'id="waitlist"' in home or '<section id="waitlist"' in home:
+    fail("/: the Android notify form (or the link to it) is still on the home page")
+closing = home[home.index('<section id="cta"'):home.index("<footer")]
+if "Huntz is on iPhone and Android." not in closing:
+    fail("/: the closing section's one line of copy is missing")
+if closing.count(f'href="{APP_STORE_URL}"') != 1 or closing.count(f'href="{PLAY_STORE_URL}"') != 1:
+    fail("/: the closing section must link the App Store and Google Play exactly once each")
+if not re.search(r'<div data-store-buttons="" [^>]*>\s*<a [^>]*href="' + re.escape(APP_STORE_URL) + r'"[^>]*>.*?<span>App Store</span></a>\s*'
+                 r'<a [^>]*href="' + re.escape(PLAY_STORE_URL) + r'"[^>]*>.*?<span>Google Play</span></a>\s*</div>', closing, re.S):
+    fail("/: the closing store buttons are not the App Store button then the Google Play button, side by side")
+if "list-manage" in home or "mailchimp" in home.lower() or "app.loops.so" in home or "android-notify" in home:
+    fail("/: a signup-form integration remains on the home page")
+# The Android link routine: one small script, the only user-agent test on the site,
+# pointing the marked "Download app" buttons at Google Play.
+if home.count("querySelectorAll('a[data-store-link]')") != 1 or home.count("navigator.userAgent") < 1 or "/Android/.test(navigator.userAgent)" not in home:
+    fail("/: the Android link routine is missing, or appears more than once")
+routine = home[home.index("/Android/.test(navigator.userAgent)"):]
+routine = routine[:routine.index("</script>")]
+if f"'{PLAY_STORE_URL}'" not in routine:
+    fail("/: the Android link routine does not carry PLAY_STORE_URL")
+if home.count('data-store-link=""') != 2:
+    fail(f"/: expected the nav and drawer 'Download app' buttons to carry data-store-link, found {home.count('data-store-link=' + chr(34)*2)}")
 
 # Content pages: no em dashes in marketing copy (legal keeps counsel's own).
 # The contact form's success line is the founder's exact wording and is the
@@ -312,12 +331,10 @@ for f in outputs:
         fail(f"{f.name}: legacy #challenges link present")
     if '"#join"' in txt or '"/#join"' in txt:
         fail(f"{f.name}: stale #join anchor present")
-if 'id="waitlist"' not in home:
-    fail("/: #waitlist form anchor missing")
 if 'location.replace("/accountability-challenges")' not in home:
     fail("/: legacy #challenges hash redirect missing")
-if "focusWaitlist" not in home:
-    fail("/: waitlist focus behavior missing")
+if "focusWaitlist" in home:
+    fail("/: the waitlist focus script is back, with no form to focus")
 faq_html = (ROOT / "faq.html").read_text()
 if "Who creates Hunts at launch?" not in faq_html or "works directly with selected creators" not in faq_html:
     fail("/faq: launch-model Q&A missing")
@@ -336,7 +353,7 @@ for path in ("/about", "/contact", "/faq", "/how-it-works", "/accountability-cha
     if APP_STORE_LIVE:
         # The trailing period is styled in its own <span> (the site's usual
         # heading treatment), so the marker stops short of it.
-        if "Huntz is on the App Store<span" not in full:
+        if "Huntz is on iPhone and Android<span" not in full:
             fail(f"{path}: launch-state closing CTA missing")
     elif "Join the waitlist and we'll email you when the first Hunts open." not in full:
         fail(f"{path}: corrected CTA sentence missing")
@@ -511,22 +528,18 @@ for path in ("/terms", "/privacy"):
     if "BACK TO HUNTZ" not in t:
         fail(f"{path}: legal page chrome changed")
 
-# ---- waitlist: exactly one signup integration (Loops) ----
+# ---- no signup form anywhere on the home page (see the closing-section check above) ----
 MC_ENDPOINT = "app.loops.so/api/newsletter-form/"
-if home.count(MC_ENDPOINT) != 1:
-    fail(f"/: expected 1 waitlist endpoint, found {home.count(MC_ENDPOINT)}")
-# Exactly the Android notify form; see the aria-label count above.
-n_email = len(re.findall(r'<input[^>]*type="email"', home))
-if n_email != 1:
-    fail(f"/: expected the 1 Android notify email input, found {n_email}")
+if home.count(MC_ENDPOINT) != 0 or re.search(r'<input[^>]*type="email"', home):
+    fail("/: the home page must carry no waitlist endpoint and no email input")
 # The home page is served as final markup: no template markers for a crawler to read
 # as text, and no design runtime bundle.
 for marker in ("{{", "<sc-if", "<sc-for", "<x-dc", "/assets/app."):
     for rel in ("index.html", "api/_lib/home-fallback.html", "api/_lib/hunt-card.html"):
         if marker in (ROOT / rel).read_text():
             fail(f"{rel}: contains {marker!r}; the home template must be rendered at build time")
-if "b_b7144d02c740628b3280ff55f_3ee28a30af" not in home:
-    fail("/: honeypot field missing")
+if "b_b7144d02c740628b3280ff55f_3ee28a30af" in home:
+    fail("/: the signup honeypot is still on the home page")
 if "list-manage" in home or "mailchimp" in home.lower():
     fail("/: a Mailchimp reference remains")
 for f in [ROOT / v for v in PAGES.values()]:
@@ -705,8 +718,8 @@ for route in ARTICLES:
         fail(f"{route}: does not link to the other article")
     if 'href="/how-it-works"' not in t:
         fail(f"{route}: does not link to the how-it-works page")
-    if 'href="/#waitlist"' not in t:
-        fail(f"{route}: does not use the real waitlist CTA")
+    if not re.search(r'<a data-hz-desknav href="' + re.escape(APP_STORE_URL) + r'" data-store-link=""', t):
+        fail(f"{route}: does not carry the store CTA marked for Android (data-store-link)")
 
     # External citations open safely and are absolute. Scoped to <article>,
     # not the whole page: shared chrome (header/drawer/footer) can itself
@@ -715,8 +728,8 @@ for route in ARTICLES:
     # and that same-site, same-tab download link is not a citation.
     article_body = t[t.index("<article>"):t.index("</article>")]
     for href in re.findall(r'<a href="(https://[^"]+)"[^>]*>', article_body):
-        if href == APP_STORE_URL:
-            continue  # Huntz's own listing is a plain same-tab store button, never a citation
+        if href in (APP_STORE_URL, PLAY_STORE_URL):
+            continue  # Huntz's own listings are plain same-tab store buttons, never citations
         tag = re.search(r'<a href="' + re.escape(href) + r'"[^>]*>', article_body).group(0)
         if 'rel="noopener noreferrer"' not in tag or 'target="_blank"' not in tag:
             fail(f"{route}: external link {href} is not target=_blank + rel=noopener noreferrer")

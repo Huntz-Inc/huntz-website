@@ -563,7 +563,7 @@ def drawer(current: str, waitlist_href: str, *, app_store: bool = True) -> str:
         links.append(f'<a href="{href}" data-hz-drawerlink{_cur(href, current)} '
                      f'style="{style}">{head_label}</a>')
     if APP_STORE_URL and app_store:
-        cta = (f'<a href="{APP_STORE_URL}" style="display:flex;align-items:center;justify-content:center;'
+        cta = (f'<a href="{APP_STORE_URL}" data-store-link="" style="display:flex;align-items:center;justify-content:center;'
                f'gap:10px;min-height:52px;margin-top:20px;background:{CLAY};color:{CREAM};font:700 12px {SANS};'
                f'letter-spacing:.12em;text-decoration:none">{apple_mark(18)}<span>Download app</span></a>')
     else:
@@ -742,6 +742,26 @@ APP_STORE_URL = "https://apps.apple.com/app/id6802558635"
 # and keep it equal to APP_STORE_URL's own value once that goes live.
 APP_STORE_URL_LITERAL = "https://apps.apple.com/app/id6802558635"
 
+# Huntz's Google Play listing (2026-12-26, Huntz is on Google Play). Same
+# one-constant arrangement as APP_STORE_URL: the home closing section's second
+# store button, the Component's PLAY_STORE_URL field (AS-5) and the Android
+# link routine below all read this one value.
+PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ai.huntz.app"
+
+# Every "Download app" button that points at the App Store carries
+# data-store-link="". On an Android device this routine, the only user-agent
+# test on the site, points those buttons at Google Play instead; with no
+# JavaScript the App Store link simply stays. It rides in NAV_JS, which every
+# page that has a store button already carries.
+ANDROID_LINK_JS = (
+    "  // Android visitors: the buttons marked data-store-link open Google Play.\n"
+    "  if (/Android/.test(navigator.userAgent)) {\n"
+    "    var stores = document.querySelectorAll('a[data-store-link]');\n"
+    "    for (var s = 0; s < stores.length; s++) stores[s].setAttribute('href', '" + PLAY_STORE_URL + "');\n"
+    "  }\n")
+assert NAV_JS.count("})();\n</script>") == 1, "NAV_JS tail not found"
+NAV_JS = NAV_JS.replace("})();\n</script>", ANDROID_LINK_JS + "})();\n</script>")
+
 # ---- 2f-bis. PostHog website analytics (2026-11-01) ----
 # The project token is a public, write-only key: PostHog designs it to sit in
 # page source, and this repo is public by design. It is defined here and
@@ -757,16 +777,16 @@ POSTHOG_PROJECT_TOKEN = "phc_A4buFSjkR5ephS7noLfcGKSM7fx67vKGNE7a4p5iTrnb"
 _ANALYTICS_SRC = (BUILD / "analytics.js").read_text()
 _ANALYTICS_BODY = re.sub(r"\A/\*.*?\*/\n", "", _ANALYTICS_SRC, count=1, flags=re.S)
 assert _ANALYTICS_BODY != _ANALYTICS_SRC and "</script" not in _ANALYTICS_BODY.lower(), "analytics.js header/shape"
-for _ph in ("__POSTHOG_TOKEN__", "__WAITLIST_CTA__", "__WAITLIST_FORM__"):
+for _ph in ("__POSTHOG_TOKEN__", "__WAITLIST_CTA__"):
     assert _ANALYTICS_BODY.count(_ph) == 1, f"analytics.js: placeholder {_ph} must appear exactly once"
-# While the App Store switch is on, every "#waitlist" link and the one email
-# form on the site are the Android notify path; with it off they are the waitlist.
+# The home page has no email form and no #waitlist anchor any more (Huntz is on
+# Google Play, 2026-12-26); the one remaining "#waitlist" link is the
+# account-agnostic /auth/callback page's, which is still the waitlist.
 ANALYTICS_JS = ("<script>\n" + _ANALYTICS_BODY.rstrip("\n")
                 .replace("__POSTHOG_TOKEN__", POSTHOG_PROJECT_TOKEN)
-                .replace("__WAITLIST_CTA__", "android_notify" if APP_STORE_URL else "join_waitlist")
-                .replace("__WAITLIST_FORM__", "android_notify" if APP_STORE_URL else "waitlist")
+                .replace("__WAITLIST_CTA__", "join_waitlist")
                 + "\n</script>")
-assert not any(_ph in ANALYTICS_JS for _ph in ("__POSTHOG_TOKEN__", "__WAITLIST_CTA__", "__WAITLIST_FORM__")), \
+assert not any(_ph in ANALYTICS_JS for _ph in ("__POSTHOG_TOKEN__", "__WAITLIST_CTA__")), \
     "analytics.js: unfilled placeholder"
 
 
@@ -814,6 +834,16 @@ def apple_mark(px: int) -> str:
     return (f'<svg aria-hidden="true" viewBox="0 0 384 512" width="{px}px" height="{px}px" '
             'style="flex:0 0 auto" xmlns="http://www.w3.org/2000/svg">'
             '<path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>')
+
+# Single-path Google Play triangle for the Google Play button: the same shape of
+# helper as apple_mark (fill is currentColor, fixed pixel size, centred by the
+# button's own flex styling), so the two marks match in size and colour. Not
+# Google's artwork: a plain monochrome triangle.
+def play_mark(px: int) -> str:
+    return (f'<svg aria-hidden="true" viewBox="0 0 24 24" width="{px}px" height="{px}px" '
+            'style="flex:0 0 auto" xmlns="http://www.w3.org/2000/svg">'
+            '<path fill="currentColor" d="M5.2 2.6c-.5.3-.8.8-.8 1.5v15.8c0 .7.3 1.2.8 1.5.5.3 1.1.3 1.7-.1l13-7.9c.5-.3.8-.8.8-1.4s-.3-1.1-.8-1.4L6.9 2.7c-.6-.4-1.2-.4-1.7-.1z"/></svg>')
+
 
 # Apple's official "Download on the App Store" badge, black version, English
 # (US-UK), for the hero and the closing CTA (founder revision, 2026-10-09:
@@ -876,17 +906,21 @@ html = html.replace(old, old + APP_STORE_BADGE_CSS)
 # Below 641px the bar is logo + menu button: the three section anchors were
 # already hidden by (I-4b), and the CTA moves into the sheet. The second
 # selector is the App Store switch above: CSS can't read the JS field, so it
-# matches the literal URL directly.
+# matches the literal URL directly. The third selector is for Android: the
+# routine in NAV_JS rewrites the marked nav button's href to Google Play, which
+# would otherwise stop the literal-URL selector from matching and bring the
+# pill back beside the menu button.
 HOME_NAV_CSS = ('@media (max-width:640px){#hz-nav a[href="#waitlist"],'
-                 f'#hz-nav a[href="{APP_STORE_URL_LITERAL}"]'
+                 f'#hz-nav a[href="{APP_STORE_URL_LITERAL}"],'
+                 '#hz-nav a[data-store-link]'
                  '{display:none !important}}\n')
 
 # (S-2b) Launch day, 2026-10-09: the iOS app is on the App Store, so the
 # "What happens next" card stops calling it COMING SOON. Extended the same day
 # by the founder-approved launch copy mix (2h below): the card is retitled
 # "What's live", creator-hosted and private Hunts are LIVE in the shipped app
-# (the same accent pill), and the Android app is the one row still to come, so
-# it moves to the end. Only when the store switch is on; before launch the
+# (the same accent pill). Android followed on 2026-12-26: its row now reads
+# ON GOOGLE PLAY, beside the iOS row. Only when the store switch is on; before launch the
 # design's own card stands, title and pre-launch rows included.
 ROW_STYLE = ('style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;'
              'padding:11px 0;border-bottom:1px solid rgba(22,19,14,.1)"')
@@ -910,11 +944,10 @@ old_title = ">WHAT HAPPENS NEXT</div>"
 for frag in (old_creator, old_private, old_title):
     assert html.count(frag) == 1, "what-happens-next row/title not found: " + frag[-64:]
 if APP_STORE_URL:
-    html = html.replace(old, live_row("iOS app", "ON THE APP STORE"))
+    html = html.replace(old, live_row("iOS app", "ON THE APP STORE") + "\n          "
+                        + live_row("Android app", "ON GOOGLE PLAY"))
     html = html.replace(old_creator, live_row("Creator-hosted hunts", "LIVE"))
-    html = html.replace(old_private,
-        live_row("Private hunts with friends", "LIVE") + "\n          "
-        + live_row("Android app", "COMING SOON", last=True))
+    html = html.replace(old_private, live_row("Private hunts with friends", "LIVE", last=True))
     html = html.replace(old_title, ">WHAT'S LIVE</div>")
 
 # (AS-1) Nav CTA: the default anchor is left completely untouched in its own
@@ -927,7 +960,7 @@ old = ('<a href="#waitlist" style="font: 700 11px \'Figtree\',Arial,Helvetica,sa
        'style-active="transform:translateY(1px)">JOIN THE WAITLIST</a>')
 assert html.count(old) == 1, "home nav CTA not found"
 nav_appstore = (old
-    .replace('href="#waitlist"', 'href="{{ appStoreUrl }}"')
+    .replace('href="#waitlist"', 'href="{{ appStoreUrl }}" data-store-link=""')
     .replace('style="font: 700 11px',
              'style="display:inline-flex;align-items:center;gap:10px;border-radius:999px;font: 700 11px')
     .replace('>JOIN THE WAITLIST<', '>' + apple_mark(15) + '<span>{{ appStoreLabel }}</span><'))
@@ -945,21 +978,12 @@ assert html.count(old) == 1, "hero waitlist block not found"
 # The block's own entrance (one rise, like every other hero element) is the
 # page's, not the badge's: the badge has no motion of its own.
 #
-# Under it, founder revision 2026-10-09: a small text link, "Not on iPhone? Get
-# notified for Android", in the muted colour and the size of the hero sub,
-# which scrolls to the Android form (#waitlist, now under the closing badge;
-# FOCUS_JS's delegated handler takes any a[href="#waitlist"]). It rises in a
-# beat after the badge, where the old "no spam" note did, and sits 22px below
-# it: Apple wants a quarter of the badge height (12px) kept clear.
+# Under it there used to be a small "Not on iPhone? Get notified for Android"
+# text link; it went when Huntz reached Google Play (2026-12-26). The store
+# buttons for Android are in the closing section (AS-3).
 hero_appstore = (
     '<div style="animation:hzRise .7s ease .74s both">\n'
     '        ' + APP_STORE_BADGE_LINK + '\n'
-    '      </div>\n'
-    '      <div style="margin-top:22px;animation:hzRise .7s ease .84s both">\n'
-    '        <a href="#waitlist" data-android-link="" '
-    f'style="font:500 clamp(15px,1.4vw,18px)/1.5 {SANS};color:{MUTED};text-decoration:underline;'
-    'text-underline-offset:3px;text-decoration-thickness:1px" style-hover="color:#C24E1F">'
-    'Not on iPhone? Get notified for Android <span aria-hidden="true">&#8594;</span></a>\n'
     '      </div>'
 )
 html = html.replace(old,
@@ -976,50 +1000,32 @@ old = (fin_open + '\n          <sc-if value="{{ interest }}"><div style="display
 assert html.count(old) == 1, "closing CTA fin-form block not found"
 assert old.startswith(fin_open) and old.endswith(fin_close)
 fin_inner_default = old[len(fin_open):-len(fin_close)]
-fin_appstore = '\n          ' + APP_STORE_BADGE_LINK + '\n        '
+STORE_PILL = (
+    "display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:1 1 180px;max-width:220px;"
+    "border-radius:999px;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;"
+    "color:#F3EFE7;background:#C24E1F;padding:14px 22px;text-decoration:none;"
+    "font-family:'Figtree',Arial,Helvetica,sans-serif")
+STORE_PILL_STATES = 'style-hover="background:#16130E;color:#F3EFE7" style-active="transform:translateY(1px)"'
+# The closing section (Huntz is on Google Play, 2026-12-26): one short line, then
+# the two store buttons, the nav pill's own primitive at the content pages'
+# closing size (Apple mark, Figtree 700, clay pill, ink on hover). They sit side
+# by side and wrap to a stack when the column is narrower than both. The App
+# Store button is labelled "App Store", so it is not a data-store-link: the
+# Android routine only rewrites the "Download app" buttons.
+fin_appstore = (
+    f'\n          <p style="margin:0 0 18px;font:500 clamp(15px,1.4vw,18px)/1.5 {SANS};color:{MUTED}">'
+    'Huntz is on iPhone and Android.</p>\n'
+    '          <div data-store-buttons="" style="display:flex;flex-wrap:wrap;gap:12px">\n'
+    f'            <a href="{{{{ appStoreUrl }}}}" style="{STORE_PILL}" {STORE_PILL_STATES}>{apple_mark(18)}<span>App Store</span></a>\n'
+    f'            <a href="{{{{ playStoreUrl }}}}" style="{STORE_PILL}" {STORE_PILL_STATES}>{play_mark(18)}<span>Google Play</span></a>\n'
+    '          </div>\n        ')
 html = html.replace(old,
     fin_open
     + '<sc-if value="{{ !appStoreMode }}" hint-placeholder-val="{{ true }}">' + fin_inner_default + '</sc-if>'
     + '<sc-if value="{{ appStoreMode }}" hint-placeholder-val="{{ false }}">' + fin_appstore + '</sc-if>'
     + fin_close)
-
-# (AS-4) The waitlist survives here, relocated and retitled for Android, once
-# the App Store link is live. Reuses the hero's own form state/handler
-# (heroIdle/sub1/err1/busy1/submitHero): the two are mutually exclusive, since
-# the hero is a plain link whenever this form renders, rather than adding a
-# second, redundant set of fields. Since launch day (2026-10-09) its
-# confirmation and no-spam lines say which launch they mean: Android's, now
-# that "when we launch" would read as the iOS one.
-#
-# Founder revision, the same day: the form no longer has a section of its own
-# between the closing section and the footer. It sits directly under the
-# closing section's badge, inside #fin-form, so it rises in with the badge
-# (and FOCUS_JS shows it at once when a link brings the visitor straight
-# here). The form, its id (the one #waitlist) and its Mailchimp wiring are
-# exactly what they were; only the wrapper (a div where the section was) and
-# the heading level (an h3 under the closing headline's h2) changed. The
-# hero's small link to it is in (AS-2).
-ANDROID_FORM = '''<div id="waitlist" data-screen-label="Android Waitlist" style="margin-top:clamp(32px,5vh,48px);max-width:640px;scroll-margin-top:110px">
-            <h3 style="margin:0 0 18px;font:600 clamp(22px,2.6vw,32px)/1.2 'Playfair Display','Times New Roman',serif;letter-spacing:-.012em;text-wrap:balance">Not on iPhone? Get notified for Android<span style="color:#C24E1F">.</span></h3>
-            <sc-if value="{{ heroIdle }}" hint-placeholder-val="{{ true }}">
-              <form onSubmit="{{ submitHero }}" style="display:flex;flex-wrap:wrap;gap:10px;max-width:520px">
-                <input type="email" required="" aria-label="Email address" placeholder="you@email.com" style="flex: 1 1 220px; padding: 15px 16px; border: 1.5px solid #16130E; background: transparent; font: 500 14px 'Figtree',Arial,Helvetica,sans-serif; color: #16130E; outline: none; border-radius: 0; font-family:'Figtree',Arial,Helvetica,sans-serif; transition: border-color .25s ease" style-focus="border-color:#C24E1F">
-                <button type="submit" disabled="{{ busy1 }}" style="padding: 15px 24px; background: #C24E1F; border: 1.5px solid #C24E1F; color: #F3EFE7; font: 700 12px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing: .12em; cursor: pointer; border-radius: 0; font-family:'Figtree',Arial,Helvetica,sans-serif; transition: background .25s ease, border-color .25s ease, transform .12s ease" style-hover="background:#16130E;border-color:#16130E" style-active="transform:translateY(2px)">{{ notifyBtn }}</button>
-                <sc-if value="{{ err1 }}"><div style="flex:1 1 100%;font:600 11.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.04em;color:#C24E1F">{{ err1 }}</div></sc-if>
-              </form>
-            </sc-if>
-            <sc-if value="{{ sub1 }}" hint-placeholder-val="{{ false }}">
-              <div style="display:inline-block;border:2px solid #C24E1F;color:#C24E1F;padding:15px 22px;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.1em;animation:hzStamp .55s cubic-bezier(.2,1.6,.4,1) both">YOU'RE IN. WE'LL EMAIL YOU WHEN ANDROID LAUNCHES.</div>
-            </sc-if>
-            <div style="margin-top: 20px; font: 500 11px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing: .1em; color: #6E6759; font-family:'Figtree',Arial,Helvetica,sans-serif">NO SPAM. ONE EMAIL WHEN ANDROID LAUNCHES.</div>
-          </div>'''
-old = APP_STORE_BADGE_LINK + '\n        </sc-if></div>'
-assert html.count(old) == 1, "closing badge not found at the end of #fin-form"
-html = html.replace(old, APP_STORE_BADGE_LINK + '\n          ' + ANDROID_FORM + '\n        </sc-if></div>')
-# The one #waitlist in the live DOM is this form (the hero's own is the switched-off
-# branch), and no section of its own sits between the closing section and the footer.
-assert html.count('id="waitlist"') == 2, "expected the hero's default form and this one"
-assert '<section id="waitlist"' not in html
+assert html.count('id="waitlist"') == 1, "expected only the hero's default (switched-off) form to carry #waitlist"
+assert '<section id="waitlist"' not in html and "Android Waitlist" not in html
 assert html.count('</section>\n\n<footer data-screen-label="Footer"') == 1, "footer anchor not found"
 
 # (AS-5) Component class: the launch-switch constant itself, alongside
@@ -1035,11 +1041,12 @@ html = html.replace(old,
     "  // App Store launch switch, generated from APP_STORE_URL in\n"
     "  // build/assemble.py. Empty = default site (waitlist everywhere, as\n"
     "  // today); set to flip the nav, hero, closing CTA and mobile drawer to\n"
-    "  // App Store links; the Android waitlist survives, relocated to the\n"
-    "  // bottom of the page. Kept in sync with HOME_NAV_CSS's mobile\n"
+    "  // App Store links; the closing section also carries the Google Play\n"
+    "  // button (PLAY_STORE_URL, below). Kept in sync with HOME_NAV_CSS's mobile\n"
     "  // nav-hide rule (build/assemble.py), which cannot read this constant\n"
     "  // at runtime.\n"
     f"  APP_STORE_URL = '{APP_STORE_URL}';\n"
+    f"  PLAY_STORE_URL = '{PLAY_STORE_URL}';\n"
     "  emailOk(v)")
 
 # (AS-6) Component class: pick0..pick4/pickkey0..pickkey4 become launch-switch
@@ -1068,8 +1075,8 @@ html = html.replace(old, "    }\n    const appStoreMode = !!this.APP_STORE_URL;\
 old = "heroBtn: this.state.busy1 ? 'JOINING…' : 'JOIN THE WAITLIST',\n      finalBtn: this.state.busy2 ? 'JOINING…' : 'JOIN THE WAITLIST'"
 assert html.count(old) == 1, "renderVals heroBtn/finalBtn tail not found"
 html = html.replace(old, old + """,
-      appStoreMode: appStoreMode, appStoreUrl: this.APP_STORE_URL, appStoreLabel: 'Download app',
-      notifyBtn: this.state.busy1 ? 'JOINING…' : 'NOTIFY ME',
+      appStoreMode: appStoreMode, appStoreUrl: this.APP_STORE_URL, playStoreUrl: this.PLAY_STORE_URL,
+      appStoreLabel: 'Download app',
       plateRole: appStoreMode ? undefined : 'button', plateTabIndex: appStoreMode ? undefined : '0',
       pickAria0: appStoreMode ? undefined : 'Join the waitlist: interested in Apply to jobs',
       pickAria1: appStoreMode ? undefined : 'Join the waitlist: interested in Post content',
@@ -1092,7 +1099,7 @@ html = html.replace(old, old + """,
 NAV_PILL_OLD = ('<a data-hz-desknav href="/#waitlist" style="font:700 11px \'Figtree\',Arial,Helvetica,sans-serif;'
                  'letter-spacing:.12em;color:#F3EFE7;background:#C24E1F;padding:11px 18px;text-decoration:none;'
                  'white-space:nowrap">JOIN THE WAITLIST</a>')
-NAV_PILL_LIVE = (f'<a data-hz-desknav href="{APP_STORE_URL}" style="display:inline-flex;align-items:center;'
+NAV_PILL_LIVE = (f'<a data-hz-desknav href="{APP_STORE_URL}" data-store-link="" style="display:inline-flex;align-items:center;'
                   'gap:10px;border-radius:999px;font:700 11px \'Figtree\',Arial,Helvetica,sans-serif;'
                   'letter-spacing:.12em;color:#F3EFE7;background:#C24E1F;padding:11px 18px;text-decoration:none;'
                   f'white-space:nowrap">{apple_mark(15)}<span>Download app</span></a>')
@@ -1120,13 +1127,10 @@ CLOSING_BLOCK_LIVE = (
     'gap:18px 28px">\n'
     '      <div style="flex:1 1 300px">\n'
     '        <div style="font:600 clamp(20px,2.4vw,27px)/1.25 \'Playfair Display\',\'Times New Roman\',serif;'
-    'letter-spacing:-.012em;color:#16130E">Huntz is on the App Store'
+    'letter-spacing:-.012em;color:#16130E">Huntz is on iPhone and Android'
     '<span style="color:#C24E1F">.</span></div>\n'
-    '        <div style="margin-top:14px"><a href="/#waitlist" style="font:600 11px \'Figtree\','
-    'Arial,Helvetica,sans-serif;letter-spacing:.06em;color:#6E6759;text-decoration:underline">'
-    'Not on iPhone? Get notified for Android.</a></div>\n'
     '      </div>\n'
-    f'      <a href="{APP_STORE_URL}" style="display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;'
+    f'      <a href="{APP_STORE_URL}" data-store-link="" style="display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;'
     'border-radius:999px;font:700 12px \'Figtree\',Arial,Helvetica,sans-serif;letter-spacing:.12em;'
     f'color:#F3EFE7;background:#C24E1F;padding:14px 22px;text-decoration:none">{apple_mark(18)}'
     '<span>Download app</span></a>\n'
@@ -1564,7 +1568,7 @@ ORG_LD = {
                     "post proof every day, and finishers get their stake back plus a share of what the "
                     "quitters forfeit."),
     # Only profiles that exist: the App Store listing. The footer links no social accounts.
-    "sameAs": [APP_STORE_URL],
+    "sameAs": [APP_STORE_URL, PLAY_STORE_URL],
     "address": {"@type": "PostalAddress", "streetAddress": "1177 Market Street",
                 "addressLocality": "San Francisco", "addressRegion": "CA",
                 "postalCode": "94103", "addressCountry": "US"},
@@ -1576,7 +1580,7 @@ SCREENSHOT_FILES = ["huntz-app-hunt-day-streak-grid-stake.png", "huntz-app-disco
                     "huntz-app-live-clip-proof-check-in.png", "huntz-app-hunt-complete-stake-returned.png",
                     "huntz-app-payout-screen.png"]
 APP_LD = {"@context": "https://schema.org", "@type": "MobileApplication",
-          "name": "Huntz", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication",
+          "name": "Huntz", "operatingSystem": "iOS, Android", "applicationCategory": "LifestyleApplication",
           "url": APP_STORE_URL,
           "image": SITE_URL + "/assets/social/og-home.jpg",
           "screenshot": [SITE_URL + "/assets/screens/" + f for f in SCREENSHOT_FILES],
@@ -1630,55 +1634,9 @@ home = home.replace("<!--HZ:SCRIPTS-->", f'<script src="{APP_HREF}" defer></scri
 home = home.replace('<head>\n<meta charset="utf-8">',
                     '<head>\n<meta charset="utf-8">\n' + HEAD_META, 1)
 assert "HZ:" not in home
-# Every JOIN THE WAITLIST button targets the one existing form: on-page clicks
-# scroll to it and put the caret in the email field; /#waitlist arrivals from
-# other pages do the same once the runtime has rendered the form.
-FOCUS_JS = """<script>
-(function () {
-  // Native smooth scrolling does not run on this page at all: the design
-  // runtime's 60fps loop cancels it, which is why html{scroll-behavior:smooth}
-  // had to be removed. A hand-rolled tween is not cancelled, so the waitlist
-  // reveal animates instead of teleporting.
-  function glideTo(y) {
-    var max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    y = Math.max(0, Math.min(max, y));
-    var from = pageYOffset, d = y - from, t0 = 0;
-    if (Math.abs(d) < 2) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, y); return; }
-    requestAnimationFrame(function step(ts) {
-      if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / 420);
-      scrollTo(0, from + d * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    });
-  }
-  function focusWaitlist() {
-    var w = document.getElementById('waitlist');
-    if (!w) return;
-    // The Android form sits inside the closing section's reveal (#fin-form fades
-    // in on a stagger once that section scrolls into view). Arriving by link,
-    // show it at once, so there is something to land on and the caret is visible.
-    var reveal = w.closest('#fin-form');
-    if (reveal) { reveal.style.transition = 'none'; reveal.style.opacity = '1'; reveal.style.transform = 'none'; }
-    var r = w.getBoundingClientRect();
-    glideTo(r.top + pageYOffset - Math.max(72, (innerHeight - r.height) / 2));
-    // preventScroll so the caret landing in the field does not fight the tween.
-    var i = w.querySelector('input');
-    if (i) i.focus({ preventScroll: true });
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest && e.target.closest('a[href=\"#waitlist\"]');
-    if (!a) return;
-    e.preventDefault();
-    history.replaceState(null, '', '#waitlist');
-    focusWaitlist();
-  });
-  if (location.hash === '#waitlist') {
-    window.addEventListener('load', function () { setTimeout(focusWaitlist, 350); });
-  }
-})();
-</script>"""
-home = home.replace("</body>", drawer("/", "#waitlist") + "\n" + NAV_JS + "\n" + IN_APP_JS + "\n" + FOCUS_JS + "\n</body>")
+# The home page has no email form to scroll to any more, so there is no #waitlist
+# focus script: a /#waitlist link from another page simply opens the page.
+home = home.replace("</body>", drawer("/", "#waitlist") + "\n" + NAV_JS + "\n" + IN_APP_JS + "\n</body>")
 home = with_analytics(home)
 home = re.sub(r"(?m)^[ \t]+$", "", home)
 
@@ -1692,7 +1650,7 @@ home = re.sub(r"(?m)^[ \t]+$", "", home)
 import prerender
 home = home.replace(f'<script src="{APP_HREF}" defer></script>\n', "").replace(f'<script src="{APP_HREF}" defer></script>', "")
 home, (card_template_static,) = prerender.to_static(
-    home, APP_STORE_URL, js_escape((BUILD / "home.js").read_text()), extra=[card_template])
+    home, APP_STORE_URL, PLAY_STORE_URL, js_escape((BUILD / "home.js").read_text()), extra=[card_template])
 (ROOT / "api" / "_lib" / "hunt-card.html").write_text(card_template_static + "\n")
 home = re.sub(r"(?m)^[ \t]+$", "", home)
 assert "{{" not in home and "<sc-" not in home and "<x-dc" not in home, "unrendered template markers in index.html"
@@ -1701,7 +1659,7 @@ assert "{{" not in home and "<sc-" not in home and "<x-dc" not in home, "unrende
 art = html.replace("<!--HZ:FONTS-->", font_style)
 art = art.replace("<!--HZ:SCRIPTS-->", "")
 # The artifact has no assets/ beside it: Apple's badge travels as a data URI.
-assert art.count(APP_STORE_BADGE_HREF) == 2, "expected the hero and closing badges in the artifact"
+assert art.count(APP_STORE_BADGE_HREF) == 1, "expected the hero badge in the artifact"
 art = art.replace(APP_STORE_BADGE_HREF,
                   "data:image/svg+xml;base64," + base64.b64encode(APP_STORE_BADGE_BYTES).decode())
 art = art.replace("</body>", legal + "\n</body>")
@@ -1773,9 +1731,9 @@ def render_text(s: str) -> str:
     def _link(m):
         href, label = m.group(1), m.group(2)
         style = f'color:{CLAY};text-decoration:none;border-bottom:1px solid rgba(194,78,31,.4)'
-        if href == APP_STORE_URL:
-            # Huntz's own listing stays a plain anchor, like every other App
-            # Store button on the site (the store opens it natively on iOS).
+        if href in (APP_STORE_URL, PLAY_STORE_URL):
+            # Huntz's own listings stay plain anchors, like every other store
+            # button on the site (the stores open them natively).
             return f'<a href="{href}" style="{style}">{label}</a>'
         if href.startswith("https://"):
             # Citations and competitor sources leave the site, so they open in a
@@ -2060,7 +2018,7 @@ CONTENT_LIVE_COPY = {
             "Huntz is the marketplace for accountability: stake-backed challenges with rules posted first. "
             "Built in San Francisco by Huntz, Inc. Pre-launch, waitlist open.",
             "Huntz is the marketplace for accountability: stake-backed challenges with rules posted first. "
-            "Built in San Francisco by Huntz, Inc. Available now on the App Store.",
+            "Built in San Francisco by Huntz, Inc. Now on iPhone and Android.",
         ),
         "body": [(
             '<p style="margin:0 0 15px;font:400 15.5px/1.75 \'Figtree\',Arial,Helvetica,sans-serif;color:#4A453C;'
@@ -2069,7 +2027,7 @@ CONTENT_LIVE_COPY = {
             '<a href="/#waitlist" style="color:#C24E1F;text-decoration:none;border-bottom:1px solid '
             'rgba(194,78,31,.4)">waitlist</a> is the way in.</p>',
             '<p style="margin:0 0 15px;font:400 15.5px/1.75 \'Figtree\',Arial,Helvetica,sans-serif;color:#4A453C;'
-            'text-wrap:pretty">Huntz is live on the App Store, with the first Hunts developed directly with selected '
+            'text-wrap:pretty">Huntz is live on iPhone and Android, with the first Hunts developed directly with selected '
             'creators for their communities. Self-service tools for creators to launch Hunts independently are planned '
             'for later. The '
             f'<a href="{APP_STORE_URL}" style="color:#C24E1F;text-decoration:none;border-bottom:1px solid '
@@ -2081,7 +2039,7 @@ CONTENT_LIVE_COPY = {
             "What accountability challenges are, what good rules look like, and how Huntz runs them with real "
             "stakes and published rules. Pre-launch; iOS waitlist open.",
             "What accountability challenges are, what good rules look like, and how Huntz runs them with real "
-            "stakes and published rules. Available now on the App Store.",
+            "stakes and published rules. Available now on iPhone and Android.",
         ),
     },
     "contact": {
@@ -2106,8 +2064,8 @@ CONTENT_LIVE_COPY = {
         "meta": (
             "Plain answers on Hunts, stakes, proof, fees, and privacy. Huntz is pre-launch: the iOS app is in "
             "development and the waitlist at huntz.ai is open.",
-            "Plain answers on Hunts, stakes, proof, fees, and privacy. Huntz is live: the iOS app is available "
-            "now on the App Store.",
+            "Plain answers on Hunts, stakes, proof, fees, and privacy. Huntz is live: the app is available "
+            "now on iPhone and Android.",
         ),
         "body": [(
             '<p style="margin:0 0 15px;font:400 15.5px/1.75 \'Figtree\',Arial,Helvetica,sans-serif;color:#4A453C;'
@@ -2116,12 +2074,12 @@ CONTENT_LIVE_COPY = {
             'rgba(194,78,31,.4)">Join the waitlist</a> and we will email you when they open. Huntz is for adults '
             '18 and up.</p>',
             '<p style="margin:0 0 15px;font:400 15.5px/1.75 \'Figtree\',Arial,Helvetica,sans-serif;color:#4A453C;'
-            'text-wrap:pretty">Yes. Huntz is live on the App Store, with the first Hunts developed directly with '
-            f'our first creators. <a href="{APP_STORE_URL}" style="color:#C24E1F;text-decoration:none;'
-            'border-bottom:1px solid rgba(194,78,31,.4)">Download the app</a> to join one. Huntz is for adults '
-            '18 and up. Android is coming; use the notify form on the '
-            '<a href="/" style="color:#C24E1F;text-decoration:none;'
-            'border-bottom:1px solid rgba(194,78,31,.4)">home page</a> and we will email you when it launches.</p>',
+            'text-wrap:pretty">Yes. Huntz is live on iPhone and Android, with the first Hunts developed directly with '
+            f'our first creators. Get it on the <a href="{APP_STORE_URL}" style="color:#C24E1F;text-decoration:none;'
+            'border-bottom:1px solid rgba(194,78,31,.4)">App Store</a> or '
+            f'<a href="{PLAY_STORE_URL}" style="color:#C24E1F;text-decoration:none;'
+            'border-bottom:1px solid rgba(194,78,31,.4)">Google Play</a> to join one. Huntz is for adults '
+            '18 and up.</p>',
         )],
     },
     "how-it-works": {

@@ -243,7 +243,7 @@ test('upcoming: build/assemble.py retains dated outage cards with apex Universal
 
 const CLOSING = between('<section id="cta"', '<footer');
 
-test('closing: YOUR MOVE, "Become someone who finishes." on its own with the accent full stop, Apple\'s badge after', () => {
+test('closing: YOUR MOVE, "Become someone who finishes." on its own with the accent full stop, the store buttons after', () => {
   assert.match(CLOSING, /<div id="fin-eyebrow"[^>]*>YOUR MOVE<\/div>/);
   const h2 = between('<h2', '</h2>', CLOSING);
   assert.equal(textOf(h2), 'Become someone who finishes.');
@@ -256,10 +256,11 @@ test('closing: YOUR MOVE, "Become someone who finishes." on its own with the acc
   for (const gone of ['Hunt&nbsp;', 'Stop&nbsp;', 'hiding<', 'READY WHEN YOU ARE']) {
     assert.ok(!CLOSING.includes(gone), `${gone} should be gone`);
   }
-  // The store link (AS-3) is still inside #fin-form: Apple's badge, since the
-  // founder's revision of the same day (test/app-store-badge.test.js).
+  // The store buttons (AS-3) are still inside #fin-form: one line of copy over the App Store
+  // and Google Play buttons since 2026-12-26 (test/play-store.test.js).
   const finForm = between('<div id="fin-form"', "WHAT'S LIVE", CLOSING);
-  assert.match(finForm, /<a href="\{\{ appStoreUrl \}\}" data-appstore-badge="" aria-label="Download on the App Store"><img src="\/assets\/app-store-badge-black\.[0-9a-f]{8}\.svg"[^>]*><\/a>/);
+  assert.match(finForm, />Huntz is on iPhone and Android\.<\/p>/);
+  assert.match(finForm, /<a href="\{\{ appStoreUrl \}\}"[^>]*>[\s\S]*?<span>App Store<\/span><\/a>\s*<a href="\{\{ playStoreUrl \}\}"[^>]*>[\s\S]*?<span>Google Play<\/span><\/a>/);
 });
 
 // ---------------------------------------------- the closing wordmark, on its own
@@ -271,7 +272,7 @@ test('closing wordmark: the giant HUNTZ. stands on its own, and the footer\'s br
   assert.match(mark[1], /^font:800 clamp\(96px,19vw,290px\)\/\.9 'Figtree'/);
   // Nothing sits under it: its container closes, then the closing section does.
   assert.match(CLOSING.slice(CLOSING.indexOf(mark[0]) + mark[0].length), /^\s*<\/div>\s*<\/div>\s*<\/section>\s*$/);
-  assert.ok(CLOSING.indexOf(mark[0]) > CLOSING.indexOf('id="waitlist"'), 'still the last thing in the closing section');
+  assert.ok(CLOSING.indexOf(mark[0]) > CLOSING.indexOf('<div id="fin-form"'), 'still the last thing in the closing section');
   // One tagline on the page, the footer brand block's, and the retired brand line is nowhere in the copy.
   const text = textOf(visible);
   assert.equal((text.match(/The marketplace for accountability\./g) || []).length, 1);
@@ -294,9 +295,9 @@ test('copy rules: the visible home page has no em dash, en dash or exclamation m
   for (const line of ['Make quitting cost something.', 'Sound familiar?', ...FAMILIAR_CARDS.flat(), 'Become someone who finishes']) {
     assert.ok(text.includes(line), `missing: ${line}`);
   }
-  // Nothing else on the page moved: the marquee, the mechanic's four steps, the example card, the FAQ, the Android form, the footer.
+  // Nothing else on the page moved: the marquee, the mechanic's four steps, the example card, the FAQ, the footer.
   for (const kept of ['Lock in or you lose', 'Stake what hurts to lose', 'Quitters pay', 'HUNT No.0412', 'Asked plainly, answered plainly',
-    'Not on iPhone? Get notified for Android', 'The marketplace for accountability.']) {
+    'Huntz is on iPhone and Android.', 'The marketplace for accountability.']) {
     assert.ok(text.includes(kept), `kept copy missing: ${kept}`);
   }
 });

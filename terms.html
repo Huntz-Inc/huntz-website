@@ -117,11 +117,11 @@ a:focus-visible,button:focus-visible{ outline:2px solid #C24E1F; outline-offset:
     } catch (e) { /* analytics must never break the page */ }
   }
 
-  var APP_STORE = /^https:\/\/apps\.apple\.com\//;
-  var WAITLIST_CTA = 'android_notify';
-  var WAITLIST_FORM = 'android_notify';
+  // Both store listings are the same download_app CTA; the href property says which.
+  var APP_STORE = /^https:\/\/(?:apps\.apple\.com|play\.google\.com\/store\/apps)\//;
+  var WAITLIST_CTA = 'join_waitlist';
   // CTAs that also write person properties, so the people who clicked can be browsed.
-  var PERSON_CTA = { download_app: 1, join_waitlist: 1, android_notify: 1 };
+  var PERSON_CTA = { download_app: 1, join_waitlist: 1 };
 
   // Same-site links keep their path and fragment, everything else keeps origin
   // and path; the query is always dropped. Non-web schemes (mailto:, huntz:) are ignored.
@@ -173,15 +173,6 @@ a:focus-visible,button:focus-visible{ outline:2px solid #C24E1F; outline-offset:
         props.$set_once = once;
       }
       track('website_cta_clicked', props);
-    } catch (err) { /* ignore */ }
-  }, true);
-
-  // The email form submits (Android notify, or the waitlist before launch). The address is never sent.
-  document.addEventListener('submit', function (e) {
-    try {
-      var f = e.target;
-      if (!f || !f.querySelector || f.id === 'hz-contact') return;
-      if (f.querySelector('input[type=email]')) track('website_waitlist_submitted', { form: WAITLIST_FORM });
     } catch (err) { /* ignore */ }
   }, true);
 

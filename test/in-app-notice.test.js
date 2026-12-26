@@ -659,6 +659,6 @@ test('source: build/assemble.py puts the script on the pages with App Store butt
   const py = read('build/assemble.py');
   assert.match(py, /IN_APP_JS = "<script>\\n" \+ _IN_APP_BODY/);
   assert.equal((py.match(/NAV_JS \+ "\\n" \+ IN_APP_JS\)/g) || []).length, 4, 'content, article, blog index, hunt');
-  assert.match(py, /NAV_JS \+ "\\n" \+ IN_APP_JS \+ "\\n" \+ FOCUS_JS/, 'home');
+  assert.match(py, /NAV_JS \+ "\\n" \+ IN_APP_JS \+ "\\n<\/body>"/, 'home');
   assert.match(py, /drawer\("\/auth\/callback", "\/#waitlist", app_store=False\)[\s\S]{0,200}\.replace\("\{\{NAV_JS\}\}", NAV_JS\)\)/);
 });

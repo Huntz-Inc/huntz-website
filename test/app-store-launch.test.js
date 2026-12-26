@@ -374,9 +374,9 @@ test('default: the #waitlist form (Mailchimp endpoint + honeypot) is present exa
   assert.doesNotMatch(DEFAULT_HTML, /Not on iPhone\? Get notified for Android/);
 });
 
-test('default: focusWaitlist and the #waitlist hash handling are present, unconditionally', () => {
-  assert.match(html, /function focusWaitlist\(\)/);
-  assert.match(html, /location\.hash === '#waitlist'/);
+test('both modes: the #waitlist focus script is gone, since the home page has no form to focus', () => {
+  assert.doesNotMatch(html, /function focusWaitlist\(\)/);
+  assert.doesNotMatch(html, /location\.hash === '#waitlist'/);
 });
 
 // ------------------------------------------------------------------- live state
@@ -385,7 +385,8 @@ test('live (APP_STORE_URL set): renderVals() reports app-store mode', () => {
   assert.equal(LIVE_VALS.appStoreMode, true);
   assert.equal(LIVE_VALS.appStoreUrl, APP_STORE_URL);
   assert.equal(LIVE_VALS.appStoreLabel, 'Download app');
-  assert.equal(LIVE_VALS.notifyBtn, 'NOTIFY ME');
+  assert.equal(LIVE_VALS.playStoreUrl, 'https://play.google.com/store/apps/details?id=ai.huntz.app');
+  assert.equal(LIVE_VALS.notifyBtn, undefined, 'the Android notify button went with the form');
 });
 
 test('live: the nav link points at the App Store URL and reads "Download app"', () => {
@@ -410,15 +411,13 @@ test('live: the hero renders Apple\'s badge as a plain App Store link, not a for
   assert.doesNotMatch(heroToPhone, /NO SPAM/, 'the email-specific "no spam" note should not survive next to a download link');
 });
 
-test('live: the closing CTA renders Apple\'s badge as a plain App Store link, and the only form under it is the Android notify form', () => {
+test('live: the closing CTA renders the App Store and Google Play buttons, with no badge and no form', () => {
   const ctaSection = LIVE_HTML.slice(LIVE_HTML.indexOf('id="fin-form"'), LIVE_HTML.indexOf("WHAT'S LIVE"));
-  assert.match(ctaSection, BADGE_LINK_RE);
+  assert.doesNotMatch(ctaSection, BADGE_LINK_RE, 'the closing section carries no second Apple badge');
   assert.doesNotMatch(ctaSection, /Download app/, 'the pill label is gone from the closing CTA');
-  // The badge is not itself a form, and the closing form of the pre-launch
-  // page is not rendered: the one form here is the Android one, after the badge.
-  assert.equal((ctaSection.match(/<form/g) || []).length, 1);
-  const afterBadge = ctaSection.slice(ctaSection.search(BADGE_LINK_RE));
-  assert.match(afterBadge, /<form onSubmit="fn"[\s\S]*?>NOTIFY ME<\/button>/);
+  assert.equal((ctaSection.match(/<form|<input/g) || []).length, 0, 'the Android notify form is gone');
+  assert.match(ctaSection, /Huntz is on iPhone and Android\./);
+  assert.match(ctaSection, new RegExp(`<a href="${escapeRe(APP_STORE_URL)}"[^>]*>[\\s\\S]*?<span>App Store</span></a>\\s*<a href="https://play\\.google\\.com/store/apps/details\\?id=ai\\.huntz\\.app"[^>]*>[\\s\\S]*?<span>Google Play</span></a>`));
   assert.doesNotMatch(ctaSection, /JOIN THE WAITLIST|JOINING/);
 });
 
@@ -426,7 +425,7 @@ test('live: id="fin-form" still exists (the scroll-reveal animation keys off it 
   assert.match(LIVE_HTML, /<div id="fin-form"/);
 });
 
-test('live: the four App Store links (nav, hero, closing CTA, drawer) share the same URL; the nav and drawer pills read "Download app", the hero and closing carry the badge, and nothing else does', () => {
+test('live: the four App Store links (nav, hero badge, closing "App Store" button, drawer) share the same URL; the nav and drawer pills read "Download app", the hero carries the badge, and nothing else does', () => {
   const linkRe = new RegExp(`<a href="${escapeRe(APP_STORE_URL)}"`, 'g');
   // Three rendered by the template, plus the Python-baked drawer's own link
   // (technique 3), which this build carries since launch.
@@ -436,14 +435,14 @@ test('live: the four App Store links (nav, hero, closing CTA, drawer) share the 
   // Our small accent pill: the nav link (template) and the drawer link only.
   assert.equal((LIVE_REACTIVE.match(/Download app/g) || []).length, 1);
   assert.equal((LIVE_VISIBLE.match(/Download app/g) || []).length, 2);
-  // Apple's badge: the hero and the closing CTA, one each.
-  assert.equal((LIVE_REACTIVE.match(new RegExp(BADGE_LINK_RE.source, 'g')) || []).length, 2);
-  assert.equal((LIVE_VISIBLE.match(/data-appstore-badge/g) || []).length, 2);
+  // Apple's badge: the hero's only (the closing section has the two store buttons).
+  assert.equal((LIVE_REACTIVE.match(new RegExp(BADGE_LINK_RE.source, 'g')) || []).length, 1);
+  assert.equal((LIVE_VISIBLE.match(/data-appstore-badge/g) || []).length, 1);
   // No other spelling of the listing URL anywhere in the visible page.
   assert.equal((LIVE_VISIBLE.match(/apps\.apple\.com/g) || []).length, 4);
 });
 
-test('live: the Apple mark SVG renders inside the nav pill before its label, and not in the hero or the closing CTA, which carry Apple\'s own badge', () => {
+test('live: the Apple mark SVG renders inside the nav pill before its label and in the closing "App Store" button, and not in the hero, which carries Apple\'s own badge', () => {
   const desktopNav = LIVE_VISIBLE.slice(LIVE_VISIBLE.indexOf('id="hz-nav"'), LIVE_VISIBLE.indexOf('<section id="hz-hero"'));
   const heroToPhone = LIVE_HTML.slice(LIVE_HTML.indexOf('<h1'), LIVE_HTML.indexOf('id="hz-phone"'));
   const ctaSection = LIVE_HTML.slice(LIVE_HTML.indexOf('id="fin-form"'), LIVE_HTML.indexOf("WHAT'S LIVE"));
@@ -453,15 +452,13 @@ test('live: the Apple mark SVG renders inside the nav pill before its label, and
   const labelIdx = desktopNav.indexOf('Download app');
   assert.notEqual(labelIdx, -1, 'nav link: "Download app" label missing');
   assert.ok(markIdx < labelIdx, 'nav link: the Apple mark should render to the left of the label');
-  for (const [name, region] of [['hero', heroToPhone], ['closing CTA', ctaSection]]) {
-    assert.doesNotMatch(region, APPLE_MARK_RE, `${name}: our own Apple glyph must not sit next to Apple's badge`);
-  }
+  assert.doesNotMatch(heroToPhone, APPLE_MARK_RE, 'hero: our own Apple glyph must not sit next to Apple\'s badge');
+  assert.match(ctaSection, APPLE_MARK_RE, 'closing CTA: the App Store button carries the Apple mark');
 
-  // One mark in the template (the nav pill), plus the drawer's own
-  // (generated separately at Python build time, technique 3), and nowhere
-  // else on the page.
-  assert.equal((LIVE_REACTIVE.match(new RegExp(APPLE_MARK_RE.source, 'g')) || []).length, 1);
-  assert.equal((LIVE_VISIBLE.match(new RegExp(APPLE_MARK_RE.source, 'g')) || []).length, 2);
+  // Two marks in the template (the nav pill and the closing "App Store" button), plus the
+  // drawer's own (generated separately at Python build time, technique 3), and nowhere else.
+  assert.equal((LIVE_REACTIVE.match(new RegExp(APPLE_MARK_RE.source, 'g')) || []).length, 2);
+  assert.equal((LIVE_VISIBLE.match(new RegExp(APPLE_MARK_RE.source, 'g')) || []).length, 3);
 });
 
 // 2026-09-25 founder feedback: the original 0.8em mark read as "super tiny"
@@ -476,45 +473,22 @@ test('live: the Apple mark is 15px in the nav link, with a 10px gap', () => {
   assert.match(desktopNav, /gap:10px/, 'nav: expected a 10px icon-to-label gap');
 });
 
-test('live: the waitlist form survives exactly once, relocated under the closing badge and retitled for Android, with the same Mailchimp endpoint', () => {
-  assert.equal((LIVE_VISIBLE.match(/id="waitlist"/g) || []).length, 1, 'exactly one #waitlist in the live DOM');
-  // Two mentions: the form's own heading, and the small link to it under the hero badge
-  // (test/android-notify.test.js).
-  assert.equal((LIVE_VISIBLE.match(/Not on iPhone\? Get notified for Android/g) || []).length, 2);
-  assert.equal((LIVE_VISIBLE.match(/NOTIFY ME/g) || []).length, 1);
-
-  const androidStart = LIVE_VISIBLE.indexOf('id="waitlist"');
-  const androidBlock = LIVE_VISIBLE.slice(androidStart, LIVE_VISIBLE.indexOf("WHAT'S LIVE", androidStart));
-  assert.match(androidBlock, /^id="waitlist" data-screen-label="Android Waitlist"/, 'the relocated block carries the #waitlist id');
-  assert.match(androidBlock, /<input type="email"/);
-  assert.match(androidBlock, />NOTIFY ME</);
-
-  // It sits directly under the closing section's badge, inside the closing section,
-  // so it is ahead of the footer (and of its brand block) and no section of its own
-  // sits between the two any more.
-  const badgeIdx = LIVE_VISIBLE.search(new RegExp(BADGE_LINK_RE.source + '\\s*<div id="waitlist"'));
-  assert.notEqual(badgeIdx, -1, 'the Android block should follow the closing badge directly');
-  assert.ok(badgeIdx < androidStart && androidStart < LIVE_VISIBLE.indexOf('<footer'));
+test('live: the Android notify form is gone: no #waitlist, no email field, no link to it, no Loops or Mailchimp endpoint in the shipped page', () => {
+  const rendered = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.equal((LIVE_VISIBLE.match(/id="waitlist"/g) || []).length, 0, 'no #waitlist in the live DOM');
+  assert.equal((LIVE_VISIBLE.match(/Not on iPhone\? Get notified for Android/g) || []).length, 0);
+  assert.equal((LIVE_VISIBLE.match(/NOTIFY ME|ANDROID LAUNCHES/g) || []).length, 0);
+  assert.doesNotMatch(rendered, /type="email"|app\.loops\.so|list-manage|mailchimp|b_b7144d02c740628b3280ff55f_3ee28a30af/i);
   assert.doesNotMatch(html, /<section id="waitlist"/);
   assert.match(html, /<\/section>\n\n<footer data-screen-label="Footer"/, 'the footer follows the closing section directly');
-
-  // Same backend as before: no second signup integration was introduced.
-  // (The generic "list-manage.com/subscribe/post?u=..." pattern also matches
-  // the WAITLIST_ENDPOINT doc comment above the field, so this checks the
-  // real, fully-qualified audience endpoint specifically: the same string
-  // build/check.py's MC_ENDPOINT check uses.)
-  assert.equal((html.match(/app\.loops\.so\/api\/newsletter-form\//g) || []).length, 1);
-  assert.match(html, /WAITLIST_HONEYPOT = 'b_b7144d02c740628b3280ff55f_3ee28a30af'/);
 });
 
-test('live: focusWaitlist and the #waitlist hash handling are untouched and still generic (getElementById, no mode branching)', () => {
-  assert.match(html, /function focusWaitlist\(\)/);
-  assert.match(html, /var w = document\.getElementById\('waitlist'\)/);
-  assert.match(html, /location\.hash === '#waitlist'/);
+test('live: the Component carries PLAY_STORE_URL beside APP_STORE_URL', () => {
+  assert.match(html, /APP_STORE_URL = 'https:\/\/apps\.apple\.com\/app\/id6802558635';\n  PLAY_STORE_URL = 'https:\/\/play\.google\.com\/store\/apps\/details\?id=ai\.huntz\.app';/);
 });
 
-test('live: the mobile nav-hide rule hides the App Store link too, without reading the JS constant', () => {
-  assert.match(html, /a\[href="#waitlist"\],#hz-nav a\[href="https:\/\/apps\.apple\.com\/app\/id6802558635"\]\{display:none !important\}/);
+test('live: the mobile nav-hide rule hides the App Store link too, without reading the JS constant, and still hides it once Android has rewritten its href', () => {
+  assert.match(html, /a\[href="#waitlist"\],#hz-nav a\[href="https:\/\/apps\.apple\.com\/app\/id6802558635"\],#hz-nav a\[data-store-link\]\{display:none !important\}/);
 });
 
 // ---------------------------------------------- the shared drawer (technique 3)
@@ -527,7 +501,7 @@ test('live: the mobile nav-hide rule hides the App Store link too, without readi
 // only be read from the function's own source text, the same way techniques
 // 1 and 2 above trust index.html's source as ground truth.
 const DRAWER_LIVE_LINK_RE = new RegExp(
-  `<a href="${escapeRe(APP_STORE_URL)}" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-top:20px;[^"]*">`
+  `<a href="${escapeRe(APP_STORE_URL)}" data-store-link="" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-top:20px;[^"]*">`
   + '<svg aria-hidden="true" viewBox="0 0 384 512" width="18px" height="18px"[^>]*>[\\s\\S]*?<\\/svg><span>Download app<\\/span><\\/a>');
 
 test('live: the committed drawer on index.html and every content page links to the App Store with the 18px Apple mark and reads "Download app", with no waitlist link left', () => {
@@ -605,25 +579,23 @@ test('default: build/assemble.py\'s drawer() default branch stays plain "JOIN TH
 // mode (build/assemble.py's NAV_PILL_LIVE and CLOSING_BLOCK_LIVE, applied by
 // apply_content_app_store_switch()), read here from the committed pages.
 const NAV_PILL_LIVE_RE = new RegExp(
-  `<a data-hz-desknav href="${escapeRe(APP_STORE_URL)}" style="display:inline-flex;align-items:center;gap:10px;border-radius:999px;font:700 11px[^>]*>`
+  `<a data-hz-desknav href="${escapeRe(APP_STORE_URL)}" data-store-link="" style="display:inline-flex;align-items:center;gap:10px;border-radius:999px;font:700 11px[^>]*>`
   + '<svg aria-hidden="true" viewBox="0 0 384 512" width="15px" height="15px"[^>]*>[\\s\\S]*?<\\/svg><span>Download app<\\/span><\\/a>');
 const CLOSING_CTA_LIVE_RE = new RegExp(
-  `<a href="${escapeRe(APP_STORE_URL)}" style="display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;border-radius:999px;[^>]*>`
+  `<a href="${escapeRe(APP_STORE_URL)}" data-store-link="" style="display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;border-radius:999px;[^>]*>`
   + '<svg aria-hidden="true" viewBox="0 0 384 512" width="18px" height="18px"[^>]*>[\\s\\S]*?<\\/svg><span>Download app<\\/span><\\/a>');
-const ANDROID_LINK_RE = /<a href="\/#waitlist" style="font:600 11px[^>]*>Not on iPhone\? Get notified for Android\.<\/a>/;
 
 for (const rel of SHARED_CHROME_PAGES) {
   test(`live: ${rel} carries the shared App Store nav pill and closing block, and no waitlist chrome`, () => {
     const t = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.match(t, NAV_PILL_LIVE_RE, 'desktop nav pill missing or changed');
-    assert.match(t, /Huntz is on the App Store<span style="color:#C24E1F">\.<\/span>/, 'closing heading missing or changed');
+    assert.match(t, /Huntz is on iPhone and Android<span style="color:#C24E1F">\.<\/span>/, 'closing heading missing or changed');
     assert.match(t, CLOSING_CTA_LIVE_RE, 'closing button missing or changed');
-    // The Android fallback (the home page's relocated form) is the only
-    // thing left pointing at the waitlist, under the heading and ahead of
-    // the store button.
-    assert.match(t, ANDROID_LINK_RE, 'Android fallback link missing or changed');
-    assert.equal((t.match(/href="\/#waitlist"/g) || []).length, 1, 'expected the Android fallback to be the only /#waitlist link');
-    assert.ok(t.search(ANDROID_LINK_RE) < t.search(CLOSING_CTA_LIVE_RE), 'the Android link should come before the store button');
+    // Nothing is left pointing at the waitlist: the Android notify link went when Huntz reached Google Play.
+    assert.doesNotMatch(t, /href="\/#waitlist"/, 'no /#waitlist link remains');
+    assert.doesNotMatch(t, /Not on iPhone|Get notified for Android/);
+    // The nav pill, the closing button and the drawer button are the marked "Download app" buttons.
+    assert.equal((t.match(/data-store-link=""/g) || []).length, 3);
     // Pre-launch chrome is gone entirely.
     assert.doesNotMatch(t, /JOIN THE WAITLIST/);
     assert.doesNotMatch(t, /Ready when you are/);
@@ -643,15 +615,16 @@ test('live: about.html\'s in-copy sentence points at the app, and its meta descr
   const t = fs.readFileSync(path.join(ROOT, 'about.html'), 'utf8');
   assert.match(t, new RegExp(`Self-service tools for creators to launch Hunts independently are planned for later\\. The <a href="${escapeRe(APP_STORE_URL)}"[^>]*>app</a> is the way in\\.`));
   assert.doesNotMatch(t, /waitlist<\/a> is the way in\./);
-  assert.match(t, /<meta name="description" content="[^"]*Built in San Francisco by Huntz, Inc\. Available now on the App Store\.">/);
+  assert.match(t, /<meta name="description" content="[^"]*Built in San Francisco by Huntz, Inc\. Now on iPhone and Android\.">/);
   assert.doesNotMatch(t, /Pre-launch, waitlist open/);
 });
 
 test('live: faq.html\'s "Is Huntz available right now?" answer says "Yes." with a download link, and its meta description drops "waitlist"', () => {
   const t = fs.readFileSync(path.join(ROOT, 'faq.html'), 'utf8');
-  assert.match(t, new RegExp(`Yes\\. Huntz is live on the App Store, with the first Hunts developed directly with our first creators\\. <a href="${escapeRe(APP_STORE_URL)}"[^>]*>Download the app</a> to join one\\. Huntz is for adults 18 and up\\.`));
+  assert.match(t, new RegExp(`Yes\\. Huntz is live on iPhone and Android, with the first Hunts developed directly with our first creators\\. Get it on the <a href="${escapeRe(APP_STORE_URL)}"[^>]*>App Store</a> or <a href="https://play\\.google\\.com/store/apps/details\\?id=ai\\.huntz\\.app"[^>]*>Google Play</a> to join one\\. Huntz is for adults 18 and up\\.`));
+  assert.doesNotMatch(t, /Android is coming|notify form/);
   assert.doesNotMatch(t, /Not yet\. The first Hunts are being developed now/);
-  assert.match(t, /<meta name="description" content="[^"]*Huntz is live: the iOS app is available now on the App Store\.">/);
+  assert.match(t, /<meta name="description" content="[^"]*Huntz is live: the app is available now on iPhone and Android\.">/);
   assert.doesNotMatch(t, /waitlist at huntz\.ai is open/);
 });
 
@@ -670,7 +643,7 @@ test('live: contact.html\'s troubleshooting bullet and meta description say "the
 
 test('live: accountability-challenges.html\'s meta description says the app is available', () => {
   const t = fs.readFileSync(path.join(ROOT, 'accountability-challenges.html'), 'utf8');
-  assert.match(t, /<meta name="description" content="[^"]*stakes and published rules\. Available now on the App Store\.">/);
+  assert.match(t, /<meta name="description" content="[^"]*stakes and published rules\. Available now on iPhone and Android\.">/);
   assert.doesNotMatch(t, /Pre-launch; iOS waitlist open/);
 });
 
@@ -683,11 +656,11 @@ test('live: accountability-challenges.html\'s meta description says the app is a
 // build/in-app-notice.js, was added to every page with an App Store button;
 // test/in-app-notice.test.js covers it. 2026-11-01: re-pinned when the PostHog
 // analytics script, build/analytics.js, was added to every public page;
-// test/analytics.test.js covers it. 2026-11-15: re-pinned for the company address change to San Francisco. 2026-11-28: re-pinned for the Press footer link, then again for Press moving into the legal row.)
+// test/analytics.test.js covers it. 2026-11-15: re-pinned for the company address change to San Francisco. 2026-11-28: re-pinned for the Press footer link, then again for Press moving into the legal row. 2026-12-26: re-pinned for Huntz on Google Play, the Android link routine and the data-store-link marks.)
 test('live: about.html is byte-for-byte the committed launched page (sha256 pin)', () => {
   const bytes = fs.readFileSync(path.join(ROOT, 'about.html'));
   const hash = crypto.createHash('sha256').update(bytes).digest('hex');
-  assert.equal(hash, '409324cd58c85c2ea1712129304c288e22f9c4b5f23146e80b3472ead3383dea',
+  assert.equal(hash, '05d08c1c15d45871b86f7ade2a885259021b82b1d684be28f29474415427d194',
     'about.html changed: the launched (APP_STORE_URL set) state must stay byte-for-byte identical to the committed page');
 });
 
@@ -710,27 +683,17 @@ test('live: build/assemble.py\'s NAV_PILL_LIVE carries the 15px Apple mark, "Dow
   assert.doesNotMatch(navPillLiveSrc, /JOIN THE WAITLIST/);
 });
 
-test('live: build/assemble.py\'s CLOSING_BLOCK_LIVE reads "Huntz is on the App Store.", carries the 18px mark, and no longer buttons to /#waitlist', () => {
-  assert.match(closingBlockLiveSrc, /Huntz is on the App Store/);
+test('live: build/assemble.py\'s CLOSING_BLOCK_LIVE reads "Huntz is on iPhone and Android.", carries the 18px mark, and no longer buttons or links to /#waitlist', () => {
+  assert.match(closingBlockLiveSrc, /Huntz is on iPhone and Android/);
   assert.match(closingBlockLiveSrc, /apple_mark\(18\)/);
   assert.match(closingBlockLiveSrc, /Download app/);
-  assert.match(closingBlockLiveSrc, /href="\{APP_STORE_URL\}"/);
-  // The main CTA button no longer points at /#waitlist; only the small
-  // Android fallback link below it does. Sliced up to that link's own
-  // wrapper div, i.e. before its href, not up to its inner text.
-  const ctaOnly = closingBlockLiveSrc.slice(0, closingBlockLiveSrc.indexOf('margin-top:14px'));
-  assert.doesNotMatch(ctaOnly, /href="\/#waitlist"/, 'the main CTA button should not still point at #waitlist');
-  // Two separate checks, not one spanning regex: build/assemble.py wraps
-  // this string across several Python literals, so the raw source has a
-  // quote/newline seam between the style attribute and the link text.
-  assert.match(closingBlockLiveSrc, /href="\/#waitlist" style="font:600 11px/);
-  assert.match(closingBlockLiveSrc, /Not on iPhone\? Get notified for Android\.<\/a><\/div>/);
+  assert.match(closingBlockLiveSrc, /href="\{APP_STORE_URL\}" data-store-link=""/);
+  assert.doesNotMatch(closingBlockLiveSrc, /#waitlist|Not on iPhone|Get notified/);
 });
 
-test('live: no leftover "waitlist" wording in NAV_PILL_LIVE or CLOSING_BLOCK_LIVE, except the Android link\'s href', () => {
+test('live: no leftover "waitlist" wording in NAV_PILL_LIVE or CLOSING_BLOCK_LIVE', () => {
   for (const [name, src] of [['NAV_PILL_LIVE', navPillLiveSrc], ['CLOSING_BLOCK_LIVE', closingBlockLiveSrc]]) {
-    const withoutAndroidHref = src.split('href="/#waitlist"').join('');
-    assert.doesNotMatch(withoutAndroidHref, /waitlist/i, `${name}: unexpected leftover "waitlist" wording`);
+    assert.doesNotMatch(src, /waitlist/i, `${name}: unexpected leftover "waitlist" wording`);
   }
 });
 
@@ -743,11 +706,11 @@ test('live: apply_content_app_store_switch() is wired to all three page shells (
 
 test('live: about.json gets a launch-state in-copy sentence and meta description', () => {
   assert.match(assemblePy, />app<\/a> is the way in\.<\/p>/, 'about: expected "...the app is the way in." sentence not found');
-  assert.match(assemblePy, /Built in San Francisco by Huntz, Inc\. Available now on the App Store\./);
+  assert.match(assemblePy, /Built in San Francisco by Huntz, Inc\. Now on iPhone and Android\./);
 });
 
 test('live: accountability-challenges.json gets a launch-state meta description', () => {
-  assert.match(assemblePy, /stakes and published rules\. Available now on the App Store\./);
+  assert.match(assemblePy, /stakes and published rules\. Available now on iPhone and Android\./);
 });
 
 test('live: contact.json gets a launch-state meta description and troubleshooting bullet', () => {
@@ -756,9 +719,9 @@ test('live: contact.json gets a launch-state meta description and troubleshootin
 });
 
 test('live: faq.json\'s "Is Huntz available right now?" answer becomes "Yes." with a download link, and the meta description drops "waitlist"', () => {
-  assert.match(assemblePy, /Huntz is live: the iOS app is available/);
-  assert.match(assemblePy, /Yes\. Huntz is live on the App Store, with the first Hunts developed directly with/);
-  assert.match(assemblePy, />Download the app<\/a> to join one\./);
+  assert.match(assemblePy, /Huntz is live: the app is available/);
+  assert.match(assemblePy, /Yes\. Huntz is live on iPhone and Android, with the first Hunts developed directly with/);
+  assert.match(assemblePy, />Google Play<\/a> to join one\./);
 });
 
 test('live: how-it-works.json\'s in-copy sentence becomes "The first Hunts are live in the app."', () => {
@@ -772,33 +735,34 @@ test('live: how-it-works.json\'s in-copy sentence becomes "The first Hunts are l
 // (build/assemble.py's (S-2b) block), not reactive, so like the drawer it
 // reads the same in both renders and is asserted on the committed page. The
 // launch copy mix (2026-10-09) retitled it from "What happens next" to
-// "What's live": the iOS app is ON THE APP STORE, creator-hosted and private
-// Hunts are LIVE, and the Android app is the one row still COMING SOON, last
-// and without the rule the other rows carry. The switch-off card can only be
+// "What's live": the iOS app is ON THE APP STORE, the Android app is ON GOOGLE PLAY
+// (2026-12-26; it was COMING SOON), and creator-hosted and private Hunts are LIVE,
+// the last row without the rule the others carry. The switch-off card can only be
 // read from the source.
 const NEXT_ROW_RE = (label, pill, last = false) => new RegExp(
   '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0'
   + (last ? '' : ';border-bottom:1px solid rgba\\(22,19,14,\\.1\\)') + '">'
   + `<span style="[^"]*">${escapeRe(label)}</span><span style="[^"]*">${escapeRe(pill)}</span></div>`);
 
-test('live: the "What\'s live" card lists the iOS app, creator-hosted hunts and private hunts as live, then the Android app as COMING SOON', () => {
+test('live: the "What\'s live" card lists the iOS app, the Android app, creator-hosted hunts and private hunts, all live', () => {
   const start = html.indexOf("WHAT'S LIVE");
   assert.notEqual(start, -1, 'the "What\'s live" card was not found');
   assert.doesNotMatch(html, /WHAT HAPPENS NEXT/, 'the pre-launch title should be gone');
   const card = html.slice(start, html.indexOf('</section>', start));
   const rows = [
     card.search(NEXT_ROW_RE('iOS app', 'ON THE APP STORE')),
+    card.search(NEXT_ROW_RE('Android app', 'ON GOOGLE PLAY')),
     card.search(NEXT_ROW_RE('Creator-hosted hunts', 'LIVE')),
-    card.search(NEXT_ROW_RE('Private hunts with friends', 'LIVE')),
-    card.search(NEXT_ROW_RE('Android app', 'COMING SOON', true)),
+    card.search(NEXT_ROW_RE('Private hunts with friends', 'LIVE', true)),
   ];
   rows.forEach((at, i) => assert.notEqual(at, -1, `row ${i} missing or changed`));
-  assert.deepEqual([...rows].sort((a, b) => a - b), rows, 'the three live rows come first, Android last');
+  assert.deepEqual([...rows].sort((a, b) => a - b), rows, 'the rows are in this order');
   assert.equal((card.match(/ON THE APP STORE/g) || []).length, 1);
+  assert.equal((card.match(/ON GOOGLE PLAY/g) || []).length, 1);
   assert.equal((card.match(/>LIVE</g) || []).length, 2);
-  assert.equal((card.match(/COMING SOON/g) || []).length, 1, 'only the Android app is still to come');
-  // LIVE wears the same accent pill as the other two labels: one style string for all four.
-  const pills = [...card.matchAll(/<span style="(font:700 8\.5px[^"]*)">(ON THE APP STORE|LIVE|COMING SOON)<\/span>/g)];
+  assert.equal((card.match(/COMING SOON/g) || []).length, 0, 'nothing in the card is still to come');
+  // Every label wears the same accent pill: one style string for all four.
+  const pills = [...card.matchAll(/<span style="(font:700 8\.5px[^"]*)">(ON THE APP STORE|ON GOOGLE PLAY|LIVE)<\/span>/g)];
   assert.equal(pills.length, 4);
   assert.equal(new Set(pills.map((p) => p[1])).size, 1, 'all four pills share one style');
   assert.match(pills[0][1], /color:#C24E1F/);
@@ -835,23 +799,14 @@ test('live: how-it-works.html\'s meta description drops "Pre-launch"', () => {
   assert.doesNotMatch(t, /Pre-launch/);
 });
 
-test('live: about.html says Huntz is live on the App Store, in step with faq.html', () => {
+test('live: about.html says Huntz is live on iPhone and Android, in step with faq.html', () => {
   const t = fs.readFileSync(path.join(ROOT, 'about.html'), 'utf8');
-  assert.match(t, /Huntz is live on the App Store, with the first Hunts developed directly with selected creators for their communities\. Self-service tools/);
+  assert.match(t, /Huntz is live on iPhone and Android, with the first Hunts developed directly with selected creators for their communities\. Self-service tools/);
   assert.doesNotMatch(t, /being developed now/);
 });
 
-test('live: the Android notify section names the Android launch, and nothing visible on the live page still says WHEN WE LAUNCH', () => {
-  // The no-spam line is always rendered; the confirmation stamp sits behind
-  // sc-if sub1 (a fresh page has not submitted), so it is read from the
-  // section's own source.
-  assert.equal((LIVE_VISIBLE.match(/WHEN ANDROID LAUNCHES/g) || []).length, 1, 'the no-spam line');
-  const sectionStart = html.indexOf('data-screen-label="Android Waitlist"');
-  assert.notEqual(sectionStart, -1, 'the Android block was not found');
-  const section = html.slice(sectionStart, html.indexOf("WHAT'S LIVE", sectionStart));
-  assert.equal((section.match(/WHEN ANDROID LAUNCHES/g) || []).length, 2, 'the confirmation stamp and the no-spam line');
-  assert.doesNotMatch(section, /WHEN WE LAUNCH/);
-  assert.doesNotMatch(LIVE_VISIBLE, /WHEN WE LAUNCH/);
+test('live: nothing visible on the live page still says WHEN WE LAUNCH or WHEN ANDROID LAUNCHES', () => {
+  assert.doesNotMatch(LIVE_VISIBLE, /WHEN WE LAUNCH|WHEN ANDROID LAUNCHES/);
   // The switched-off hero keeps its own wording: there "we" is unambiguous.
   assert.match(DEFAULT_REACTIVE, /WHEN WE LAUNCH/);
   assert.doesNotMatch(DEFAULT_REACTIVE, /WHEN ANDROID LAUNCHES/);

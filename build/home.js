@@ -234,51 +234,6 @@
     rail.scrollBy({ left: dir * step, behavior: 'smooth' });
     setTimeout(this.railState, 420);
   };
-  // Waitlist backend: the Loops newsletter-form endpoint (JSON replies, CORS
-  // enabled for browser POSTs).
-  WAITLIST_ENDPOINT = 'https://app.loops.so/api/newsletter-form/cmwilpplp044x0jylopv2w9nf';
-  // Client-side bot trap: a generic honeypot name, never sent to the endpoint.
-  WAITLIST_HONEYPOT = 'b_b7144d02c740628b3280ff55f_3ee28a30af';
-  emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-  // The Android notify form has three build-time states (data-hz="idle" the
-  // form, "err" its message, "sub" the confirmation); this shows and hides them.
-  setForm(s) {
-    const form = this.root.querySelector('form[data-hz-form]');
-    if (!form) return;
-    const btn = form.querySelector('button[type="submit"]');
-    const err = this.root.querySelector('[data-hz="err"]');
-    const idle = this.root.querySelector('[data-hz="idle"]');
-    const sub = this.root.querySelector('[data-hz="sub"]');
-    if (s.busy !== undefined && btn) { btn.disabled = s.busy; btn.textContent = s.busy ? 'JOINING\u2026' : 'NOTIFY ME'; }
-    if (s.err !== undefined && err) { err.textContent = s.err; err.hidden = !s.err; }
-    if (s.sub) { if (idle) idle.hidden = true; if (sub) sub.hidden = false; }
-  }
-  submit(e) {
-    e.preventDefault();
-    const i = e.target.querySelector('input[type="email"]');
-    const v = i ? i.value.trim() : '';
-    if (!this.emailOk(v)) { this.setForm({ err: "That email doesn't look right. Check it and try again." }); return; }
-    if (!this.WAITLIST_ENDPOINT) { this.setForm({ sub: true, err: '' }); return; }
-    this.setForm({ busy: true, err: '' });
-    const FALLBACK = "Couldn't join right now. Try again, or email team@huntz.ai.";
-    const RATE = "Too many tries. Give it a minute and try again.";
-    const done = (ok, msg) => this.setForm(ok ? { sub: true, busy: false } : { busy: false, err: msg || FALLBACK });
-    // Honeypot: a bot that fills the hidden trap field gets a fake success and no request.
-    const trap = e.target.querySelector('input[name="' + this.WAITLIST_HONEYPOT + '"]');
-    if (trap && trap.value) { done(true); return; }
-    fetch(this.WAITLIST_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'email=' + encodeURIComponent(v) + '&userGroup=android-notify&source=website'
-    }).then(r => {
-      if (r.status === 429) { done(false, RATE); return null; }
-      return r.json().catch(() => ({})).then(j => {
-        // "Email already on list" is a success from the visitor's point of view.
-        if ((r.ok && j && j.success === true) || (j && /already/i.test(String(j.message || '')))) done(true);
-        else done(false);
-      });
-    }).catch(() => done(false));
-  }
   // Event wiring: delegated, so it does not depend on what the markup nests.
   wire() {
     this.root.addEventListener('click', e => {
@@ -288,9 +243,6 @@
     this.root.addEventListener('keydown', e => {
       const t = e.target.closest && e.target.closest('[data-faq-key]');
       if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this.toggleFaq(+t.getAttribute('data-faq-key')); }
-    });
-    this.root.addEventListener('submit', e => {
-      if (e.target.matches && e.target.matches('form[data-hz-form]')) this.submit(e);
     });
     const prev = this.$('ch-prev'), next = this.$('ch-next');
     if (prev) prev.addEventListener('click', () => this.scrollRail(-1));

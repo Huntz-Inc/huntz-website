@@ -54,18 +54,14 @@ test('the Hunt card hover rule the template used to apply at runtime is a styles
   assert.match(page.match(new RegExp(`\\.${cls[1]}:hover\\{[^}]*\\}`))[0], /background:#C24E1F !important/);
 });
 
-test('the Android notify form ships its three states as static elements, idle visible, error and success hidden', () => {
+test('the home page ships no form: no email field, no waitlist endpoint, no hidden states, and both store buttons in the closing section', () => {
   const t = read('index.html');
-  assert.equal((t.match(/<form[^>]*data-hz-form/g) || []).length, 1);
-  assert.match(t, /<div id="waitlist"[\s\S]*?<form[^>]*data-hz-form[\s\S]*?>NOTIFY ME<\/button>/);
-  assert.match(t, /data-hz="idle"(?! hidden)/);
-  assert.match(t, /data-hz="err" hidden/);
-  assert.match(t, /data-hz="sub" hidden/);
-  assert.match(t, /\[data-hz\]\[hidden\]\{display:none !important\}/, 'hidden wins over the elements\' inline display');
-  assert.match(t, /YOU'RE IN\. WE'LL EMAIL YOU WHEN ANDROID LAUNCHES\./);
-  // The App Store branch only: nothing of the waitlist branch is left to read as text.
+  assert.doesNotMatch(t, /<form|<input|data-hz-form|data-hz="(?:idle|err|sub)"|NOTIFY ME|ANDROID LAUNCHES/);
+  assert.doesNotMatch(t, /\[data-hz\]\[hidden\]/, 'the hidden-state rule went with the form states');
   assert.doesNotMatch(t, /JOIN THE WAITLIST/);
-  assert.equal((t.match(/data-appstore-badge/g) || []).length >= 2, true);
+  // Apple's badge is the hero's; the closing section carries the two store buttons instead.
+  assert.equal((t.match(/data-appstore-badge/g) || []).length >= 1, true);
+  assert.match(t, /<span>App Store<\/span><\/a>\s*<a [^>]*href="https:\/\/play\.google\.com\/store\/apps\/details\?id=ai\.huntz\.app"[^>]*>[\s\S]*?<span>Google Play<\/span><\/a>/);
 });
 
 test('head: one viewport meta, the meta description equals og:description, Smart App Banner and analytics kept', () => {
@@ -81,12 +77,12 @@ test('structured data parses: Organization with sameAs and description, WebSite,
   const blocks = [...read('index.html').matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
   const by = (type) => blocks.find((b) => b['@type'] === type);
   const org = by('Organization');
-  assert.deepEqual(org.sameAs, ['https://apps.apple.com/app/id6802558635']);
+  assert.deepEqual(org.sameAs, ['https://apps.apple.com/app/id6802558635', 'https://play.google.com/store/apps/details?id=ai.huntz.app']);
   assert.ok(org.description && !/[–—]/.test(org.description));
   assert.ok(by('WebSite'));
   const app = by('MobileApplication');
   assert.equal(app.name, 'Huntz');
-  assert.equal(app.operatingSystem, 'iOS');
+  assert.equal(app.operatingSystem, 'iOS, Android');
   assert.equal(app.applicationCategory, 'LifestyleApplication');
   assert.equal(app.url, 'https://apps.apple.com/app/id6802558635');
   assert.deepEqual(app.offers, { '@type': 'Offer', price: '0', priceCurrency: 'USD' });
@@ -118,94 +114,32 @@ test('api/home.js with no open Hunts says so, marker-free', async () => {
 
 // ------------------------------------------------------------------ build/home.js
 
-/** Runs build/home.js against a stub DOM and returns the handlers and elements it wired. */
+/** Runs build/home.js against a stub DOM and returns the handlers it wired and the requests it made. */
 function boot() {
-  const els = {};
-  const mk = (name, extra = {}) => (els[name] = { hidden: false, disabled: false, textContent: '', value: '', style: {}, ...extra });
-  const input = mk('input', { value: '' });
-  const trap = mk('trap', { value: '' });
-  const btn = mk('btn', { textContent: 'NOTIFY ME' });
-  const form = mk('form', { querySelector: (s) => (s === 'input[type="email"]' ? input : s === 'button[type="submit"]' ? btn
-    : s.startsWith('input[name=') ? trap : null) });
-  mk('err', { hidden: true }); mk('idle'); mk('sub', { hidden: true });
   const handlers = {};
   const root = {
     addEventListener: (t, fn) => { handlers[t] = fn; },
-    querySelector: (s) => (s === 'form[data-hz-form]' ? form : s === '[data-hz="err"]' ? els.err : s === '[data-hz="idle"]' ? els.idle
-      : s === '[data-hz="sub"]' ? els.sub : null),
+    querySelector: () => null,
     querySelectorAll: () => [],
   };
   const requests = [];
-  let reply = async () => ({ status: 200, ok: true, json: async () => ({ success: true }) });
   const context = {
     document: { getElementById: (id) => (id === 'top' ? root : null), fonts: null },
-    fetch: (url, opts) => { requests.push({ url, opts }); return reply(); },
+    fetch: (url, opts) => { requests.push({ url, opts }); return Promise.resolve({}); },
     matchMedia: () => ({ matches: true }), requestAnimationFrame: () => 0, cancelAnimationFrame() {}, setTimeout: () => 0,
     clearTimeout() {}, scrollY: 0, innerWidth: 1000, innerHeight: 800, addEventListener() {}, removeEventListener() {},
     IntersectionObserver: function () { this.observe = () => {}; this.disconnect = () => {}; },
     performance: { now: () => 0 }, encodeURIComponent, String, Math, Array, RegExp, Promise, Object,
   };
   vm.runInNewContext(read('build/home.js'), context);
-  const submit = async (email, replyFn) => {
-    input.value = email; if (replyFn) reply = replyFn;
-    let prevented = 0;
-    handlers.submit({ target: { matches: (s) => s === 'form[data-hz-form]', querySelector: form.querySelector }, preventDefault: () => { prevented++; } });
-    await new Promise((r) => setImmediate(r));
-    await new Promise((r) => setImmediate(r));
-    return prevented;
-  };
-  return { els, requests, submit, trap };
+  return { handlers, requests };
 }
 
-test('notify form: an invalid email shows the message and sends nothing', async () => {
+test('build/home.js wires the FAQ and the rail only: no submit handler, no request, no waitlist endpoint', () => {
   const h = boot();
-  assert.equal(await h.submit('nope'), 1);
-  assert.equal(h.els.err.hidden, false);
-  assert.match(h.els.err.textContent, /doesn't look right/);
+  assert.equal(typeof h.handlers.click, 'function');
+  assert.equal(typeof h.handlers.keydown, 'function');
+  assert.equal(h.handlers.submit, undefined, 'there is no form to submit');
   assert.equal(h.requests.length, 0);
-});
-
-test('notify form: a valid email posts the same body to the same Loops endpoint, then shows the confirmation', async () => {
-  const h = boot();
-  await h.submit(' a@b.co ');
-  assert.equal(h.requests.length, 1);
-  assert.equal(h.requests[0].url, 'https://app.loops.so/api/newsletter-form/cmwilpplp044x0jylopv2w9nf');
-  assert.equal(h.requests[0].opts.method, 'POST');
-  assert.equal(h.requests[0].opts.headers['Content-Type'], 'application/x-www-form-urlencoded');
-  assert.equal(h.requests[0].opts.body, 'email=a%40b.co&userGroup=android-notify&source=website');
-  assert.equal(h.els.idle.hidden, true);
-  assert.equal(h.els.sub.hidden, false);
-  assert.equal(h.els.btn.disabled, false);
-});
-
-test('notify form: busy state while in flight, 429 and failure messages, "already on the list" counts as success', async () => {
-  const h = boot();
-  let release; const gate = new Promise((r) => { release = r; });
-  const p = h.submit('a@b.co', async () => { await gate; return { status: 200, ok: true, json: async () => ({ success: true }) }; });
-  await new Promise((r) => setImmediate(r));
-  assert.equal(h.els.btn.disabled, true);
-  assert.equal(h.els.btn.textContent, 'JOINING…');
-  release(); await p;
-  const rate = boot();
-  await rate.submit('a@b.co', async () => ({ status: 429, ok: false, json: async () => ({}) }));
-  assert.match(rate.els.err.textContent, /Too many tries\. Give it a minute/);
-  assert.equal(rate.els.btn.textContent, 'NOTIFY ME');
-  const bad = boot();
-  await bad.submit('a@b.co', async () => ({ status: 500, ok: false, json: async () => ({}) }));
-  assert.match(bad.els.err.textContent, /Couldn't join right now\. Try again, or email team@huntz\.ai\./);
-  assert.equal(bad.els.idle.hidden, false);
-  const dup = boot();
-  await dup.submit('a@b.co', async () => ({ status: 400, ok: false, json: async () => ({ message: 'Email already on list' }) }));
-  assert.equal(dup.els.sub.hidden, false);
-  const net = boot();
-  await net.submit('a@b.co', async () => { throw new Error('offline'); });
-  assert.match(net.els.err.textContent, /Couldn't join right now/);
-});
-
-test('notify form: a filled honeypot gets a fake success and no request', async () => {
-  const h = boot();
-  h.trap.value = 'bot';
-  await h.submit('a@b.co');
-  assert.equal(h.requests.length, 0);
-  assert.equal(h.els.sub.hidden, false);
+  assert.doesNotMatch(read('build/home.js'), /WAITLIST|userGroup|fetch\(|loops\.so/);
 });

@@ -277,7 +277,7 @@ test('hostname guard: PostHog starts on huntz.ai and www.huntz.ai only', () => {
   for (const hostname of ['huntz.ai', 'www.huntz.ai']) {
     const r = run(SHIPPED, { hostname });
     assert.ok(r.initArgs(), `${hostname}: initialised`);
-    assert.ok(r.handlers.click && r.handlers.submit, `${hostname}: listeners attached`);
+    assert.ok(r.handlers.click && !r.handlers.submit, `${hostname}: the click listener is attached, and no form is listened to`);
   }
   for (const hostname of ['localhost', '127.0.0.1', 'huntz-website-git-feat-x-huntz-inc.vercel.app', 'huntz.ai.evil.example',
     'evilhuntz.ai', 'api.huntz.ai', 'HUNTZ.AI.', '']) {
@@ -335,8 +335,8 @@ test('the script never identifies anyone and never reads what a visitor typed', 
   assert.doesNotMatch(SHIPPED, /onclick|on[a-z]+=["']/i, 'handlers are delegated listeners, not inline attributes');
   assert.doesNotMatch(SHIPPED, /\u2014|\u2013/, 'no em or en dashes');
   assert.equal(SHIPPED.split("addEventListener('click'").length - 1, 1, 'one delegated click listener');
-  assert.equal(SHIPPED.split("addEventListener('submit'").length - 1, 1, 'one delegated submit listener');
-  for (const n of ['website_cta_clicked', 'website_hunt_viewed', 'website_waitlist_submitted', 'website_contact_submitted']) {
+  assert.equal(SHIPPED.split("addEventListener('submit'").length - 1, 0, 'no submit listener: the home page has no email form any more');
+  for (const n of ['website_cta_clicked', 'website_hunt_viewed', 'website_contact_submitted']) {
     assert.equal(SHIPPED.split(`'${n}'`).length - 1, 1, `${n} is sent from exactly one place`);
   }
 });
@@ -386,13 +386,15 @@ function site() {
   const plate = mk('aside', { 'data-cta': '' });
   const plateFooter = mk('nav', { 'data-hz-footernav': '' }, plate);
   const STORE = 'https://apps.apple.com/app/id6802558635';
+  const PLAY = 'https://play.google.com/store/apps/details?id=ai.huntz.app';
   return {
     body,
     heroBadge: a(STORE, hero, { 'data-appstore-badge': '' }),
-    heroAndroid: a('#waitlist', hero, { 'data-android-link': '' }),
     navPill: a(STORE, nav),
     navLink: a('#mechanic', nav),
     finalBadge: a(STORE, cta),
+    finalPlay: a(PLAY, cta),
+    navPlay: a(PLAY, nav),
     huntCard: a('https://huntz.ai/hunt/07bfc657-8dba-4a48-9842-63ea34d0f5e3?code=7ZQK9M3H', hunts, { 'data-hunt-link': '' }),
     footerTerms: a('/terms', footer),
     footerHunts: a('#hunts', footer),
@@ -400,7 +402,7 @@ function site() {
     drawerFaq: a('/faq', drawer),
     headerPill: a(STORE, header, { 'data-hz-desknav': '' }),
     plateApp: a(STORE, plate),
-    plateAndroid: a('/#waitlist', plate),
+    plateWaitlist: a('/#waitlist', plate),
     plateFooterFaq: a('/faq', plateFooter),
     inCopyApp: a(STORE, mk('main')),
     inCopyLink: a('/faq', mk('p')),
@@ -436,34 +438,32 @@ test('download clicks: website_cta_clicked with cta, location and href, plus per
   }
 });
 
-test('the Android notify link records the same person properties under its own names', () => {
+test('Google Play links are the same download_app CTA, with the store in the href', () => {
   const s = site();
   const r = run(SHIPPED);
-  r.fire('click', s.heroAndroid);
-  r.fire('click', s.plateAndroid);
-  const [hero, plate] = r.calls();
-  assert.equal(hero.props.cta, 'android_notify');
-  assert.equal(hero.props.location, 'hero');
-  assert.equal(hero.props.href, '/#waitlist');
-  assert.deepEqual(hero.props.$set, { clicked_android_notify: true, last_android_notify_click_location: 'hero' });
-  assert.match(hero.props.$set_once.first_android_notify_click_at, ISO);
-  assert.equal(plate.props.location, 'plate');
-  assert.equal(plate.props.href, '/#waitlist');
+  r.fire('click', s.finalPlay);
+  r.fire('click', s.navPlay);
+  const [final, nav] = r.calls();
+  for (const [call, where] of [[final, 'final'], [nav, 'nav']]) {
+    assert.equal(call.name, 'website_cta_clicked');
+    assert.equal(call.props.cta, 'download_app');
+    assert.equal(call.props.location, where);
+    assert.equal(call.props.href, 'https://play.google.com/store/apps/details');
+    assert.deepEqual(call.props.$set, { clicked_download_app: true, last_download_app_click_location: where });
+  }
+  assert.doesNotMatch(JSON.stringify(r.calls()), /ai\.huntz\.app/, 'the query (the package id) is dropped like every other query');
 });
 
-test('before the App Store switch is on the same links are join_waitlist, with their own person properties', () => {
-  const src = read('build/analytics.js').replace(/^\/\*[\s\S]*?\*\/\n/, '')
-    .replace('__POSTHOG_TOKEN__', analytics.POSTHOG_PROJECT_TOKEN).replace('__WAITLIST_CTA__', 'join_waitlist').replace('__WAITLIST_FORM__', 'waitlist');
+test('the one remaining #waitlist link (the account-agnostic auth page\'s) is join_waitlist, with its own person properties', () => {
   const s = site();
-  const r = run(src);
-  r.fire('click', s.heroAndroid);
+  const r = run(SHIPPED);
+  r.fire('click', s.plateWaitlist);
   const [call] = r.calls();
   assert.equal(call.props.cta, 'join_waitlist');
-  assert.deepEqual(call.props.$set, { clicked_join_waitlist: true, last_join_waitlist_click_location: 'hero' });
+  assert.equal(call.props.href, '/#waitlist');
+  assert.deepEqual(call.props.$set, { clicked_join_waitlist: true, last_join_waitlist_click_location: 'plate' });
   assert.match(call.props.$set_once.first_join_waitlist_click_at, ISO);
-  const f = new El('form', {}, s.body); new El('input', { type: 'email' }, f);
-  r.fire('submit', f);
-  assert.deepEqual(r.calls()[1].props, { form: 'waitlist' });
+  assert.doesNotMatch(SHIPPED, /android_notify/);
 });
 
 test('Hunt cards, route links and footer links are tracked without person properties', () => {
@@ -502,24 +502,14 @@ test('a click on an element inside a link is attributed to the link', () => {
   assert.equal(r.calls()[0].props.cta, 'download_app');
 });
 
-test('the email form reports that it was submitted, never the address', () => {
+test('no email form is tracked any more: a submit sends nothing, and nothing mentions the address', () => {
   const s = site();
   const r = run(SHIPPED);
   const f = new El('form', {}, s.body);
   new El('input', { type: 'email', value: 'someone@example.com' }, f);
   r.fire('submit', f);
-  const [call] = r.calls();
-  assert.equal(call.name, 'website_waitlist_submitted');
-  assert.deepEqual(call.props, { form: 'android_notify' });
-  assert.doesNotMatch(JSON.stringify(call), /example\.com/);
-  // The contact form has no email-only trigger here: it is reported when it succeeds.
-  const contact = new El('form', { id: 'hz-contact' }, s.body);
-  new El('input', { type: 'email' }, contact);
-  r.fire('submit', contact);
-  assert.equal(r.calls().length, 1);
-  // A form without an email field is not a waitlist form.
-  r.fire('submit', new El('form', {}, s.body));
-  assert.equal(r.calls().length, 1);
+  assert.deepEqual(r.calls(), []);
+  assert.doesNotMatch(SHIPPED, /website_waitlist_submitted|type=email|type="email"/);
 });
 
 test('the contact form is reported when its success panel is revealed, not when it is attempted', () => {
@@ -560,10 +550,10 @@ test('a page whose analytics throw still behaves: a failing capture is swallowed
 
 // ---------------------------------------------------------- build wiring
 
-test('the build ties the waitlist wording to the App Store switch, and keeps the script out of the artifact', () => {
+test('the build fills the one waitlist placeholder, and keeps the script out of the artifact', () => {
   const py = read('build/assemble.py');
-  assert.match(py, /"__WAITLIST_CTA__", "android_notify" if APP_STORE_URL else "join_waitlist"/);
-  assert.match(py, /"__WAITLIST_FORM__", "android_notify" if APP_STORE_URL else "waitlist"/);
+  assert.match(py, /\.replace\("__WAITLIST_CTA__", "join_waitlist"\)/);
+  assert.doesNotMatch(py, /__WAITLIST_FORM__|android_notify/);
   // with_analytics is called for the public pages only.
   const calls = py.match(/with_analytics\(/g).length;
   assert.equal(calls, 1 /* def */ + 5 /* home, legal+content loops, blog article, blog index */);
@@ -579,9 +569,9 @@ test('README documents the events, the guards and the person properties', () => 
   const rest = readme.slice(start + 1);
   const end = rest.indexOf('\n## ', 5);
   const section = end > 0 ? rest.slice(0, end) : rest;
-  for (const needle of ['website_cta_clicked', 'website_hunt_viewed', 'website_waitlist_submitted', 'website_contact_submitted',
+  for (const needle of ['website_cta_clicked', 'website_hunt_viewed', 'website_contact_submitted',
     'huntz.ai', 'www.huntz.ai', 'Do Not Track', 'clicked_download_app', 'first_download_app_click_at', 'last_download_app_click_location',
-    'clicked_android_notify', 'clicked_join_waitlist', 'persistent', 'person']) {
+    'clicked_join_waitlist', 'Google Play', 'persistent', 'person']) {
     assert.ok(section.includes(needle), `README Analytics section lacks ${needle}`);
   }
   assert.doesNotMatch(section, /\u2014|\u2013/, 'no em or en dashes');

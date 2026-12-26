@@ -8,10 +8,8 @@ the template once, at build time, for the site's live state (App Store mode),
 so the shipped HTML is plain, final markup with no markers and no runtime.
 
 What stays dynamic after the render is small and handled by vanilla JS
-(build/home.js, inlined by assemble.py): the Android notify form's
-idle/busy/error/success states, the FAQ accordion, the challenge rail arrows
-and the scroll/motion effects. The form's three states are static elements
-marked data-hz="idle|sub|err" that the script shows and hides.
+(build/home.js, inlined by assemble.py): the FAQ accordion, the challenge rail
+arrows and the scroll/motion effects. The page carries no form.
 """
 import hashlib
 import html as htmllib
@@ -19,26 +17,21 @@ import re
 
 # Initial values of the runtime's renderVals() for the live (App Store) state.
 # Keep in sync with the Component class in the source (assemble.py patches it).
-def initial_state(app_store_url: str) -> dict:
-    assert app_store_url, "the pre-render only supports the live App Store state"
+def initial_state(app_store_url: str, play_store_url: str) -> dict:
+    assert app_store_url and play_store_url, "the pre-render only supports the live App Store state"
     phrases = ["STAKE IT", "PROVE IT DAILY", "100% BACK IF YOU FINISH", "QUITTERS PAY THE FINISHERS"]
     return {
         "appStoreMode": True,
         "appStoreUrl": app_store_url,
+        "playStoreUrl": play_store_url,
         "appStoreLabel": "Download app",
         "ticker": phrases * 12,
         "proofCells": [{"done": d not in (12, 30), "grace": d == 12, "full": d == 30} for d in range(1, 31)],
         "phoneCells": [{"done": d <= 12 and d != 8, "grace": d == 8, "today": d == 13,
                         "ghost": 13 < d < 30, "tally": d == 30} for d in range(1, 31)],
-        "notifyBtn": "NOTIFY ME",
         "interest": "", "err1": "",
         "pick0": None, "pick1": None, "pick2": None, "pick3": None, "pick4": None,
     }
-
-# sc-if values that change in the browser: rendered once and toggled by
-# build/home.js through the data-hz attribute and `hidden`.
-DYNAMIC = {"heroIdle": ("idle", True), "sub1": ("sub", False), "err1": ("err", False)}
-EMPTY_TEXT = {"err1": ""}
 
 CTRL = re.compile(r"<(/?)sc-(if|for)\b([^>]*)>")
 EXPR = re.compile(r"\{\{\s*([^{}]+?)\s*\}\}")
@@ -104,15 +97,7 @@ def _render(nodes, ctx: dict) -> str:
             out.append(_text(node[1], ctx))
         elif node[0] == "if":
             expr = EXPR.fullmatch(_attr(node[1], "value").strip()).group(1)
-            name = expr.lstrip("!").strip()
-            if name in DYNAMIC and not expr.startswith("!"):
-                role, initial = DYNAMIC[name]
-                inner = _render(node[2], ctx).strip()
-                m = re.match(r"<(\w+)", inner)
-                assert m, f"dynamic sc-if {name} must hold one element"
-                mark = f' data-hz="{role}"' + ("" if initial else " hidden")
-                out.append(inner[:m.end()] + mark + inner[m.end():])
-            elif _lookup(ctx, expr):
+            if _lookup(ctx, expr):
                 out.append(_render(node[2], ctx))
         else:
             lst = _lookup(ctx, EXPR.fullmatch(_attr(node[1], "list").strip()).group(1))
@@ -150,11 +135,11 @@ def convert_pseudo(markup: str, rules: dict) -> str:
     return re.sub(r"<\w+(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", one, markup)
 
 
-def to_static(home: str, app_store_url: str, home_js: str, extra=()):
+def to_static(home: str, app_store_url: str, play_store_url: str, home_js: str, extra=()):
     """Return (static_html, converted_extra). `home` is the fully assembled template page;
     `extra` are other fragments (the Hunt card template) whose style-hover is converted to
     the same shared classes so the page stylesheet covers them."""
-    state = initial_state(app_store_url)
+    state = initial_state(app_store_url, play_store_url)
     m = re.search(r"<x-dc>\s*<helmet>(.*?)</helmet>(.*?)</x-dc>\s*<script type=\"text/x-dc\".*?</script>", home, re.S)
     assert m, "the x-dc template block was not found"
     helmet, template = m.group(1), m.group(2)
@@ -165,7 +150,6 @@ def to_static(home: str, app_store_url: str, home_js: str, extra=()):
     template = re.sub(r'\s+disabled="\{\{ busy1 \}\}"', "", template)
     template = re.sub(r'\sonClick="\{\{ toggle(\d) \}\}"', r' data-faq-toggle="\1"', template)
     template = re.sub(r'\sonKeyDown="\{\{ faqkey(\d) \}\}"', r' data-faq-key="\1"', template)
-    template = re.sub(r'\sonSubmit="\{\{ submitHero \}\}"', " data-hz-form", template)
     template = re.sub(r'\sonClick="\{\{ chPrev \}\}"', "", template)   # wired by id (ch-prev / ch-next)
     template = re.sub(r'\sonClick="\{\{ chNext \}\}"', "", template)
     body = _render(_parse(template), state)
@@ -174,5 +158,5 @@ def to_static(home: str, app_store_url: str, home_js: str, extra=()):
     body = convert_pseudo(body, rules)
     extra_out = [convert_pseudo(x, rules) for x in extra]
     out = home[:m.start()] + body + "\n<script>" + home_js + "</script>" + home[m.end():]
-    out = out.replace("</head>", "<style>" + css + "[data-hz][hidden]{display:none !important}\n" + "".join(rules[k] + "\n" for k in rules) + "</style>\n</head>", 1)
+    out = out.replace("</head>", "<style>" + css + "".join(rules[k] + "\n" for k in rules) + "</style>\n</head>", 1)
     return out, extra_out
