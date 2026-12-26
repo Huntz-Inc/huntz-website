@@ -80,6 +80,7 @@ const crypto = require('node:crypto');
 
 const ROOT = path.join(__dirname, '..');
 const APP_STORE_URL = 'https://apps.apple.com/app/id6802558635';
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=ai.huntz.app';
 
 /** Every public page that embeds the shared chrome (drawer, nav pill, closing block). */
 const SHARED_CHROME_PAGES = [
@@ -523,9 +524,9 @@ assert.ok(drawerStart !== -1 && drawerEnd !== -1 && drawerStart < drawerEnd,
 const drawerSrc = assemblePy.slice(drawerStart, drawerEnd);
 
 test('live: build/assemble.py\'s drawer() carries the Apple mark and reads "Download app" once APP_STORE_URL is set', () => {
-  assert.match(drawerSrc, /if APP_STORE_URL and app_store:/,
-    'drawer() has no APP_STORE_URL conditional (guarded by its own app_store opt-out)');
-  const liveBranch = drawerSrc.slice(drawerSrc.indexOf('if APP_STORE_URL and app_store:'), drawerSrc.indexOf('else:'));
+  assert.match(drawerSrc, /if APP_STORE_URL:/, 'drawer() has no APP_STORE_URL conditional');
+  assert.doesNotMatch(drawerSrc, /app_store\s*[:=]|and app_store/, 'drawer() has no per-page opt-out any more (2026-12-26)');
+  const liveBranch = drawerSrc.slice(drawerSrc.indexOf('if APP_STORE_URL:'), drawerSrc.indexOf('else:'));
   assert.match(liveBranch, /apple_mark\(18\)/, 'drawer() live branch should use the shared 18px Apple mark');
   assert.match(liveBranch, /gap:10px/, 'drawer() live branch should use a 10px icon-to-label gap');
   assert.match(liveBranch, /Download app/, 'drawer() live branch does not read "Download app"');
@@ -533,22 +534,26 @@ test('live: build/assemble.py\'s drawer() carries the Apple mark and reads "Down
   assert.doesNotMatch(liveBranch, /JOIN THE WAITLIST/);
 });
 
-// auth/callback.html (account-agnostic, no App Store claims) embeds this same
-// shared drawer but must never show the App Store link, regardless of the
-// site-wide switch: its own build/check.py rule forbids it outright. With
-// APP_STORE_URL live, a regression here is visible on the committed page
-// itself, so both the call site and its output are checked. (The /hunt
-// fallback opted out the same way until launch day; see its own test in the
-// launch-leftovers section below.)
-test('drawer() call site: auth/callback.html opts out of the App Store link (app_store=False)', () => {
-  assert.match(assemblePy, /drawer\("\/auth\/callback",\s*"[^"]*",\s*app_store=False\)/,
-    'build/assemble.py: drawer("/auth/callback", ...) should pass app_store=False');
+// auth/callback.html used to opt out of the App Store link (drawer(...,
+// app_store=False)) and kept a "JOIN THE WAITLIST" pill and drawer link. Since
+// Huntz is on both stores (2026-12-26) it follows the switch like every other
+// page: the shared "Download app" pill and drawer link, which the Android
+// routine in NAV_JS points at Google Play. The home page has no waitlist form
+// any more, so the old /#waitlist anchor went nowhere. Its body copy stays
+// account-agnostic: the visible text never says "App Store" and never claims a
+// sign-in happened.
+test('drawer() call site: auth/callback.html follows the store switch (no app_store opt-out, no waitlist link)', () => {
+  assert.match(assemblePy, /drawer\("\/auth\/callback", "\/#waitlist"\)/,
+    'build/assemble.py: drawer("/auth/callback", ...) should carry no opt-out argument');
+  assert.doesNotMatch(assemblePy, /app_store=False/);
   const t = fs.readFileSync(path.join(ROOT, 'auth/callback.html'), 'utf8');
   const d = drawerOf(t);
-  assert.match(d, /<a href="\/#waitlist"[^>]*>JOIN THE WAITLIST<\/a>/, 'drawer waitlist link missing');
-  assert.doesNotMatch(d, /Download app/, 'drawer claims App Store availability');
-  assert.doesNotMatch(t, /apps\.apple\.com/, 'App Store URL leaked in');
-  assert.doesNotMatch(t, APPLE_MARK_RE, 'Apple mark leaked in');
+  assert.match(d, DRAWER_LIVE_LINK_RE, 'drawer Download app link missing or changed');
+  assert.match(t, NAV_PILL_LIVE_RE, 'nav pill missing or changed');
+  assert.doesNotMatch(t, /\/#waitlist|JOIN THE WAITLIST/, 'a waitlist link is back');
+  assert.equal((t.match(new RegExp(APPLE_MARK_RE.source, 'g')) || []).length, 2, 'Apple mark: nav pill and drawer only');
+  const visible = t.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]*>/g, ' ');
+  assert.doesNotMatch(visible, /App Store/, 'the visible copy never names the App Store');
   // Its own copy never claims the app is unavailable either: every branch
   // sends the reader to the app they already have.
   for (const stale of [/limited beta/i, /publicly available/i, /coming soon/i, /not yet available/i]) {
@@ -556,8 +561,8 @@ test('drawer() call site: auth/callback.html opts out of the App Store link (app
   }
 });
 
-// With the shared switch on, only the opt-out page above still renders this
-// branch; its source is pinned here so it stays exactly as it was.
+// With the shared switch on no page renders this branch; its source is pinned
+// here so it stays exactly as it was.
 test('default: build/assemble.py\'s drawer() default branch stays plain "JOIN THE WAITLIST" with no Apple mark', () => {
   assert.match(drawerSrc, /\belse:/, 'drawer() has no default-branch else clause');
   // Sliced up to the function's own return statement, not to the end of
@@ -825,8 +830,13 @@ test('the hero eyebrow separates HUNTZ from the brand line with a colon, and no 
 // the served bytes. build/check.py enforces the same, deliberately inverted
 // from its pre-launch rule.
 const HUNT_STORE_BTN_RE = new RegExp(
-  `<a href="${escapeRe(APP_STORE_URL)}" style="display:inline-flex;align-items:center;gap:10px;margin-top:22px;border-radius:999px;[^>]*>`
+  `<a href="${escapeRe(APP_STORE_URL)}" style="display:inline-flex;align-items:center;gap:10px;border-radius:999px;[^>]*>`
   + '<svg aria-hidden="true" viewBox="0 0 384 512" width="18px" height="18px"[^>]*>[\\s\\S]*?<\\/svg><span>Get Huntz on the App Store<\\/span><\\/a>');
+// Since Huntz reached Google Play (2026-12-26) the page carries a second,
+// labelled pill beside it, in a wrapper that owns the 22px top margin.
+const HUNT_PLAY_BTN_RE = new RegExp(
+  `<a href="${escapeRe(PLAY_URL)}" style="display:inline-flex;align-items:center;gap:10px;border-radius:999px;[^>]*>`
+  + '<svg aria-hidden="true" viewBox="0 0 24 24" width="18px" height="18px"[^>]*>[\\s\\S]*?<\\/svg><span>Get Huntz on Google Play<\\/span><\\/a>');
 
 test('live: api/_lib/hunt-fallback.html sends the recipient to the App Store (drawer, nav pill and its own button) with no pre-launch copy left', () => {
   assert.match(assemblePy, /drawer\("\/hunt",\s*"[^"]*"\)/, 'build/assemble.py: drawer("/hunt", ...) should follow the shared switch');
@@ -834,10 +844,17 @@ test('live: api/_lib/hunt-fallback.html sends the recipient to the App Store (dr
   assert.match(drawerOf(t), DRAWER_LIVE_LINK_RE, 'drawer App Store link missing or changed');
   assert.match(t, NAV_PILL_LIVE_RE, 'desktop nav pill missing or changed');
   assert.match(t, HUNT_STORE_BTN_RE, 'store button missing or changed');
+  assert.match(t, HUNT_PLAY_BTN_RE, 'Google Play button missing or changed');
+  assert.match(t, /<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">\s*<a href="https:\/\/apps\.apple\.com[^>]*>[\s\S]*?<\/a>\s*<a href="https:\/\/play\.google\.com[^>]*>[\s\S]*?<\/a>\s*<\/div>/,
+    'the two pills share one wrapper, App Store first');
+  assert.equal((t.match(new RegExp(`href="${escapeRe(PLAY_URL)}"`, 'g')) || []).length, 1, 'the Play URL is linked once: the nav pill and drawer stay App Store links, rewritten client-side by the Android routine (whose string is the only other mention)');
+  assert.equal((t.match(new RegExp(escapeRe(PLAY_URL), 'g')) || []).length, 2, 'the button and the routine');
   assert.equal((t.match(new RegExp(escapeRe(APP_STORE_URL), 'g')) || []).length, 3, 'nav pill, drawer and the button: exactly three store links');
   assert.equal((t.match(new RegExp(APPLE_MARK_RE.source, 'g')) || []).length, 3);
   assert.match(t, /open the original invitation again/, 'the reopen instruction must survive');
-  assert.match(t, /<meta name="description" content="This Hunt invitation opens in the Huntz app\. Get Huntz on the App Store, then open your invitation again on your iPhone to see the Hunt and join\.">/);
+  assert.match(t, /<meta name="description" content="This Hunt invitation opens in the Huntz app\. Get Huntz on the App Store or Google Play, then open your invitation again on your phone to see the Hunt and join\.">/);
+  assert.match(t, /on your phone/);
+  assert.doesNotMatch(t, /on your iPhone/);
   for (const stale of [/limited beta/i, /waitlist/i, /publicly available/i, /TestFlight/i, /&#8212;/, /—/]) {
     assert.doesNotMatch(t, stale, `hunt-fallback.html still carries ${stale}`);
   }
@@ -846,6 +863,10 @@ test('live: api/_lib/hunt-fallback.html sends the recipient to the App Store (dr
   assert.doesNotMatch(js, /limited beta/i);
   assert.doesNotMatch(js, /waitlist/i);
   assert.match(js, /Get Huntz on the App Store/);
+  assert.ok(js.includes(PLAY_URL), 'api/hunt.js\'s last-resort copy links Google Play too');
+  const hard = js.slice(js.indexOf('const HARD_FALLBACK_HTML'), js.indexOf('let cachedFallbackHtml'));
+  assert.doesNotMatch(hard, /on your iPhone/);
+  assert.equal((hard.match(/on the App Store or Google Play, then open your invitation again on your phone/g) || []).length, 2, 'both meta tags');
 });
 
 // -------------------------------------------------------------- meta tag

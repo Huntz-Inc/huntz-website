@@ -118,7 +118,7 @@ test('the only Content-Security-Policy headers belong to pages that run no analy
 
 test('the markup the script keys on exists on the pages it runs on', () => {
   const homeHtml = read('index.html');
-  for (const needle of ['id="hz-nav"', 'id="hz-hero"', 'id="hunts"', 'id="cta"', '<footer', 'aria-modal="true"', 'data-hunt-link', 'data-appstore-badge']) {
+  for (const needle of ['id="hz-nav"', 'id="hz-hero"', 'id="hunts"', 'id="cta"', '<footer', 'aria-modal="true"', 'data-hunt-link', 'data-appstore-badge', 'data-playstore-badge']) {
     assert.ok(homeHtml.includes(needle), `index.html lacks ${needle}`);
   }
   for (const rel of ['about.html', 'faq.html', 'contact.html', 'how-it-works.html']) {
@@ -393,6 +393,7 @@ function site() {
     navPill: a(STORE, nav),
     navLink: a('#mechanic', nav),
     finalBadge: a(STORE, cta),
+    heroPlay: a(PLAY, hero, { 'data-playstore-badge': '' }),
     finalPlay: a(PLAY, cta),
     navPlay: a(PLAY, nav),
     huntCard: a('https://huntz.ai/hunt/07bfc657-8dba-4a48-9842-63ea34d0f5e3?code=7ZQK9M3H', hunts, { 'data-hunt-link': '' }),
@@ -443,8 +444,9 @@ test('Google Play links are the same download_app CTA, with the store in the hre
   const r = run(SHIPPED);
   r.fire('click', s.finalPlay);
   r.fire('click', s.navPlay);
-  const [final, nav] = r.calls();
-  for (const [call, where] of [[final, 'final'], [nav, 'nav']]) {
+  r.fire('click', s.heroPlay);
+  const [final, nav, hero] = r.calls();
+  for (const [call, where] of [[final, 'final'], [nav, 'nav'], [hero, 'hero']]) {
     assert.equal(call.name, 'website_cta_clicked');
     assert.equal(call.props.cta, 'download_app');
     assert.equal(call.props.location, where);
@@ -454,7 +456,7 @@ test('Google Play links are the same download_app CTA, with the store in the hre
   assert.doesNotMatch(JSON.stringify(r.calls()), /ai\.huntz\.app/, 'the query (the package id) is dropped like every other query');
 });
 
-test('the one remaining #waitlist link (the account-agnostic auth page\'s) is join_waitlist, with its own person properties', () => {
+test('a #waitlist link, should one ever return, is still join_waitlist with its own person properties (no served page carries one since 2026-12-26)', () => {
   const s = site();
   const r = run(SHIPPED);
   r.fire('click', s.plateWaitlist);

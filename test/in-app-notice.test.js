@@ -118,7 +118,10 @@ test('pages: no committed page has an App Store link without the script (a new p
   });
   const all = walk('.').map((rel) => rel.replace(/^\.\//, ''));
   const withLink = all.filter((rel) => read(rel).includes(STORE_URL));
-  assert.deepEqual(withLink.sort(), [...CARRIERS].sort());
+  // /auth/callback links the store through the shared nav pill and drawer since
+  // 2026-12-26 but is reached from email, never from a creator's post, so it is
+  // the one deliberate page with a store link and no notice script.
+  assert.deepEqual(withLink.sort(), [...CARRIERS, 'auth/callback.html'].sort());
 });
 
 test('pages: the script sits after the menu controller on every page, so the sheet has closed itself before a tap is answered', () => {
@@ -655,10 +658,10 @@ test('source: build/in-app-notice.js is what was inlined (minus its header comme
   }
 });
 
-test('source: build/assemble.py puts the script on the pages with App Store buttons and not on /auth/callback', () => {
+test('source: build/assemble.py puts the script on the pages with App Store buttons, but not on /auth/callback, which is reached from email and not from a creator\'s post', () => {
   const py = read('build/assemble.py');
   assert.match(py, /IN_APP_JS = "<script>\\n" \+ _IN_APP_BODY/);
   assert.equal((py.match(/NAV_JS \+ "\\n" \+ IN_APP_JS\)/g) || []).length, 4, 'content, article, blog index, hunt');
   assert.match(py, /NAV_JS \+ "\\n" \+ IN_APP_JS \+ "\\n<\/body>"/, 'home');
-  assert.match(py, /drawer\("\/auth\/callback", "\/#waitlist", app_store=False\)[\s\S]{0,200}\.replace\("\{\{NAV_JS\}\}", NAV_JS\)\)/);
+  assert.match(py, /drawer\("\/auth\/callback", "\/#waitlist"\)[\s\S]{0,200}\.replace\("\{\{NAV_JS\}\}", NAV_JS\)\)/);
 });

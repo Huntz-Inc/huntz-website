@@ -98,9 +98,10 @@ test('the Android notify form is gone: no email field, no honeypot, no endpoint,
   assert.match(home, /<\/section>\n\n<footer data-screen-label="Footer"/);
 });
 
-test('the hero keeps Apple\'s badge and loses the "Not on iPhone" link', () => {
+test('the hero carries Apple\'s badge and Google\'s side by side, and has no "Not on iPhone" link', () => {
   const hero = home.slice(home.indexOf('<section id="hz-hero"'), home.indexOf('id="hz-phone"'));
   assert.equal((hero.match(/data-appstore-badge/g) || []).length, 1);
+  assert.equal((hero.match(/data-playstore-badge/g) || []).length, 1);
   assert.doesNotMatch(hero, /Not on iPhone|Get notified|href="#waitlist"/);
 });
 
@@ -178,11 +179,21 @@ test('Android routine: iPhone, Mac and Windows user agents keep the App Store li
   ]) assert.deepEqual(run(ua), [APP, APP], ua);
 });
 
-test('Android routine: every page that carries NAV_JS carries the routine once (the auth page has no marked button, so it rewrites nothing)', () => {
+test('Android routine: every page that carries NAV_JS carries the routine once (the auth page carries the marked nav pill and drawer link since 2026-12-26)', () => {
   for (const rel of ['index.html', 'about.html', 'faq.html', 'blog.html', 'blog/huntz-vs-stepbet.html', 'press.html', 'auth/callback.html', 'api/_lib/hunt-fallback.html']) {
     const t = read(rel);
     assert.equal((t.match(/querySelectorAll\('a\[data-store-link\]'\)/g) || []).length, 1, rel);
   }
+});
+
+test('auth/callback.html: the Android routine rewrites its nav pill and drawer link to Google Play, and the page carries exactly those two marked buttons', () => {
+  const t = read('auth/callback.html');
+  assert.equal((t.match(/data-store-link=""/g) || []).length, 2, 'nav pill and drawer link');
+  const routine = [...t.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).filter((s) => s.includes('a[data-store-link]'));
+  assert.equal(routine.length, 1);
+  const ua = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36';
+  assert.deepEqual(run(ua, routine[0]), [PLAY, PLAY]);
+  assert.deepEqual(run('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148', routine[0]), [APP, APP]);
 });
 
 test('the other store links keep their label and their App Store href in the HTML (no JavaScript, no change)', () => {
