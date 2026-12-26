@@ -220,10 +220,6 @@ cropping, nothing animated on the badge itself.
   and Apple want about 12px); on phones 14 + 10.8 - 11 = 13.8px against 11px;
   stacked, the 4px row gap plus Google's own top margin gives 15.8px.
   `test/play-badge.test.js` pins all of this from the page's own CSS.
-- **Credit lines.** Both badge licences ask for a trademark credit, so the home
-  footer's bottom row carries a second small-print line: "Apple, the Apple logo
-  and App Store are trademarks of Apple Inc. Google Play and the Google Play
-  logo are trademarks of Google LLC."
 
 The mobile hamburger drawer's own link (`build/assemble.py`'s `drawer()`,
 static markup shared with every other page, outside `index.html`'s reactive

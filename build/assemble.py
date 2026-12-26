@@ -966,18 +966,6 @@ PLAY_BADGE_CSS = (
     "[data-playstore-badge] img{height:66px}}\n")
 html = html.replace(old, old + PLAY_BADGE_CSS)
 
-# Both badge licences ask for a trademark credit (Apple's marketing guidelines
-# for the App Store badge, Google's for the Google Play badge), so the home
-# footer's bottom row carries them as a second small-print line under the
-# (c) line (2026-12-26): same 11px muted type, full width of the row.
-STORE_CREDIT = ("Apple, the Apple logo and App Store are trademarks of Apple Inc. "
-                "Google Play and the Google Play logo are trademarks of Google LLC.")
-old = "Not a bank, not a bookmaker</span>\n"
-assert html.count(old) == 1, "footer (c) row not found (badge credit anchor)"
-html = html.replace(old, old +
-    "      <span data-store-credit=\"\" style=\"flex:1 1 100%;font:500 11px 'Figtree',Arial,Helvetica,sans-serif;"
-    "letter-spacing:.06em;color:#6E6759\">" + STORE_CREDIT + "</span>\n")
-
 # Below 641px the bar is logo + menu button: the three section anchors were
 # already hidden by (I-4b), and the CTA moves into the sheet. The second
 # selector is the App Store switch above: CSS can't read the JS field, so it

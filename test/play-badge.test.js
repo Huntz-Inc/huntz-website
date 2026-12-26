@@ -192,21 +192,3 @@ test('badge clear space: side by side and stacked, every gap is at least a quart
   assert.ok(Math.abs(n.columnGap + (72 * 41) / 250 - 12 - 13.8) < 0.05, 'the 13.8px of the generator comment');
   assert.match(HERO, /<p style="margin: 0 0 34px;/, 'the sub above the row ends 34px away');
 });
-
-// ------------------------------------------------------------- trademark credit
-
-test('footer: both store trademark credit lines are present once each, in the bottom row', () => {
-  const footer = between('<footer', '</footer>');
-  for (const line of [
-    'Apple, the Apple logo and App Store are trademarks of Apple Inc.',
-    'Google Play and the Google Play logo are trademarks of Google LLC.',
-  ]) {
-    assert.equal(html.split(line).length - 1, 1, line);
-    assert.ok(footer.includes(line), `${line} is in the footer`);
-  }
-  const credit = footer.match(/<span data-store-credit="" style="([^"]*)">([^<]*)<\/span>/);
-  assert.ok(credit, 'the credit span');
-  assert.match(credit[1], /font:500 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:\.06em;color:#6E6759/);
-  assert.match(credit[1], /flex:1 1 100%/, 'full width under the (c) line');
-  assert.ok(footer.indexOf('Not a bank, not a bookmaker') < footer.indexOf('data-store-credit'));
-});

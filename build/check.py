@@ -255,9 +255,6 @@ else:
             fail(f"/: the Google Play badge is {visible:.1f}px high on {label}, under Google's 28px minimum")
         if visible < apple_px:
             fail(f"/: the Google Play badge ({visible:.1f}px) is smaller than Apple's ({apple_px}px) on {label}")
-if home.count("Apple, the Apple logo and App Store are trademarks of Apple Inc.") != 1 or \
-   home.count("Google Play and the Google Play logo are trademarks of Google LLC.") != 1:
-    fail("/: the footer must carry both store trademark credit lines once")
 # The Play listing URL on the home page, by where each one is: the hero badge,
 # the closing section's pill, the JSON-LD sameAs and the Android routine's string.
 if home.count(PLAY_STORE_URL) != 4:
