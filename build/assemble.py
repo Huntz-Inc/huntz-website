@@ -541,18 +541,17 @@ def header_nav(current: str) -> str:
     return "\n    ".join(out)
 
 
-def drawer(current: str, waitlist_href: str, *, app_store: bool = True) -> str:
+def drawer(current: str, waitlist_href: str) -> str:
     """Full-height sheet: every route plus the waitlist action, one tap each.
     The waitlist/App Store choice is the module-level APP_STORE_URL switch
     (defined with the rest of the App Store launch switch patch, in 2f below),
     so this one shared function renders the right thing on every page from a
     single build-time constant, with no parameter threaded through most call
-    sites. app_store=False overrides that for the one route that must never
-    claim App Store availability regardless of the site-wide switch
-    (auth/callback.html's account-agnostic copy - see its own build/check.py
-    rule): it keeps this link reading "JOIN THE WAITLIST" even once
-    APP_STORE_URL is live. The /hunt fallback opted out the same way until
-    the app launched (2026-10-09); it follows the switch now."""
+    sites. There used to be a per-call opt-out keyword for /auth/callback
+    (whose copy stays account-agnostic, see its own build/check.py rule) and
+    the /hunt fallback opted out the same way until the app launched
+    (2026-10-09); the auth page kept its "JOIN THE WAITLIST" link until Huntz
+    was on both stores (2026-12-26). Now every page follows the switch."""
     links = []
     for href, _label, head_label, _in_head, _wide in ROUTES:
         on = href == current
@@ -562,7 +561,7 @@ def drawer(current: str, waitlist_href: str, *, app_store: bool = True) -> str:
                     if on else f"padding-left:0;color:{INK}"))
         links.append(f'<a href="{href}" data-hz-drawerlink{_cur(href, current)} '
                      f'style="{style}">{head_label}</a>')
-    if APP_STORE_URL and app_store:
+    if APP_STORE_URL:
         cta = (f'<a href="{APP_STORE_URL}" data-store-link="" style="display:flex;align-items:center;justify-content:center;'
                f'gap:10px;min-height:52px;margin-top:20px;background:{CLAY};color:{CREAM};font:700 12px {SANS};'
                f'letter-spacing:.12em;text-decoration:none">{apple_mark(18)}<span>Download app</span></a>')
@@ -903,6 +902,70 @@ old = "#ch-rail{overscroll-behavior-x:contain}\n"
 assert html.count(old) == 1, "rail style rule not found (badge CSS anchor)"
 html = html.replace(old, old + APP_STORE_BADGE_CSS)
 
+# Google's official "Get it on Google Play" badge, English, beside Apple's in
+# the hero (2026-12-26, the day Huntz went live on Google Play). Like Apple's
+# it is Google's artwork used unaltered as a referenced file: never inlined,
+# recoloured, filtered, faded, cropped, animated or given a hover state.
+#
+# Source: Google's badge generator, https://play.google.com/intl/en_us/badges/,
+# now forwards to the Partner Marketing Hub page
+# https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/
+# whose downloadable asset pack sits behind a form. The generator's own embed
+# snippet serves
+#   https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png
+# which is exactly this file, fetched 2026-12-26 (SHA-256 pinned below, so the
+# build stops if it is ever edited). It is a 646 x 250 px PNG, 8-bit palette
+# (colour type 3) with a tRNS chunk (chunks IHDR, PLTE, tRNS, IDAT, IEND). The
+# badge artwork itself is 564 x 168 px starting at (41, 41): the file carries a
+# 41px transparent margin on every side, which is Google's own clear space of a
+# quarter of the badge height baked in (41 / 168 = 0.244).
+#
+# What Google's rules (the Badges section of that page) ask for, and where met:
+#   - "The badge height must be a minimum of 28px" (digital): the visible badge
+#     is 72 * 168 / 250 = 48.4px high on desktop and 66 * 168 / 250 = 44.4px at
+#     640px and below, far above 28;
+#   - "When placing the Google Play badge with other application store badges,
+#     make sure the Google Play badge is the same size or larger than the
+#     other badges": 48.4px against Apple's 48px, 44.4px against Apple's 44px;
+#   - clear space of one quarter of the badge height: at 72px the image's own
+#     transparent margin is 72 * 41 / 250 = 11.8px (10.8px at 66px). Side by
+#     side the visible gap between the two badges is the 14px column gap plus
+#     Google's 11.8px margin minus the 12px negative left margin below =
+#     13.8px (Apple wants 12px, a quarter of 48; Google 12.1px); on phones
+#     14 + 10.8 - 11 = 13.8px against the 11px needed. Stacked, the 4px row
+#     gap plus Google's own top margin gives 15.8px;
+#   - "Don't change the badge color", "Don't remove or rearrange badge
+#     elements, or otherwise adjust the badge in any way", "Don't alter the
+#     scale of the wordmark or icon": the image is only ever scaled
+#     proportionally (height set, width auto), nothing recolours it.
+# The negative left margin cancels the file's own transparent margin so that
+# when the row wraps on a narrow phone Google's visible left edge lines up with
+# Apple's. outline-offset pulls the site's focus ring (a:focus-visible, 2px
+# outline, offset 3px) in to roughly the visible badge instead of the
+# transparent margin around it.
+#
+# Section 4 serves the file from assets/ under a content-hashed name, like the
+# Apple badge, so the one-year immutable cache is safe.
+PLAY_BADGE_SRC = SRC / "google-play-badge-en.png"
+PLAY_BADGE_SHA256 = "f72611e2df8e88204009fd896d05d5e8e83c77009c63943bbffa169559934849"
+PLAY_BADGE_BYTES = PLAY_BADGE_SRC.read_bytes()
+assert hashlib.sha256(PLAY_BADGE_BYTES).hexdigest() == PLAY_BADGE_SHA256, (
+    "build/source/google-play-badge-en.png is not the badge Google supplied (SHA-256 pin)")
+PLAY_BADGE_HREF = f"/assets/google-play-badge.{PLAY_BADGE_SHA256[:8]}.png"
+PLAY_BADGE_ALT = "Get it on Google Play"
+# 186 x 72 is the file's 646:250 shape at the desktop height; the CSS sets the
+# displayed height and lets the width follow.
+PLAY_BADGE_LINK = (
+    '<a href="{{ playStoreUrl }}" data-playstore-badge="" '
+    f'aria-label="{PLAY_BADGE_ALT}">'
+    f'<img src="{PLAY_BADGE_HREF}" alt="{PLAY_BADGE_ALT}" width="186" height="72"></a>')
+PLAY_BADGE_CSS = (
+    "[data-playstore-badge]{display:inline-block;line-height:0;margin-left:-12px;outline-offset:-9px}\n"
+    "[data-playstore-badge] img{display:block;height:72px;width:auto}\n"
+    "@media (max-width:640px){[data-playstore-badge]{margin-left:-11px}"
+    "[data-playstore-badge] img{height:66px}}\n")
+html = html.replace(old, old + PLAY_BADGE_CSS)
+
 # Below 641px the bar is logo + menu button: the three section anchors were
 # already hidden by (I-4b), and the CTA moves into the sheet. The second
 # selector is the App Store switch above: CSS can't read the JS field, so it
@@ -976,14 +1039,18 @@ html = html.replace(old,
 old = ('<div id="waitlist" style="animation:hzRise .7s ease .74s both;scroll-margin-top:110px">\n        <sc-if value="{{ heroIdle }}" hint-placeholder-val="{{ true }}">\n          <form onSubmit="{{ submitHero }}" style="display:flex;flex-wrap:wrap;gap:10px;max-width:520px">\n            <input type="email" required="" aria-label="Email address" placeholder="you@email.com" style="flex: 1 1 220px; padding: 15px 16px; border: 1.5px solid #16130E; background: transparent; font: 500 14px \'Figtree\',Arial,Helvetica,sans-serif; color: #16130E; outline: none; border-radius: 0; font-family:\'Figtree\',Arial,Helvetica,sans-serif; transition: border-color .25s ease" style-focus="border-color:#C24E1F">\n            <button type="submit" disabled="{{ busy1 }}" style="padding: 15px 24px; background: #C24E1F; border: 1.5px solid #C24E1F; color: #F3EFE7; font: 700 12px \'Figtree\',Arial,Helvetica,sans-serif; letter-spacing: .12em; cursor: pointer; border-radius: 0; font-family:\'Figtree\',Arial,Helvetica,sans-serif; transition: background .25s ease, border-color .25s ease, transform .12s ease" style-hover="background:#16130E;border-color:#16130E" style-active="transform:translateY(2px)">{{ heroBtn }}</button>\n            <sc-if value="{{ err1 }}"><div style="flex:1 1 100%;font:600 11.5px \'Figtree\',Arial,Helvetica,sans-serif;letter-spacing:.04em;color:#C24E1F">{{ err1 }}</div></sc-if>\n          </form>\n        </sc-if>\n        <sc-if value="{{ sub1 }}" hint-placeholder-val="{{ false }}">\n          <div style="display:inline-block;border:2px solid #C24E1F;color:#C24E1F;padding:15px 22px;font:700 12px \'Figtree\',Arial,Helvetica,sans-serif;letter-spacing:.1em;animation:hzStamp .55s cubic-bezier(.2,1.6,.4,1) both">YOU\'RE IN. WE\'LL EMAIL YOU WHEN WE LAUNCH.</div>\n        </sc-if>\n      </div>\n      <div style="margin-top: 20px; font: 500 11px \'Figtree\',Arial,Helvetica,sans-serif; letter-spacing: .1em; color: #6E6759; animation: hzRise .7s ease .84s both; font-family:\'Figtree\',Arial,Helvetica,sans-serif">NO SPAM. ONE EMAIL WHEN WE LAUNCH.</div>')
 assert html.count(old) == 1, "hero waitlist block not found"
 # The block's own entrance (one rise, like every other hero element) is the
-# page's, not the badge's: the badge has no motion of its own.
+# page's, not the badges': the badges have no motion of their own.
 #
-# Under it there used to be a small "Not on iPhone? Get notified for Android"
-# text link; it went when Huntz reached Google Play (2026-12-26). The store
-# buttons for Android are in the closing section (AS-3).
+# Two badges sit in one flex row, Apple's first and Google's beside it
+# (2026-12-26): wrapping on a narrow phone puts Google's under Apple's, with
+# the clear-space arithmetic in the Google block above. Under the row there
+# used to be a small "Not on iPhone? Get notified for Android" text link; it
+# went when Huntz reached Google Play. The closing section (AS-3) carries the
+# labelled store pills.
 hero_appstore = (
-    '<div style="animation:hzRise .7s ease .74s both">\n'
+    '<div data-store-badges="" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;animation:hzRise .7s ease .74s both">\n'
     '        ' + APP_STORE_BADGE_LINK + '\n'
+    '        ' + PLAY_BADGE_LINK + '\n'
     '      </div>'
 )
 html = html.replace(old,
@@ -1541,6 +1608,7 @@ for _stale in ASSETS.glob("app.????????.js"):
 # Apple's badge, byte for byte; its name was fixed earlier (the markup that
 # references it is patched in 2f), so the two must agree.
 assert write_hashed("app-store-badge-black", "svg", APP_STORE_BADGE_BYTES) == APP_STORE_BADGE_HREF
+assert write_hashed("google-play-badge", "png", PLAY_BADGE_BYTES) == PLAY_BADGE_HREF
 # Kept for any cached copy of the earlier legal pages that still links it.
 (ASSETS / "fonts.css").write_text(fonts_css_out)
 
@@ -1658,10 +1726,13 @@ assert "{{" not in home and "<sc-" not in home and "<x-dc" not in home, "unrende
 
 art = html.replace("<!--HZ:FONTS-->", font_style)
 art = art.replace("<!--HZ:SCRIPTS-->", "")
-# The artifact has no assets/ beside it: Apple's badge travels as a data URI.
+# The artifact has no assets/ beside it: both store badges travel as data URIs.
 assert art.count(APP_STORE_BADGE_HREF) == 1, "expected the hero badge in the artifact"
 art = art.replace(APP_STORE_BADGE_HREF,
                   "data:image/svg+xml;base64," + base64.b64encode(APP_STORE_BADGE_BYTES).decode())
+assert art.count(PLAY_BADGE_HREF) == 1, "expected the Google Play hero badge in the artifact"
+art = art.replace(PLAY_BADGE_HREF,
+                  "data:image/png;base64," + base64.b64encode(PLAY_BADGE_BYTES).decode())
 art = art.replace("</body>", legal + "\n</body>")
 m = re.search(r"<body>\n?(.*)\n?</body>", art, re.S)
 fragment = (inline_scripts + "\n" + m.group(1) + "\n<style>" + NAV_CSS + HOME_NAV_CSS + "</style>\n"
@@ -2531,8 +2602,8 @@ for rel in AASA_PATHS:
 # this template, a request, or a log line. "/hunt" is not in ROUTES, so it
 # stays out of the nav, and not in SITEMAP_PATHS, so it stays unindexed.
 HUNT_TITLE_TAG = "Hunt invitation | Huntz"
-HUNT_DESC = ("This Hunt invitation opens in the Huntz app. Get Huntz on the App Store, "
-             "then open your invitation again on your iPhone to see the Hunt and join.")
+HUNT_DESC = ("This Hunt invitation opens in the Huntz app. Get Huntz on the App Store or Google Play, "
+             "then open your invitation again on your phone to see the Hunt and join.")
 # Launch day, 2026-10-09: rewritten for the launched app. The page sends the
 # recipient to the live listing (the home page's own store-button pill with
 # the 18px Apple mark; build/check.py requires the link) and keeps no
@@ -2551,7 +2622,9 @@ hunt_page = (hunt_tpl
              .replace("{{DESC}}", HUNT_DESC)
              .replace("{{SITE}}", SITE_URL)
              .replace("{{APP_STORE_URL}}", APP_STORE_URL)
+             .replace("{{PLAY_STORE_URL}}", PLAY_STORE_URL)
              .replace("{{APPLE_MARK}}", apple_mark(18))
+             .replace("{{PLAY_MARK}}", play_mark(18))
              .replace("{{ICONS}}", ICON_LINKS)
              .replace("{{FONTS_HREF}}", FONTS_HREF)
              .replace("{{NAV_CSS}}", NAV_CSS)
@@ -2595,7 +2668,13 @@ HUNT_FALLBACK_PATH.write_text(hunt_page)
 # body copy is allowed to name the specific outcome.
 AUTH_TITLE_TAG = "Continue in Huntz"
 AUTH_DESC = "Finish signing in to Huntz. Email links open in the Huntz app on your phone."
-auth_page = ((BUILD / "auth-callback-page.html").read_text()
+auth_tpl = (BUILD / "auth-callback-page.html").read_text()
+# Until Huntz was on both stores (2026-12-26) this page kept the waitlist pill;
+# it now follows the store switch like every other page, so its nav pill is the
+# shared live one (the waitlist form it pointed at no longer exists).
+assert auth_tpl.count(NAV_PILL_OLD) == 1, "auth page desktop nav pill not found"
+auth_page = (auth_tpl
+             .replace(NAV_PILL_OLD, NAV_PILL_LIVE)
              .replace("{{TITLE_TAG}}", AUTH_TITLE_TAG)
              .replace("{{DESC}}", AUTH_DESC)
              .replace("{{SITE}}", SITE_URL)
@@ -2604,10 +2683,13 @@ auth_page = ((BUILD / "auth-callback-page.html").read_text()
              .replace("{{NAV_CSS}}", NAV_CSS)
              .replace("{{HEADER_NAV}}", header_nav("/auth/callback"))
              .replace("{{MENU_BUTTON}}", MENU_BUTTON)
-             # app_store=False: this page's copy must stay account-agnostic
-             # and never claim App Store availability (build/check.py),
-             # regardless of the marketing site's own APP_STORE_URL switch.
-             .replace("{{DRAWER}}", drawer("/auth/callback", "/#waitlist", app_store=False))
+             # The page now carries the shared "Download app" pill and drawer
+             # link: plain https links to the App Store, pointed at Google Play
+             # on Android by the shared routine in NAV_JS. Its body copy stays
+             # account-agnostic and still never claims a sign-in happened
+             # (build/check.py). No IN_APP_JS: the page is reached from email,
+             # never from a creator's post.
+             .replace("{{DRAWER}}", drawer("/auth/callback", "/#waitlist"))
              .replace("{{FOOTER_NAV}}", footer_nav("/auth/callback"))
              .replace("{{NAV_JS}}", NAV_JS))
 assert "{{" not in auth_page, "unfilled placeholder in auth/callback.html"

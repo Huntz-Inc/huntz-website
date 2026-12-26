@@ -166,10 +166,14 @@ test('badge clear space: whatever sits above or below a badge is at least a quar
   const { desktop, phone } = badgeHeights();
   const quarter = Math.ceil(desktop / 4);     // 12px, the larger of the two
   assert.ok(Math.ceil(phone / 4) <= quarter);
-  // Hero: the badge sits alone in its own block, under the sub paragraph
-  // (margin-bottom 34px), so nothing but that block's own edges is near it.
-  const heroBlock = between('<div style="animation:hzRise .7s ease .74s both">', '</div>', HERO);
-  assert.equal(heroBlock.split('<a ').length - 1, 1, 'the hero badge block holds the badge and nothing else');
+  // Hero: since the Google Play badge joined it (2026-12-26) the badge sits in a
+  // flex row with Google's, Apple's first; the row sits under the sub paragraph
+  // (margin-bottom 34px), so nothing but the two badges is near it. The gap
+  // between the two is asserted from the page's own CSS in test/play-badge.test.js.
+  const heroBlock = between('<div data-store-badges=""', '</div>', HERO);
+  assert.equal(heroBlock.split('<a ').length - 1, 2, 'the hero badge row holds Apple\'s badge and Google\'s, nothing else');
+  assert.ok(heroBlock.indexOf(BADGE_LINK) !== -1 && heroBlock.indexOf(BADGE_LINK) < heroBlock.indexOf('data-playstore-badge'),
+    'Apple\'s badge comes first');
   assert.match(HERO, /<p style="margin: 0 0 34px;/, 'the sub above it ends 34px away');
   assert.ok(34 >= quarter);
   // The closing section has no badge to keep clear of any more (two accent buttons sit there).

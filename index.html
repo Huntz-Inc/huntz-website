@@ -213,6 +213,9 @@ body::before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 [data-plate] a[data-hunt-link]::after{content:'';position:absolute;inset:0}
 [data-familiar-cards]{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px)}
 @media (max-width:960px){[data-familiar-cards]{grid-template-columns:1fr}}
+[data-playstore-badge]{display:inline-block;line-height:0;margin-left:-12px;outline-offset:-9px}
+[data-playstore-badge] img{display:block;height:72px;width:auto}
+@media (max-width:640px){[data-playstore-badge]{margin-left:-11px}[data-playstore-badge] img{height:66px}}
 [data-appstore-badge]{display:inline-block;line-height:0;border-radius:11px}
 [data-appstore-badge] img{display:block;height:48px;width:auto}
 @media (max-width:640px){[data-appstore-badge] img{height:44px}}
@@ -267,8 +270,9 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
       </h1>
       <p style="margin: 0 0 34px; max-width: 520px; font: 400 clamp(15px,1.4vw,18px)/1.6 'Figtree',Arial,Helvetica,sans-serif; color: #4A453C; text-wrap: pretty; animation: hzRise .7s ease .62s both; font-family:'Figtree',Arial,Helvetica,sans-serif">Pick a goal. Put $25 to $500 on the line. Prove it daily. Finish and get it all back, plus a cut of what the quitters lost.</p>
 
-      <div style="animation:hzRise .7s ease .74s both">
+      <div data-store-badges="" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;animation:hzRise .7s ease .74s both">
         <a href="https://apps.apple.com/app/id6802558635" data-appstore-badge="" aria-label="Download on the App Store"><img src="/assets/app-store-badge-black.a26fc5b3.svg" alt="Download on the App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=ai.huntz.app" data-playstore-badge="" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.f72611e2.png" alt="Get it on Google Play" width="186" height="72"></a>
       </div>
     </div>
     <div style="flex:0 1 330px;display:flex;justify-content:center;animation:hzRise .9s ease .5s both">

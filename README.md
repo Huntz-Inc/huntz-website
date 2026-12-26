@@ -107,7 +107,14 @@ live listing since launch day, so the committed pages are the launched site
 and the steps below are the record of how it was flipped. The `/hunt`
 invitation fallback (`build/hunt-page.html`) was rewritten for the launched app
 the same day and keeps no pre-launch variant: `build/assemble.py` stops if it is
-run with the switch off.
+run with the switch off. Since Huntz reached Google Play (2026-12-26) it offers
+both stores ("Get Huntz on the App Store" and "Get Huntz on Google Play" pills
+in one wrapper) and says "on your phone"; `api/hunt.js`'s last-resort copy links
+both listings too. `/auth/callback` follows the store switch like every other
+page: its nav pill and drawer link are the shared "Download app" links (the
+Android routine points them at Google Play), `drawer()` no longer has a per-page
+opt-out, and its body copy stays account-agnostic and never claims a sign-in
+happened. It does not carry the in-app notice script.
 
 On approval day:
 
@@ -133,8 +140,9 @@ With `APP_STORE_URL` set: the nav link becomes a pill-shaped "Download app"
 link to that URL, with a small inline Apple mark ahead of the label (a single
 SVG path; the site's existing button font, colours and size are otherwise
 unchanged); the hero and the closing CTA carry Apple's own "Download on the App
-Store" badge in the hero, linked to the same URL (see "The App Store badge"
-below); the
+Store" badge in the hero, linked to the same URL, with Google's "Get it on
+Google Play" badge beside it (see "The App Store badge" and "The Google Play
+badge" below); the
 plates under **Upcoming** link to the live Hunts in either state (since the
 launch copy mix, 2026-10-09). The waitlist form no longer exists on the home
 page: since Huntz reached Google Play (2026-12-26) the closing section reads
@@ -145,8 +153,9 @@ Component's `PLAY_STORE_URL` field and the Android link routine. Every
 "Download app" button that points at the App Store carries `data-store-link`;
 one small script in the shared `NAV_JS` points those buttons at Google Play
 when `navigator.userAgent` contains "Android" (with no JavaScript they keep
-the App Store link). The hero keeps Apple's badge, and the Android notify form,
-its Loops wiring and honeypot, and the hero's link to it are gone.
+the App Store link). The hero carries Apple's badge and Google's side by side,
+and the Android notify form, its Loops wiring and honeypot, and the hero's link
+to it are gone.
 
 ### The App Store badge
 
@@ -175,6 +184,43 @@ pill stays in the nav and the drawer.
   least a quarter of its height away. `test/app-store-badge.test.js` pins all
   of this.
 
+### The Google Play badge
+
+*(2026-12-26, the day Huntz went live on Google Play)* Google's official "Get
+it on Google Play" badge, English, sits beside Apple's in the hero, in one
+`data-store-badges` row with Apple's first. It is Google's file, used
+unaltered: no recolouring, no inlining, no filter, no hover state, no
+cropping, nothing animated on the badge itself.
+
+- **Source.** Google's badge generator,
+  <https://play.google.com/intl/en_us/badges/>, now forwards to the Partner
+  Marketing Hub page
+  <https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/>,
+  whose downloadable asset pack sits behind a form. The generator's own embed
+  snippet serves
+  `https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png`,
+  which is `build/source/google-play-badge-en.png`, fetched 2026-12-26 (4904
+  bytes; its SHA-256 is pinned in `build/assemble.py`, so the build stops if
+  the file is edited). It is a 646 x 250 px palette PNG with a tRNS chunk; the
+  badge artwork itself is 564 x 168 px starting at (41, 41), so the file carries
+  a 41px transparent margin on every side, which is Google's own clear space of
+  a quarter of the badge height baked in. Google's rules are in the Badges
+  section of that page.
+- **Served.** `build/assemble.py` copies the bytes to
+  `assets/google-play-badge.<hash>.png` (content-hashed, like the Apple badge)
+  and the hero link references it with an `<img>`. If Google ever reissues the
+  badge, replace the source file and its pin on purpose.
+- **Size and space.** The image is 72px high on desktop and 66px at 640px and
+  below, so the visible badge is 48.4px and 44.4px (Google: at least 28px, and
+  the same size or larger than any other store badge beside it; Apple's is 48px
+  and 44px). The image's own transparent margin is 11.8px (10.8px on phones); a
+  negative left margin cancels it so a wrapped badge lines up with Apple's, and
+  `outline-offset` pulls the keyboard focus ring in to the visible badge. Side
+  by side the visible gap is 14px column gap + 11.8px - 12px = 13.8px (Google
+  and Apple want about 12px); on phones 14 + 10.8 - 11 = 13.8px against 11px;
+  stacked, the 4px row gap plus Google's own top margin gives 15.8px.
+  `test/play-badge.test.js` pins all of this from the page's own CSS.
+
 The mobile hamburger drawer's own link (`build/assemble.py`'s `drawer()`,
 static markup shared with every other page, outside `index.html`'s reactive
 template) is generated from this same `APP_STORE_URL` constant at build time:
@@ -202,8 +248,9 @@ button that copies `https://huntz.ai`, and a dismiss control.
   `api/_lib/home-fallback.html`, which `api/home.js` serves), the content pages,
   the blog and its articles, and `api/_lib/hunt-fallback.html`, which
   `api/hunt.js` serves for every Hunt page, resolved or not. Not on
-  `/auth/callback` (its copy never claims the App Store), the legal pages or the
-  payout and mailbox pages, which have no button. `build/check.py` and
+  `/auth/callback` (reached from email, never from a creator's post, though it
+  now carries the shared nav and drawer "Download app" links), the legal pages or
+  the payout and mailbox pages, which have no button. `build/check.py` and
   `test/in-app-notice.test.js` fail if a page with an App Store link lacks the
   script or a page without one has it.
 - **Detection.** Client side, from `navigator.userAgent`. TikTok: `musical_ly`,
@@ -280,8 +327,8 @@ and share tokens therefore never leave the browser, matching `api/hunt.js`.
 
 `location` values: `plate` is the card at the bottom of every content page,
 `hunts` the Upcoming Hunt cards, `final` the closing section of the home page.
-The one remaining `#waitlist` link (the account-agnostic sign-in page's) is
-`join_waitlist`; Google Play links are `download_app` like the App Store's, and
+A `#waitlist` link, should one ever return, is `join_waitlist` (no served page
+carries one since 2026-12-26); Google Play links are `download_app` like the App Store's, and
 the `href` property says which store.
 
 **Person properties.** The same click also sets these on the visitor's person,
@@ -442,7 +489,8 @@ Changes currently applied on top of the design:
   reads "Become someone who finishes." over "Quitting just got expensive.",
   and the closing card is "What's live" (iOS app, creator-hosted and private
   Hunts live; the Android app on Google Play). The hero carries Apple's App
-  Store badge (see "The App Store badge" above); the closing section carries the
+  Store badge and Google's Google Play badge side by side (see "The App Store
+  badge" and "The Google Play badge" above); the closing section carries the
   App Store and Google Play buttons.
   The giant HUNTZ. wordmark at the very bottom of the closing section stands
   on its own (the line under it, "Put your money where your goals are.", is
@@ -485,7 +533,7 @@ routes would otherwise take precedence over the live rewrites.
 
 `api/hunt.js` serves `/hunt/<id>`. A resolved detail renders the cover, title,
 description, length, cadence, start date in the Hunt's time zone, minimum stake
-(at least $25), and Host. An iPhone-only button uses `huntz:///hunt/<id>` as
+(at least $25), and Host. An iPhone-only Open button uses `huntz:///hunt/<id>` as
 accepted by the mobile app. A valid Hunt code may accompany that button.
 Inside Instagram's, TikTok's or Facebook's in-app browser, which refuse custom-scheme
 links, the button is still shown but its href is removed and a tap never navigates: it

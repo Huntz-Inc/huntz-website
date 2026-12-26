@@ -62,7 +62,7 @@ a:focus-visible,button:focus-visible{ outline:2px solid #C24E1F; outline-offset:
   <h1 style="margin:0 0 16px;font:600 clamp(30px,4.4vw,46px)/1.08 'Playfair Display','Times New Roman',serif;letter-spacing:-.014em;color:#16130E;text-wrap:balance">You&#8217;ve been invited to a Hunt<span style="color:#C24E1F">.</span></h1>
 
   <p style="margin:0 0 10px;font:400 clamp(16px,1.9vw,18px)/1.62 'Figtree',Arial,Helvetica,sans-serif;color:#4A453C;text-wrap:pretty">
-    Hunts run in the Huntz app, so this invitation opens there rather than on the web. Get Huntz on the App Store, then open this link again on your iPhone to see the Hunt and join it.
+    Hunts run in the Huntz app, so this invitation opens there rather than on the web. Get Huntz on the App Store or Google Play, then open this link again on your phone to see the Hunt and join it.
   </p>
   <p data-hz-idline hidden style="margin:0 0 10px;font:400 15px/1.62 'Figtree',Arial,Helvetica,sans-serif;color:#6E6759">
     Invitation: <span data-hz-id></span>
@@ -73,11 +73,14 @@ a:focus-visible,button:focus-visible{ outline:2px solid #C24E1F; outline-offset:
   <div style="padding:clamp(22px,3vw,30px);border:1px solid rgba(22,19,14,.14);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.34))">
     <div style="font:600 clamp(19px,2.3vw,25px)/1.28 'Playfair Display','Times New Roman',serif;letter-spacing:-.012em;color:#16130E;margin-bottom:16px">What to do next</div>
     <ol data-hz-steps>
-      <li>Get Huntz on the App Store. The button below takes you to the listing.</li>
+      <li>Get Huntz on the App Store or Google Play. The buttons below take you to the listings.</li>
       <li>Keep this link. Once you have Huntz installed, open the original invitation again. That&#8217;s what takes you to this Hunt.</li>
-      <li>Already have Huntz installed? Opening this link on your iPhone should take you straight into the app.</li>
+      <li>Already have Huntz installed? Opening this link on your phone should take you straight into the app.</li>
     </ol>
-    <a href="{{APP_STORE_URL}}" style="display:inline-flex;align-items:center;gap:10px;margin-top:22px;border-radius:999px;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;color:#F3EFE7;background:#C24E1F;padding:14px 22px;text-decoration:none">{{APPLE_MARK}}<span>Get Huntz on the App Store</span></a>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
+      <a href="{{APP_STORE_URL}}" style="display:inline-flex;align-items:center;gap:10px;border-radius:999px;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;color:#F3EFE7;background:#C24E1F;padding:14px 22px;text-decoration:none">{{APPLE_MARK}}<span>Get Huntz on the App Store</span></a>
+      <a href="{{PLAY_STORE_URL}}" style="display:inline-flex;align-items:center;gap:10px;border-radius:999px;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;color:#F3EFE7;background:#C24E1F;padding:14px 22px;text-decoration:none">{{PLAY_MARK}}<span>Get Huntz on Google Play</span></a>
+    </div>
   </div>
 
   <p style="margin:26px 0 0;font:400 14.5px/1.62 'Figtree',Arial,Helvetica,sans-serif;color:#6E6759;text-wrap:pretty">

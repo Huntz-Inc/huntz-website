@@ -222,6 +222,9 @@ body::before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;ba
 [data-plate] a[data-hunt-link]::after{content:'';position:absolute;inset:0}
 [data-familiar-cards]{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px)}
 @media (max-width:960px){[data-familiar-cards]{grid-template-columns:1fr}}
+[data-playstore-badge]{display:inline-block;line-height:0;margin-left:-12px;outline-offset:-9px}
+[data-playstore-badge] img{display:block;height:72px;width:auto}
+@media (max-width:640px){[data-playstore-badge]{margin-left:-11px}[data-playstore-badge] img{height:66px}}
 [data-appstore-badge]{display:inline-block;line-height:0;border-radius:11px}
 [data-appstore-badge] img{display:block;height:48px;width:auto}
 @media (max-width:640px){[data-appstore-badge] img{height:44px}}
@@ -280,8 +283,9 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
         </sc-if>
       </div>
       <div style="margin-top: 20px; font: 500 11px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing: .1em; color: #6E6759; animation: hzRise .7s ease .84s both; font-family:'Figtree',Arial,Helvetica,sans-serif">NO SPAM. ONE EMAIL WHEN WE LAUNCH.</div></sc-if>
-      <sc-if value="{{ appStoreMode }}" hint-placeholder-val="{{ false }}"><div style="animation:hzRise .7s ease .74s both">
+      <sc-if value="{{ appStoreMode }}" hint-placeholder-val="{{ false }}"><div data-store-badges="" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;animation:hzRise .7s ease .74s both">
         <a href="{{ appStoreUrl }}" data-appstore-badge="" aria-label="Download on the App Store"><img src="/assets/app-store-badge-black.a26fc5b3.svg" alt="Download on the App Store" width="144" height="48"></a>
+        <a href="{{ playStoreUrl }}" data-playstore-badge="" aria-label="Get it on Google Play"><img src="/assets/google-play-badge.f72611e2.png" alt="Get it on Google Play" width="186" height="72"></a>
       </div></sc-if>
     </div>
     <div style="flex:0 1 330px;display:flex;justify-content:center;animation:hzRise .9s ease .5s both">

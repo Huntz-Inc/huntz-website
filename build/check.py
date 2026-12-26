@@ -221,6 +221,44 @@ badge_css = re.search(r"\[data-appstore-badge\] img\{display:block;height:(\d+)p
                       r"@media \(max-width:640px\)\{\[data-appstore-badge\] img\{height:(\d+)px\}\}", home)
 if not badge_css or min(int(badge_css.group(1)), int(badge_css.group(2))) < 40:
     fail("/: the App Store badge is under Apple's 40px minimum height (or its sizing rules are missing)")
+# Google's "Get it on Google Play" badge beside Apple's in the hero (2026-12-26;
+# build/assemble.py's Google badge block, test/play-badge.test.js pins the
+# details). Google wants the artwork unaltered, at least 28px high, and at least
+# as large as any other store badge beside it.
+play_src = ROOT / "build" / "source" / "google-play-badge-en.png"
+play_served = sorted((ROOT / "assets").glob("google-play-badge.????????.png"))
+if len(play_served) != 1 or not play_src.exists() or play_served[0].read_bytes() != play_src.read_bytes():
+    fail("assets/: the served Google Play badge is missing, duplicated or not exactly the artwork in build/source/")
+else:
+    play_link = ('<a href="' + PLAY_STORE_URL + '" data-playstore-badge="" aria-label="Get it on Google Play">'
+                 f'<img src="/assets/{play_served[0].name}" alt="Get it on Google Play" width="186" height="72"></a>')
+    hero = home[home.index('<section id="hz-hero"'):home.index('id="hz-phone"')]
+    if home.count(play_link) != 1 or hero.count(play_link) != 1:
+        fail(f"/: expected Google's Play badge exactly once, inside the hero, found {home.count(play_link)} on the page")
+    apple_link = (f'<a href="{APP_STORE_URL}" data-appstore-badge="" aria-label="Download on the App Store">'
+                  f'<img src="/assets/{badge_served[0].name}" alt="Download on the App Store" width="144" height="48"></a>')
+    row = re.search(r'<div data-store-badges="" [^>]*>\s*(.*?)\s*</div>', hero, re.S) if badge_served else None
+    if not row or [x.strip() for x in re.findall(r'<a .*?</a>', row.group(1), re.S)] != [apple_link, play_link]:
+        fail("/: the hero must carry one data-store-badges row holding Apple's badge, then Google's")
+play_css = re.search(r"\[data-playstore-badge\]\{display:inline-block;line-height:0;margin-left:-12px;outline-offset:-9px\}\n"
+                     r"\[data-playstore-badge\] img\{display:block;height:(\d+)px;width:auto\}\n"
+                     r"@media \(max-width:640px\)\{\[data-playstore-badge\]\{margin-left:-11px\}"
+                     r"\[data-playstore-badge\] img\{height:(\d+)px\}\}", home)
+if not play_css or not badge_css:
+    fail("/: the Google Play badge sizing rules are missing")
+else:
+    # The file is 646 x 250 with the badge itself 168 high: the visible height is img_height * 168 / 250.
+    for label, play_px, apple_px in (("desktop", int(play_css.group(1)), int(badge_css.group(1))),
+                                     ("phone", int(play_css.group(2)), int(badge_css.group(2)))):
+        visible = play_px * 168 / 250
+        if visible < 28:
+            fail(f"/: the Google Play badge is {visible:.1f}px high on {label}, under Google's 28px minimum")
+        if visible < apple_px:
+            fail(f"/: the Google Play badge ({visible:.1f}px) is smaller than Apple's ({apple_px}px) on {label}")
+# The Play listing URL on the home page, by where each one is: the hero badge,
+# the closing section's pill, the JSON-LD sameAs and the Android routine's string.
+if home.count(PLAY_STORE_URL) != 4:
+    fail(f"/: expected the Play listing URL 4 times (hero badge, closing pill, JSON-LD sameAs, Android routine), found {home.count(PLAY_STORE_URL)}")
 # Huntz is on Google Play (2026-12-26): the Android notify form and the hero's link to it
 # are gone, and the closing section carries one line of copy over two store buttons.
 if "data-android-link" in home or "Android Waitlist" in home or 'id="waitlist"' in home or '<section id="waitlist"' in home:
@@ -633,7 +671,7 @@ if "novalidate" not in contact:
 API = ROOT / "api"
 SECRET_NAMES = ("HUNTZ_SMTP_PASSWORD",)
 for f in [ROOT / v for v in PAGES.values()] + [f for f in sorted(ROOT.glob("assets/*")) if f.is_file()]:
-    t = f.read_text()
+    t = f.read_bytes().decode("utf-8", errors="replace")  # assets/ now holds a PNG badge
     for n in SECRET_NAMES:
         if n in t:
             fail(f"{f.name}: environment variable {n} referenced in a client artifact")
@@ -949,6 +987,16 @@ else:
         fail("hunt-fallback.html does not carry exactly one 'Get Huntz on the App Store' button to the listing")
     elif 'viewBox="0 0 384 512"' not in store_btn[0]:
         fail("hunt-fallback.html's store button lacks the shared Apple mark")
+    play_links = re.findall(r'<a href="' + re.escape(PLAY_STORE_URL) + r'"[^>]*>(.*?)</a>', hunt, re.S)
+    play_btn = [inner for inner in play_links if "Get Huntz on Google Play" in inner]
+    if len(play_btn) != 1:
+        fail("hunt-fallback.html does not carry exactly one 'Get Huntz on Google Play' button to the listing")
+    elif 'M5.2 2.6c' not in play_btn[0]:
+        fail("hunt-fallback.html's Google Play button lacks the shared Play mark")
+    if "on your phone" not in hunt:
+        fail("hunt-fallback.html must say 'on your phone': the invitation is no longer iPhone-only")
+    if "on your iPhone" in hunt:
+        fail("hunt-fallback.html says 'on your iPhone', which is not true now that Huntz is on Android")
     if "reopen" not in hunt.lower() and "open the original invitation" not in hunt.lower():
         fail("hunt-fallback.html does not tell the recipient to reopen the invitation after installing")
 
@@ -1033,6 +1081,16 @@ for rel in AASA_FILES:
         fail(f"vercel.json does not serve /{rel} as application/json")
 
 
+# No served page links a waitlist anchor any more (2026-12-26): the home page has
+# no form since the Play launch, and the last two holdouts (/auth/callback's nav
+# pill and drawer) now follow the store switch. Scoped to the served files, not
+# build/ templates (which keep the pre-launch variants), and to real <a> tags:
+# the home page's media-query CSS still names a[href="#waitlist"] as a selector.
+for f in sorted(list(ROOT.glob("*.html")) + list((ROOT / "blog").glob("*.html"))
+                + list((ROOT / "auth").glob("*.html")) + list((ROOT / "api" / "_lib").glob("*.html"))):
+    if re.search(r'<a [^>]*href="/?#waitlist"', f.read_text()):
+        fail(f"{f.relative_to(ROOT)}: links /#waitlist, which no longer exists")
+
 # ---- auth callback fallback + apex routing (2026-08-22, Option B) ----
 cb_file = ROOT / "auth" / "callback.html"
 if not cb_file.exists():
@@ -1095,10 +1153,20 @@ else:
         fail("auth/callback.html does not offer the approved custom-scheme app fallback")
     if "sign in" not in cb.lower():
         fail("auth/callback.html does not tell the user they still need to sign in")
-    for phrase in ["App Store", "apps.apple.com", "TestFlight", "testflight.apple.com",
+    # The nav pill and drawer link are the shared "Download app" buttons, plain
+    # links to the listing (2026-12-26), so apps.apple.com is allowed as their
+    # href; the words "App Store" still never appear: the visible text is
+    # "Download app" and the copy stays account-agnostic.
+    for phrase in ["App Store", "TestFlight", "testflight.apple.com",
                    "automatically signed in", "you are now signed in", "signed you in"]:
         if phrase.lower() in cb.lower():
             fail(f"auth/callback.html claims {phrase!r}, which it must not")
+    if cb.count(f'<a data-hz-desknav href="{APP_STORE_URL}" data-store-link=""') != 1:
+        fail("auth/callback.html must carry the live nav 'Download app' pill exactly once")
+    if len(re.findall(r'<a href="' + re.escape(APP_STORE_URL) + r'" data-store-link="" [^>]*>.*?<span>Download app</span></a>', cb, re.S)) != 1:
+        fail("auth/callback.html must carry the drawer's 'Download app' link exactly once")
+    if 'href="/#waitlist"' in cb or 'href="#waitlist"' in cb:
+        fail("auth/callback.html links a waitlist anchor that no longer exists")
     # Neutral is the no-JS default. "Confirmed" must never be what someone sees
     # without positive evidence in the URL: mail scanners prefetch these links
     # and burn the token, so a bare visit is not proof that anything worked.
@@ -1246,7 +1314,10 @@ for f in notice_files:
     t = f.read_text()
     rel = f.relative_to(ROOT)
     scripts = [m for m in re.findall(r"<script>(.*?)</script>", t, re.S) if "data-hz-inapp-notice" in m]
-    has_button = APP_STORE_URL in t
+    # /auth/callback carries the shared nav and drawer "Download app" links since
+    # 2026-12-26 but never the notice: it is reached from an email, never from a
+    # creator's post inside TikTok or Instagram.
+    has_button = APP_STORE_URL in t and rel != pathlib.Path("auth/callback.html")
     if has_button and len(scripts) != 1:
         fail(f"{rel}: has an App Store button but carries the in-app notice script {len(scripts)} times (expected 1)")
     if not has_button and scripts:

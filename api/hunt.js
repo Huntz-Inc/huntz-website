@@ -57,11 +57,11 @@ const HARD_FALLBACK_HTML = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hunt invitation | Huntz</title>
-<meta name="description" content="This Hunt invitation opens in the Huntz app. Get Huntz on the App Store, then open your invitation again on your iPhone to see the Hunt and join.">
+<meta name="description" content="This Hunt invitation opens in the Huntz app. Get Huntz on the App Store or Google Play, then open your invitation again on your phone to see the Hunt and join.">
 <meta name="robots" content="noindex">
 <meta property="og:site_name" content="Huntz">
 <meta property="og:title" content="Hunt invitation | Huntz">
-<meta property="og:description" content="This Hunt invitation opens in the Huntz app. Get Huntz on the App Store, then open your invitation again on your iPhone to see the Hunt and join.">
+<meta property="og:description" content="This Hunt invitation opens in the Huntz app. Get Huntz on the App Store or Google Play, then open your invitation again on your phone to see the Hunt and join.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE_URL}/">
 <meta property="og:image" content="${SITE_URL}/og-image.jpg?v=2">
@@ -70,7 +70,7 @@ const HARD_FALLBACK_HTML = `<!DOCTYPE html>
 <body>
 <h1>You&#8217;ve been invited to a Hunt.</h1>
 <p>Hunts run in the Huntz app, so this invitation opens there rather than on the web.</p>
-<p><a href="https://apps.apple.com/app/id6802558635">Get Huntz on the App Store</a>, then open this link again on your iPhone.</p>
+<p><a href="https://apps.apple.com/app/id6802558635">Get Huntz on the App Store</a> or <a href="https://play.google.com/store/apps/details?id=ai.huntz.app">Google Play</a>, then open this link again on your phone.</p>
 </body>
 </html>
 `;
