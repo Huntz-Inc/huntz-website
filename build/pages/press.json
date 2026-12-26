@@ -9,7 +9,7 @@
    "type": "h2"
   },
   {
-   "text": "Each Hunt sets its own stake, from $25 to $500. Hunters post proof every day, checked by an automated first pass and by a person when anything is unclear. Finishers get their stake back plus a share of the stakes forfeited by people who quit. Forfeits never go to Huntz or to the host. Huntz charges a service fee on joining. Huntz is for people 18 and over. The app is live on iOS, and Android is coming.",
+   "text": "Each Hunt sets its own stake, from $25 to $500. Hunters post proof every day, checked by an automated first pass and by a person when anything is unclear. Finishers get their stake back plus a share of the stakes forfeited by people who quit. Forfeits never go to Huntz or to the host. Huntz charges a service fee on joining. Huntz is for people 18 and over. The app is live on iPhone and Android.",
    "type": "p"
   },
   {
@@ -33,11 +33,15 @@
     ],
     [
      "Platform",
-     "iOS, with Android coming"
+     "iOS and Android"
     ],
     [
      "App Store",
      "{a:https://apps.apple.com/app/id6802558635|Huntz on the App Store}"
+    ],
+    [
+     "Google Play",
+     "{a:https://play.google.com/store/apps/details?id=ai.huntz.app|Huntz on Google Play}"
     ],
     [
      "Website",

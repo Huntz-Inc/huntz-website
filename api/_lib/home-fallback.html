@@ -25,9 +25,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="preload" href="/assets/fonts.601bc53b.css" as="style">
 <link rel="stylesheet" href="/assets/fonts.601bc53b.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Huntz","legalName":"Huntz, Inc.","url":"https://www.huntz.ai/","logo":"https://www.huntz.ai/icon-512.png","image":"https://www.huntz.ai/assets/social/og-home.jpg","email":"team@huntz.ai","description":"Huntz is a mobile accountability marketplace. Hunters stake their own money on a goal, post proof every day, and finishers get their stake back plus a share of what the quitters forfeit.","sameAs":["https://apps.apple.com/app/id6802558635"],"address":{"@type":"PostalAddress","streetAddress":"1177 Market Street","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94103","addressCountry":"US"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Huntz","legalName":"Huntz, Inc.","url":"https://www.huntz.ai/","logo":"https://www.huntz.ai/icon-512.png","image":"https://www.huntz.ai/assets/social/og-home.jpg","email":"team@huntz.ai","description":"Huntz is a mobile accountability marketplace. Hunters stake their own money on a goal, post proof every day, and finishers get their stake back plus a share of what the quitters forfeit.","sameAs":["https://apps.apple.com/app/id6802558635","https://play.google.com/store/apps/details?id=ai.huntz.app"],"address":{"@type":"PostalAddress","streetAddress":"1177 Market Street","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94103","addressCountry":"US"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Huntz","url":"https://www.huntz.ai/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Huntz","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","url":"https://apps.apple.com/app/id6802558635","image":"https://www.huntz.ai/assets/social/og-home.jpg","screenshot":["https://www.huntz.ai/assets/screens/huntz-app-hunt-day-streak-grid-stake.png","https://www.huntz.ai/assets/screens/huntz-app-discover-hunts-list.jpg","https://www.huntz.ai/assets/screens/huntz-app-live-clip-proof-check-in.png","https://www.huntz.ai/assets/screens/huntz-app-hunt-complete-stake-returned.png","https://www.huntz.ai/assets/screens/huntz-app-payout-screen.png"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Huntz","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","url":"https://apps.apple.com/app/id6802558635","image":"https://www.huntz.ai/assets/social/og-home.jpg","screenshot":["https://www.huntz.ai/assets/screens/huntz-app-hunt-day-streak-grid-stake.png","https://www.huntz.ai/assets/screens/huntz-app-discover-hunts-list.jpg","https://www.huntz.ai/assets/screens/huntz-app-live-clip-proof-check-in.png","https://www.huntz.ai/assets/screens/huntz-app-hunt-complete-stake-returned.png","https://www.huntz.ai/assets/screens/huntz-app-payout-screen.png"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script>if(/^#\/(terms|privacy)$/.test(location.hash))location.replace(location.hash.slice(2));else if(location.hash==="#challenges")location.replace("/accountability-challenges");</script>
 <style>
 /* Navigation. The drawer is the only navigation below 641px, so the desktop bar
@@ -54,7 +54,7 @@
   [data-hz-footernav] > span{ display:contents !important }
   [data-hz-footernav] a{ display:flex; align-items:center; min-height:44px; margin-left:0 !important }
 }
-@media (max-width:640px){#hz-nav a[href="#waitlist"],#hz-nav a[href="https://apps.apple.com/app/id6802558635"]{display:none !important}}
+@media (max-width:640px){#hz-nav a[href="#waitlist"],#hz-nav a[href="https://apps.apple.com/app/id6802558635"],#hz-nav a[data-store-link]{display:none !important}}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
@@ -125,11 +125,11 @@
     } catch (e) { /* analytics must never break the page */ }
   }
 
-  var APP_STORE = /^https:\/\/apps\.apple\.com\//;
-  var WAITLIST_CTA = 'android_notify';
-  var WAITLIST_FORM = 'android_notify';
+  // Both store listings are the same download_app CTA; the href property says which.
+  var APP_STORE = /^https:\/\/(?:apps\.apple\.com|play\.google\.com\/store\/apps)\//;
+  var WAITLIST_CTA = 'join_waitlist';
   // CTAs that also write person properties, so the people who clicked can be browsed.
-  var PERSON_CTA = { download_app: 1, join_waitlist: 1, android_notify: 1 };
+  var PERSON_CTA = { download_app: 1, join_waitlist: 1 };
 
   // Same-site links keep their path and fragment, everything else keeps origin
   // and path; the query is always dropped. Non-web schemes (mailto:, huntz:) are ignored.
@@ -184,15 +184,6 @@
     } catch (err) { /* ignore */ }
   }, true);
 
-  // The email form submits (Android notify, or the waitlist before launch). The address is never sent.
-  document.addEventListener('submit', function (e) {
-    try {
-      var f = e.target;
-      if (!f || !f.querySelector || f.id === 'hz-contact') return;
-      if (f.querySelector('input[type=email]')) track('website_waitlist_submitted', { form: WAITLIST_FORM });
-    } catch (err) { /* ignore */ }
-  }, true);
-
   // The contact form validates in script and answers by revealing its success
   // panel, so that reveal is the signal: it counts messages that were sent, not attempts.
   function watchContact() {
@@ -238,16 +229,12 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
 @keyframes hzStamp{0%{opacity:0;transform:scale(1.5) rotate(-2deg)}60%{opacity:1;transform:scale(.96) rotate(0deg)}100%{opacity:1;transform:scale(1)}}
 @keyframes hzPulse{0%,100%{opacity:1}50%{opacity:.6}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.001s !important;animation-delay:0s !important;transition:none !important}}
-[data-hz][hidden]{display:none !important}
 .hzp-df052e99:hover{color:#16130E !important}
 .hzp-3a3eda68:hover{background:#16130E !important;color:#F3EFE7 !important}
 .hzp-a713bdca:active{transform:translateY(1px) !important}
-.hzp-f53336a5:hover{color:#C24E1F !important}
 .hzp-dded6faa:hover{background:#C24E1F !important;color:#F3EFE7 !important;border-color:#C24E1F !important;transform:translateY(-3px) !important;box-shadow:0 26px 44px -28px rgba(194,78,31,.75) !important}
 .hzp-11e19044:hover{background:#C24E1F !important;border-color:#C24E1F !important;color:#F3EFE7 !important}
-.hzp-f2358ca5:focus{border-color:#C24E1F !important}
-.hzp-540da953:hover{background:#16130E !important;border-color:#16130E !important}
-.hzp-9860e33e:active{transform:translateY(2px) !important}
+.hzp-f53336a5:hover{color:#C24E1F !important}
 </style>
 </head>
 <body>
@@ -263,7 +250,7 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
     <a class="hzp-df052e99" href="#mechanic" style="font: 600 11px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing: .14em; color: #6E6759; text-decoration: none; font-family:'Figtree',Arial,Helvetica,sans-serif">HOW IT WORKS</a>
     <a class="hzp-df052e99" href="#hunts" style="font: 600 11px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing: .14em; color: #6E6759; text-decoration: none; font-family:'Figtree',Arial,Helvetica,sans-serif">HUNTS</a>
     <a class="hzp-df052e99" href="#why" style="font: 600 11px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing: .14em; color: #6E6759; text-decoration: none; font-family:'Figtree',Arial,Helvetica,sans-serif">FAQ</a>
-    <a class="hzp-3a3eda68 hzp-a713bdca" href="https://apps.apple.com/app/id6802558635" style="display:inline-flex;align-items:center;gap:10px;border-radius:999px;font: 700 11px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing: .12em; color: #F3EFE7; background: #C24E1F; padding: 11px 18px; text-decoration: none; font-family:'Figtree',Arial,Helvetica,sans-serif"><svg aria-hidden="true" viewBox="0 0 384 512" width="15px" height="15px" style="flex:0 0 auto" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Download app</span></a>
+    <a class="hzp-3a3eda68 hzp-a713bdca" href="https://apps.apple.com/app/id6802558635" data-store-link="" style="display:inline-flex;align-items:center;gap:10px;border-radius:999px;font: 700 11px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing: .12em; color: #F3EFE7; background: #C24E1F; padding: 11px 18px; text-decoration: none; font-family:'Figtree',Arial,Helvetica,sans-serif"><svg aria-hidden="true" viewBox="0 0 384 512" width="15px" height="15px" style="flex:0 0 auto" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Download app</span></a>
     <button type="button" data-hz-menu-btn aria-controls="hz-menu" aria-expanded="false" aria-label="Menu" style="align-items:center;justify-content:center;flex-direction:column;gap:5px;width:44px;height:44px;margin:-5px 0;padding:0;border:0;background:transparent;cursor:pointer;color:#16130E"><span aria-hidden="true" style="display:block;width:22px;height:2px;background:currentColor"></span><span aria-hidden="true" style="display:block;width:22px;height:2px;background:currentColor"></span><span aria-hidden="true" style="display:block;width:22px;height:2px;background:currentColor"></span></button>
   </div>
 </div>
@@ -282,9 +269,6 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
 
       <div style="animation:hzRise .7s ease .74s both">
         <a href="https://apps.apple.com/app/id6802558635" data-appstore-badge="" aria-label="Download on the App Store"><img src="/assets/app-store-badge-black.a26fc5b3.svg" alt="Download on the App Store" width="144" height="48"></a>
-      </div>
-      <div style="margin-top:22px;animation:hzRise .7s ease .84s both">
-        <a class="hzp-f53336a5" href="#waitlist" data-android-link="" style="font:500 clamp(15px,1.4vw,18px)/1.5 'Figtree',Arial,Helvetica,sans-serif;color:#6E6759;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px">Not on iPhone? Get notified for Android <span aria-hidden="true">&#8594;</span></a>
       </div>
     </div>
     <div style="flex:0 1 330px;display:flex;justify-content:center;animation:hzRise .9s ease .5s both">
@@ -1520,16 +1504,10 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
           <span data-fw="" style="display:inline-block;opacity:0;transform:translateY(38px) rotate(2deg)">Become&nbsp;</span><span data-fw="" style="display:inline-block;opacity:0;transform:translateY(38px) rotate(2deg)">someone&nbsp;</span><span data-fw="" style="display:inline-block;opacity:0;transform:translateY(38px) rotate(2deg)">who&nbsp;</span><span data-fw="" style="display:inline-block;opacity:0;transform:translateY(38px) rotate(2deg);font-style:italic">finishes<span style="color:#C24E1F;font-style:normal">.</span></span>
         </h2>
         <div id="fin-form" style="opacity:0;transform:translateY(20px)">
-          <a href="https://apps.apple.com/app/id6802558635" data-appstore-badge="" aria-label="Download on the App Store"><img src="/assets/app-store-badge-black.a26fc5b3.svg" alt="Download on the App Store" width="144" height="48"></a>
-          <div id="waitlist" data-screen-label="Android Waitlist" style="margin-top:clamp(32px,5vh,48px);max-width:640px;scroll-margin-top:110px">
-            <h3 style="margin:0 0 18px;font:600 clamp(22px,2.6vw,32px)/1.2 'Playfair Display','Times New Roman',serif;letter-spacing:-.012em;text-wrap:balance">Not on iPhone? Get notified for Android<span style="color:#C24E1F">.</span></h3>
-            <form data-hz="idle" data-hz-form style="display:flex;flex-wrap:wrap;gap:10px;max-width:520px">
-                <input class="hzp-f2358ca5" type="email" required="" aria-label="Email address" placeholder="you@email.com" style="flex: 1 1 220px; padding: 15px 16px; border: 1.5px solid #16130E; background: transparent; font: 500 14px 'Figtree',Arial,Helvetica,sans-serif; color: #16130E; outline: none; border-radius: 0; font-family:'Figtree',Arial,Helvetica,sans-serif; transition: border-color .25s ease">
-                <button class="hzp-540da953 hzp-9860e33e" type="submit" style="padding: 15px 24px; background: #C24E1F; border: 1.5px solid #C24E1F; color: #F3EFE7; font: 700 12px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing: .12em; cursor: pointer; border-radius: 0; font-family:'Figtree',Arial,Helvetica,sans-serif; transition: background .25s ease, border-color .25s ease, transform .12s ease">NOTIFY ME</button>
-                <div data-hz="err" hidden style="flex:1 1 100%;font:600 11.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.04em;color:#C24E1F"></div>
-              </form>
-            <div data-hz="sub" hidden style="display:inline-block;border:2px solid #C24E1F;color:#C24E1F;padding:15px 22px;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.1em;animation:hzStamp .55s cubic-bezier(.2,1.6,.4,1) both">YOU'RE IN. WE'LL EMAIL YOU WHEN ANDROID LAUNCHES.</div>
-            <div style="margin-top: 20px; font: 500 11px 'Figtree',Arial,Helvetica,sans-serif; letter-spacing: .1em; color: #6E6759; font-family:'Figtree',Arial,Helvetica,sans-serif">NO SPAM. ONE EMAIL WHEN ANDROID LAUNCHES.</div>
+          <p style="margin:0 0 18px;font:500 clamp(15px,1.4vw,18px)/1.5 'Figtree',Arial,Helvetica,sans-serif;color:#6E6759">Huntz is on iPhone and Android.</p>
+          <div data-store-buttons="" style="display:flex;flex-wrap:wrap;gap:12px">
+            <a class="hzp-3a3eda68 hzp-a713bdca" href="https://apps.apple.com/app/id6802558635" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:1 1 180px;max-width:220px;border-radius:999px;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;color:#F3EFE7;background:#C24E1F;padding:14px 22px;text-decoration:none;font-family:'Figtree',Arial,Helvetica,sans-serif"><svg aria-hidden="true" viewBox="0 0 384 512" width="18px" height="18px" style="flex:0 0 auto" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>App Store</span></a>
+            <a class="hzp-3a3eda68 hzp-a713bdca" href="https://play.google.com/store/apps/details?id=ai.huntz.app" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:1 1 180px;max-width:220px;border-radius:999px;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;color:#F3EFE7;background:#C24E1F;padding:14px 22px;text-decoration:none;font-family:'Figtree',Arial,Helvetica,sans-serif"><svg aria-hidden="true" viewBox="0 0 24 24" width="18px" height="18px" style="flex:0 0 auto" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M5.2 2.6c-.5.3-.8.8-.8 1.5v15.8c0 .7.3 1.2.8 1.5.5.3 1.1.3 1.7-.1l13-7.9c.5-.3.8-.8.8-1.4s-.3-1.1-.8-1.4L6.9 2.7c-.6-.4-1.2-.4-1.7-.1z"/></svg><span>Google Play</span></a>
           </div>
         </div>
       </div>
@@ -1537,9 +1515,9 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
         <div style="font:700 9.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.16em;color:#6E6759;margin-bottom:16px">WHAT'S LIVE</div>
         <div style="display:flex;flex-direction:column">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid rgba(22,19,14,.1)"><span style="font:600 15px 'Playfair Display','Times New Roman',serif;letter-spacing:-.01em">iOS app</span><span style="font:700 8.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;color:#C24E1F;white-space:nowrap">ON THE APP STORE</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid rgba(22,19,14,.1)"><span style="font:600 15px 'Playfair Display','Times New Roman',serif;letter-spacing:-.01em">Android app</span><span style="font:700 8.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;color:#C24E1F;white-space:nowrap">ON GOOGLE PLAY</span></div>
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid rgba(22,19,14,.1)"><span style="font:600 15px 'Playfair Display','Times New Roman',serif;letter-spacing:-.01em">Creator-hosted hunts</span><span style="font:700 8.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;color:#C24E1F;white-space:nowrap">LIVE</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid rgba(22,19,14,.1)"><span style="font:600 15px 'Playfair Display','Times New Roman',serif;letter-spacing:-.01em">Private hunts with friends</span><span style="font:700 8.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;color:#C24E1F;white-space:nowrap">LIVE</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0"><span style="font:600 15px 'Playfair Display','Times New Roman',serif;letter-spacing:-.01em">Android app</span><span style="font:700 8.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;color:#C24E1F;white-space:nowrap">COMING SOON</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0"><span style="font:600 15px 'Playfair Display','Times New Roman',serif;letter-spacing:-.01em">Private hunts with friends</span><span style="font:700 8.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;color:#C24E1F;white-space:nowrap">LIVE</span></div>
         </div>
         <div style="display:flex;align-items:baseline;gap:9px;margin-top:20px;flex-wrap:wrap">
         <span style="font:500 11px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;color:#6E6759">QUESTIONS?</span>
@@ -1830,51 +1808,6 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
     rail.scrollBy({ left: dir * step, behavior: 'smooth' });
     setTimeout(this.railState, 420);
   };
-  // Waitlist backend: the Loops newsletter-form endpoint (JSON replies, CORS
-  // enabled for browser POSTs).
-  WAITLIST_ENDPOINT = 'https://app.loops.so/api/newsletter-form/cmwilpplp044x0jylopv2w9nf';
-  // Client-side bot trap: a generic honeypot name, never sent to the endpoint.
-  WAITLIST_HONEYPOT = 'b_b7144d02c740628b3280ff55f_3ee28a30af';
-  emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-  // The Android notify form has three build-time states (data-hz="idle" the
-  // form, "err" its message, "sub" the confirmation); this shows and hides them.
-  setForm(s) {
-    const form = this.root.querySelector('form[data-hz-form]');
-    if (!form) return;
-    const btn = form.querySelector('button[type="submit"]');
-    const err = this.root.querySelector('[data-hz="err"]');
-    const idle = this.root.querySelector('[data-hz="idle"]');
-    const sub = this.root.querySelector('[data-hz="sub"]');
-    if (s.busy !== undefined && btn) { btn.disabled = s.busy; btn.textContent = s.busy ? 'JOINING\u2026' : 'NOTIFY ME'; }
-    if (s.err !== undefined && err) { err.textContent = s.err; err.hidden = !s.err; }
-    if (s.sub) { if (idle) idle.hidden = true; if (sub) sub.hidden = false; }
-  }
-  submit(e) {
-    e.preventDefault();
-    const i = e.target.querySelector('input[type="email"]');
-    const v = i ? i.value.trim() : '';
-    if (!this.emailOk(v)) { this.setForm({ err: "That email doesn't look right. Check it and try again." }); return; }
-    if (!this.WAITLIST_ENDPOINT) { this.setForm({ sub: true, err: '' }); return; }
-    this.setForm({ busy: true, err: '' });
-    const FALLBACK = "Couldn't join right now. Try again, or email team@huntz.ai.";
-    const RATE = "Too many tries. Give it a minute and try again.";
-    const done = (ok, msg) => this.setForm(ok ? { sub: true, busy: false } : { busy: false, err: msg || FALLBACK });
-    // Honeypot: a bot that fills the hidden trap field gets a fake success and no request.
-    const trap = e.target.querySelector('input[name="' + this.WAITLIST_HONEYPOT + '"]');
-    if (trap && trap.value) { done(true); return; }
-    fetch(this.WAITLIST_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'email=' + encodeURIComponent(v) + '&userGroup=android-notify&source=website'
-    }).then(r => {
-      if (r.status === 429) { done(false, RATE); return null; }
-      return r.json().catch(() => ({})).then(j => {
-        // "Email already on list" is a success from the visitor's point of view.
-        if ((r.ok && j && j.success === true) || (j && /already/i.test(String(j.message || '')))) done(true);
-        else done(false);
-      });
-    }).catch(() => done(false));
-  }
   // Event wiring: delegated, so it does not depend on what the markup nests.
   wire() {
     this.root.addEventListener('click', e => {
@@ -1884,9 +1817,6 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
     this.root.addEventListener('keydown', e => {
       const t = e.target.closest && e.target.closest('[data-faq-key]');
       if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this.toggleFaq(+t.getAttribute('data-faq-key')); }
-    });
-    this.root.addEventListener('submit', e => {
-      if (e.target.matches && e.target.matches('form[data-hz-form]')) this.submit(e);
     });
     const prev = this.$('ch-prev'), next = this.$('ch-next');
     if (prev) prev.addEventListener('click', () => this.scrollRail(-1));
@@ -1918,7 +1848,7 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
       <a href="/privacy" data-hz-drawerlink style="display:flex;align-items:center;min-height:52px;font:600 12.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;text-decoration:none;border-bottom:1px solid rgba(22,19,14,.10);padding-left:0;color:#16130E">PRIVACY</a>
       <a href="/press" data-hz-drawerlink style="display:flex;align-items:center;min-height:52px;font:600 12.5px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.13em;text-decoration:none;border-bottom:1px solid rgba(22,19,14,.10);padding-left:0;color:#16130E">PRESS</a>
     </div>
-    <a href="https://apps.apple.com/app/id6802558635" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-top:20px;background:#C24E1F;color:#F3EFE7;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none"><svg aria-hidden="true" viewBox="0 0 384 512" width="18px" height="18px" style="flex:0 0 auto" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Download app</span></a>
+    <a href="https://apps.apple.com/app/id6802558635" data-store-link="" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-top:20px;background:#C24E1F;color:#F3EFE7;font:700 12px 'Figtree',Arial,Helvetica,sans-serif;letter-spacing:.12em;text-decoration:none"><svg aria-hidden="true" viewBox="0 0 384 512" width="18px" height="18px" style="flex:0 0 auto" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>Download app</span></a>
   </nav>
 </div>
 <script>
@@ -2002,6 +1932,11 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
   // A phone rotated to landscape, or a window dragged wider, must not leave the
   // sheet open over a desktop layout whose menu button is no longer rendered.
   addEventListener('resize', function () { if (open && innerWidth > 640) closeMenu(false); });
+  // Android visitors: the buttons marked data-store-link open Google Play.
+  if (/Android/.test(navigator.userAgent)) {
+    var stores = document.querySelectorAll('a[data-store-link]');
+    for (var s = 0; s < stores.length; s++) stores[s].setAttribute('href', 'https://play.google.com/store/apps/details?id=ai.huntz.app');
+  }
 })();
 </script>
 <script>
@@ -2236,51 +2171,6 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px s
   }
 
   run();
-})();
-</script>
-<script>
-(function () {
-  // Native smooth scrolling does not run on this page at all: the design
-  // runtime's 60fps loop cancels it, which is why html{scroll-behavior:smooth}
-  // had to be removed. A hand-rolled tween is not cancelled, so the waitlist
-  // reveal animates instead of teleporting.
-  function glideTo(y) {
-    var max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    y = Math.max(0, Math.min(max, y));
-    var from = pageYOffset, d = y - from, t0 = 0;
-    if (Math.abs(d) < 2) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, y); return; }
-    requestAnimationFrame(function step(ts) {
-      if (!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / 420);
-      scrollTo(0, from + d * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    });
-  }
-  function focusWaitlist() {
-    var w = document.getElementById('waitlist');
-    if (!w) return;
-    // The Android form sits inside the closing section's reveal (#fin-form fades
-    // in on a stagger once that section scrolls into view). Arriving by link,
-    // show it at once, so there is something to land on and the caret is visible.
-    var reveal = w.closest('#fin-form');
-    if (reveal) { reveal.style.transition = 'none'; reveal.style.opacity = '1'; reveal.style.transform = 'none'; }
-    var r = w.getBoundingClientRect();
-    glideTo(r.top + pageYOffset - Math.max(72, (innerHeight - r.height) / 2));
-    // preventScroll so the caret landing in the field does not fight the tween.
-    var i = w.querySelector('input');
-    if (i) i.focus({ preventScroll: true });
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest && e.target.closest('a[href="#waitlist"]');
-    if (!a) return;
-    e.preventDefault();
-    history.replaceState(null, '', '#waitlist');
-    focusWaitlist();
-  });
-  if (location.hash === '#waitlist') {
-    window.addEventListener('load', function () { setTimeout(focusWaitlist, 350); });
-  }
 })();
 </script>
 </body>

@@ -84,7 +84,7 @@
           "Platforms",
           "iPhone and Android",
           "iOS and Android",
-          "iPhone now, Android coming"
+          "iPhone and Android"
         ]
       ]
     },
@@ -122,7 +122,7 @@
     },
     {
       "type": "p",
-      "text": "Huntz is on iOS: {a:https://apps.apple.com/app/id6802558635|Huntz on the App Store}. Android is coming. You must be 18 or older."
+      "text": "Huntz is on iPhone and Android: {a:https://apps.apple.com/app/id6802558635|Huntz on the App Store} and {a:https://play.google.com/store/apps/details?id=ai.huntz.app|Huntz on Google Play}. You must be 18 or older."
     },
     {
       "type": "ul",

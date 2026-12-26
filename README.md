@@ -5,7 +5,7 @@ accountability. The pages are built ahead of time and committed, so nothing is
 compiled at deploy time and nothing is fetched at page-view time. The home page's
 Claude Design template is rendered to plain HTML at build time
 (`build/prerender.py`), so crawlers read final markup with no `{{ }}` or
-`<sc-if>`; the few interactive pieces (Android notify form, FAQ accordion, rail
+`<sc-if>`; the few interactive pieces (FAQ accordion, rail
 arrows, motion) are `build/home.js`, inlined, with no React or design runtime.
 Needs Python 3.10+ to build (`python3.12 build/assemble.py` on a Mac whose
 `python3` is 3.9). `build/home-template.generated.html` is the pre-render page
@@ -66,6 +66,8 @@ Then open <http://localhost:8000>. Opening `index.html` from disk works too —
 everything is inlined — but a server matches production more closely.
 
 ## The waitlist
+
+*(Historical: since Huntz reached Google Play, 2026-12-26, the home page carries no signup form; this section describes the pre-launch waitlist and the Android notify form that followed it.)*
 
 Both signup forms post to Mailchimp (audience `huntz.us18`) using Mailchimp's
 JSONP endpoint, so there is no backend to run and no API key in this repo. The
@@ -131,16 +133,20 @@ With `APP_STORE_URL` set: the nav link becomes a pill-shaped "Download app"
 link to that URL, with a small inline Apple mark ahead of the label (a single
 SVG path; the site's existing button font, colours and size are otherwise
 unchanged); the hero and the closing CTA carry Apple's own "Download on the App
-Store" badge, linked to the same URL (see "The App Store badge" below); the
+Store" badge in the hero, linked to the same URL (see "The App Store badge"
+below); the
 plates under **Upcoming** link to the live Hunts in either state (since the
-launch copy mix, 2026-10-09); and the waitlist form survives as a fallback,
-relocated directly under the closing section's badge (it used to be a section
-of its own above the footer) and retitled "Not on iPhone? Get notified for
-Android.", with its button reading "NOTIFY ME" and posting to the same
-Mailchimp audience and honeypot as before. A small muted link under the hero's
-badge, "Not on iPhone? Get notified for Android", scrolls to it (`#waitlist`,
-still the one anchor; arriving by link shows the form at once instead of
-waiting for the closing section's fade-in).
+launch copy mix, 2026-10-09). The waitlist form no longer exists on the home
+page: since Huntz reached Google Play (2026-12-26) the closing section reads
+"Huntz is on iPhone and Android." over two accent pills, "App Store" and
+"Google Play", built from the nav pill's own primitive. `PLAY_STORE_URL` in
+`build/assemble.py` sits beside `APP_STORE_URL` and feeds those pills, the
+Component's `PLAY_STORE_URL` field and the Android link routine. Every
+"Download app" button that points at the App Store carries `data-store-link`;
+one small script in the shared `NAV_JS` points those buttons at Google Play
+when `navigator.userAgent` contains "Android" (with no JavaScript they keep
+the App Store link). The hero keeps Apple's badge, and the Android notify form,
+its Loops wiring and honeypot, and the hero's link to it are gone.
 
 ### The App Store badge
 
@@ -268,24 +274,24 @@ and share tokens therefore never leave the browser, matching `api/hunt.js`.
 
 | Event | Properties | When |
 |---|---|---|
-| `website_cta_clicked` | `cta`: `download_app`, `join_waitlist`, `android_notify`, `hunt_card`, `nav`; `location`: `hero`, `nav`, `final`, `plate`, `drawer`, `hunts`, `footer`, or `content` for a link inside page copy; `href` (path or origin and path, never a query) | App Store links, `#waitlist` links, Hunt cards, route links |
+| `website_cta_clicked` | `cta`: `download_app`, `join_waitlist`, `hunt_card`, `nav`; `location`: `hero`, `nav`, `final`, `plate`, `drawer`, `hunts`, `footer`, or `content` for a link inside page copy; `href` (path or origin and path, never a query) | App Store and Google Play links, `#waitlist` links, Hunt cards, route links |
 | `website_hunt_viewed` | `huntId`, `path` | a resolved `/hunt/<id>` page loads |
-| `website_waitlist_submitted` | `form`: `android_notify` (`waitlist` before launch) | the email form is submitted; the address is never sent |
 | `website_contact_submitted` | `form`: `contact` | the contact form's success panel appears |
 
 `location` values: `plate` is the card at the bottom of every content page,
 `hunts` the Upcoming Hunt cards, `final` the closing section of the home page.
-While `APP_STORE_URL` is set every `#waitlist` link is `android_notify`; with it
-empty they are `join_waitlist` (the build fills this in).
+The one remaining `#waitlist` link (the account-agnostic sign-in page's) is
+`join_waitlist`; Google Play links are `download_app` like the App Store's, and
+the `href` property says which store.
 
 **Person properties.** The same click also sets these on the visitor's person,
 through `$set` and `$set_once` on the one capture call (the pattern repeats per
 `cta`): for `download_app`, `clicked_download_app: true` and
 `last_download_app_click_location` (`$set`), `first_download_app_click_at`, an ISO
-timestamp (`$set_once`); for `android_notify` and `join_waitlist`,
-`clicked_android_notify` / `clicked_join_waitlist`,
-`last_android_notify_click_location` / `last_join_waitlist_click_location` and
-`first_android_notify_click_at` / `first_join_waitlist_click_at`. Hunt card and
+timestamp (`$set_once`); for `join_waitlist`, `clicked_join_waitlist`,
+`last_join_waitlist_click_location` and `first_join_waitlist_click_at`. The
+`android_notify` properties already on people stay in PostHog; nothing sets
+them now. Hunt card and
 route clicks set none. PostHog counts the events themselves.
 
 **The token.** `POSTHOG_PROJECT_TOKEN` in `build/assemble.py` is PostHog's public,
@@ -435,9 +441,9 @@ Changes currently applied on top of the design:
   styles: three across on desktop, stacked on phones), the closing section
   reads "Become someone who finishes." over "Quitting just got expensive.",
   and the closing card is "What's live" (iOS app, creator-hosted and private
-  Hunts live; Android coming soon). The hero and the closing section carry
-  Apple's App Store badge (see "The App Store badge" above), with the Android
-  notify form under the closing one and a small link to it under the hero's.
+  Hunts live; the Android app on Google Play). The hero carries Apple's App
+  Store badge (see "The App Store badge" above); the closing section carries the
+  App Store and Google Play buttons.
   The giant HUNTZ. wordmark at the very bottom of the closing section stands
   on its own (the line under it, "Put your money where your goals are.", is
   gone), so the footer brand block's "The marketplace for accountability." is
